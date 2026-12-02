@@ -35,3 +35,8 @@ again from the app's `main` on GitHub, or from a local checkout:
 npm run update-reference
 npm run update-reference -- --app ../osmates --commit <commit>
 ```
+
+## License
+
+The text and the screenshots of OSMates are under [CC BY 4.0](LICENSE). OSMates and its icon are trademarks; the
+[trademark policy](https://osmates.com/trademarks) covers how to use them.
