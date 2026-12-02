@@ -85,7 +85,7 @@ A failed MCP call sets `isError`. Its structured content holds the same `error` 
 
 ## Validate results with schemas
 
-The [API index](https://github.com/osmates/osmates/blob/main/docs/reference/api.json) lists every output schema, exit status, and error code. Schemas use JSON Schema 2020-12 and live under `https://osmates.com/schemas/0/`.
+The [API index](https://osmates.com/reference/api.json) lists every output schema, exit status, and error code. Schemas use JSON Schema 2020-12 and live under `https://osmates.com/schemas/0/`.
 
 | What you need | Path |
 |---|---|

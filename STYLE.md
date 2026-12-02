@@ -8,7 +8,8 @@ How to write a page in `guide/`. `scripts/check-style.sh` finds what a search ca
   placeholder such as `<machine>` goes in code.
 - Link another page by its file, such as `known-issues.md#...`. Link the site's own pages absolutely, such as
   `https://osmates.com/docs/cli/vm/create` and `https://osmates.com/docs/mcp/vm_exec`, and a file of the app by its
-  URL on GitHub: `https://github.com/osmates/osmates/blob/main/<path>`.
+  URL on GitHub: `https://github.com/osmates/osmates/blob/main/<path>`. The site serves the app's `api.json` and
+  managed preferences files under `https://osmates.com/reference/`: link those there.
 - Say each fact once, on the page that owns the topic, and link to it elsewhere. Keep a page to what a reader can act
   on, not how the app works inside. Check every fact against the app's source, not against another page.
 - Keep a page's file name and the headings other pages link to. Check `x.md#anchor` links when you rename a heading.

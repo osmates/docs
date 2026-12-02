@@ -156,6 +156,11 @@ test("site links resolve to the site's pages", () => {
     ["https://osmates.com/schemas/0/", null],
     ["https://osmates.com/schemas/0/files/audit-export.json", null],
     ["https://osmates.com/schemas/0/files/nope.json", "no schema /schemas/0/files/nope.json"],
+    ["https://osmates.com/reference/api.json", null],
+    ["https://osmates.com/reference/managed-preferences.json", null],
+    ["https://osmates.com/reference/managed-preferences.mobileconfig", null],
+    ["https://osmates.com/reference/cli.json", "no reference file /reference/cli.json"],
+    ["https://osmates.com/reference/", "no reference file /reference/"],
   ];
   for (const [link, problem] of links) assert.equal(siteLinkProblem(link, reference()), problem, link);
 });

@@ -289,6 +289,9 @@ function schemas(reference: Reference): Set<string> {
 // The site's own pages, outside /docs, /changelog and /schemas.
 const SITE_PAGES = new Set(["download", "privacy", "terms", "refund", "beta", "pricing", "trademarks"]);
 
+// The app's docs/reference files the site serves under /reference.
+const REFERENCE_FILES = new Set(["api.json", "managed-preferences.json", "managed-preferences.mobileconfig"]);
+
 export function siteLinkProblem(link: string, reference: Reference): string | null {
   let url: URL;
   try {
@@ -298,6 +301,9 @@ export function siteLinkProblem(link: string, reference: Reference): string | nu
   }
   const parts = url.pathname.split("/").filter(Boolean).map(decodeURIComponent);
   if (parts.length === 0 || (parts.length === 1 && SITE_PAGES.has(parts[0]))) return null;
+  if (parts[0] === "reference") {
+    return parts.length === 2 && REFERENCE_FILES.has(parts[1]) ? null : `no reference file ${url.pathname}`;
+  }
   if (parts[0] === "schemas") {
     return schemas(reference).has(parts.join("/")) ? null : `no schema ${url.pathname}`;
   }

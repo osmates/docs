@@ -6,14 +6,14 @@ A key you set wins over each person's settings, in every edition.
 
 ## Set the keys with a profile
 
-1. Download the [sample profile](https://github.com/osmates/osmates/blob/main/docs/reference/managed-preferences.mobileconfig).
+1. Download the [sample profile](https://osmates.com/reference/managed-preferences.mobileconfig).
 2. Change its keys to what your organization needs. Leave a key out to let people decide.
 3. Add it to your MDM as a custom profile.
 4. Assign it to the Macs or the people that use OSMates.
 
 The keys reach running machines within 30 seconds.
 
-If your MDM builds custom settings from a JSON schema, import the [schema of the keys](https://github.com/osmates/osmates/blob/main/docs/reference/managed-preferences.json) instead. The domain is `com.osmates.OSMates`.
+If your MDM builds custom settings from a JSON schema, import the [schema of the keys](https://osmates.com/reference/managed-preferences.json) instead. The domain is `com.osmates.OSMates`.
 
 ## Keys
 
