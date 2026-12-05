@@ -40,7 +40,7 @@ The machine's key signs in to administrator accounts only.
 1. Choose **OSMates > Settings**, then click **Command Line** in the sidebar.
 2. Turn on **ssh by Name**.
 
-Each machine then answers to `dev` and `dev.osmates` in `ssh`, `scp`, `rsync`, and editors. If a name clashes with your SSH configuration, only the `.osmates` name works. **Open in VS Code** needs this.
+Each machine then answers to its host name, such as `dev`, and to `dev.osmates` in `ssh`, `scp`, `rsync`, and editors. If a host name clashes with your SSH configuration, only the `.osmates` name works. **Open in VS Code** needs this. To change a host name, see [Rename a machine](rename.md#change-the-host-name).
 
 In Terminal, `osmates ssh-config install` does the same. It backs up `~/.ssh/config` and adds an `Include` line at the top. To undo it, turn off **ssh by Name** or run `osmates ssh-config uninstall`.
 

@@ -23,7 +23,7 @@ Machines you [made into templates](templates.md) are listed first. To bring a ma
 
 1. Choose **File > New Machine**.
 2. Select a system, then click **Continue**.
-3. Enter a name. For Windows, macOS, or a Linux desktop, enter a password too.
+3. Enter a name, such as Build Server. **Host Name** follows it, for ssh and the guest. For Windows, macOS, or a Linux desktop, enter a password too.
 4. For Linux, check **Engine**. A desktop and Linux from an ISO start on **OSMates**, and a server on **Apple Virtualization**.
 5. Click **Create**.
 
@@ -53,6 +53,12 @@ List the images, then create a machine named `dev` from the default image, Debia
 ```sh
 osmates vm images
 osmates vm create dev
+```
+
+Quote a name with spaces. Its host name comes from it, as `build-server` here, unless you give `--host-name`:
+
+```sh
+osmates vm create "Build Server"
 ```
 
 Pass the file with `--iso` for Windows or another Linux, `--ipsw` for macOS, or `--image` for a Linux disk image. Every option is in the [`vm create` reference](https://osmates.com/docs/cli/vm/create).

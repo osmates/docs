@@ -22,7 +22,7 @@ Say or type a phrase with your machine's name:
 - "Suspend dev in OSMates"
 - "Take a snapshot of dev in OSMates"
 
-Siri and Spotlight learn the names of this Mac's machines, but not temporary ones.
+Siri and Spotlight learn the names and host names of this Mac's machines, but not temporary ones.
 
 ## Know what an action does
 

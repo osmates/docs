@@ -23,7 +23,7 @@ osmates vm start dev
 
 [Start a machine](power.md#start-a-machine) covers `--no-window` and `--queue`.
 
-Commands take a machine's name or its identifier. `osmates vm list` lists your machines, and `osmates vm info dev` shows one. With `--json`, both give sizes in bytes.
+Commands take a machine's name, host name, or identifier. Quote a name with spaces, such as `"Build Server"`. `osmates vm list` lists your machines, and `osmates vm info dev` shows one. With `--json`, both give sizes in bytes. To rename a machine, see [Rename a machine](rename.md).
 
 To continue a creation that stopped, see [If creating a machine stops](create-machine.md#if-creating-a-machine-stops). To delete a machine with its disk and snapshots, which you can't undo, run `osmates vm delete dev`.
 
