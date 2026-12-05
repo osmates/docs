@@ -24,7 +24,7 @@ Machines you [made into templates](templates.md) are listed first. To bring a ma
 1. Choose **File > New Machine**.
 2. Select a system, then click **Continue**.
 3. Enter a name. For Windows, macOS, or a Linux desktop, enter a password too.
-4. For Linux, check **Engine**. A server starts on **Apple Virtualization**, and Linux from an ISO on **OSMates**. A desktop starts on **Apple Virtualization** on macOS 27 and on **OSMates** on macOS 26.
+4. For Linux, check **Engine**. A desktop and Linux from an ISO start on **OSMates**, and a server on **Apple Virtualization**.
 5. Click **Create**.
 
 ![New Machine listing Linux systems, each with its download size](../images/create-machine-systems.png)

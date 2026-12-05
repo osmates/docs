@@ -12,7 +12,7 @@ No, every machine runs an Arm64 system. Windows 11 for Arm runs x64 programs its
 
 ## Which engine runs each system?
 
-The OSMates engine runs Windows, FreeBSD, and Linux from an ISO. Apple Virtualization runs macOS and Linux servers. Linux desktops run on Apple Virtualization on macOS 27, and on the OSMates engine on macOS 26. A Linux desktop, Linux from an ISO, or a server from the library can run on the other engine when you choose it at creation. See [What each system supports](engines.md).
+The OSMates engine runs Windows, FreeBSD, Linux desktops, and Linux from an ISO. Apple Virtualization runs macOS and Linux servers. A Linux desktop, Linux from an ISO, or a server from the library can run on the other engine when you choose it at creation. See [What each system supports](engines.md).
 
 ## Does Windows get 3D?
 

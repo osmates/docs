@@ -16,21 +16,18 @@ OSMates checks each download against the vendor's checksum, and later machines r
 
 ## Choose the engine
 
-On macOS 27, a desktop runs on Apple Virtualization, which starts it in less than half the time the OSMates engine takes. On macOS 26, it runs on the OSMates engine, the only one with 3D acceleration there.
+A desktop runs on the OSMates engine, which draws it on your Mac's GPU on macOS 26 and macOS 27. It also gets sound, a camera, a security key, up to 4 displays, and keys at the boot menu. It has no Rosetta or Secure Boot.
 
-To use the other engine, choose it under **Engine** when you create the desktop:
+Apple Virtualization is the other choice under **Engine**, for Rosetta to run x86_64 programs, or Secure Boot on macOS 27. On macOS 26, it draws the desktop in software.
 
-- The OSMates engine adds a camera, a security key, up to 4 displays, and keys at the boot menu. It has no Rosetta or Secure Boot.
-- Apple Virtualization adds Rosetta for x86_64 programs. On macOS 26, it draws the desktop in software.
-
-A desktop keeps its engine. One made on Apple Virtualization on macOS 27 starts on the software display on macOS 26. For 3D there, create a new desktop and copy your files over a [shared folder](files.md). [What each system supports](engines.md) compares the engines.
+A desktop keeps its engine. One made on Apple Virtualization starts on the software display on macOS 26. For 3D there, create a new desktop and copy your files over a [shared folder](files.md). [What each system supports](engines.md) compares the engines.
 
 ## Create the desktop
 
 1. Choose **File > New Machine**.
 2. Select **Debian 13 Desktop**, **Omarchy**, or **Fedora Workstation 44 (ISO)**, then click **Continue**.
 3. Enter a name. Under **Account**, enter the password twice.
-4. To change the engine, set **Engine** to **OSMates** or **Apple Virtualization**.
+4. To run it on Apple Virtualization, set **Engine** to **Apple Virtualization**.
 5. Click **Create**, then start the machine when creation finishes.
 
 To create and start a Debian desktop in Terminal, pipe the password in:
@@ -40,7 +37,7 @@ printf '%s\n' "$PASSWORD" | osmates vm create desk --image debian-13-desktop --p
 osmates vm start desk
 ```
 
-OSMates sends the guest a hash of the password and keeps neither. Add `--engine hypervisor` or `--engine virtualization` to choose the engine. For a second desktop with the same setup and password, clone the first with `osmates vm clone desk desk-2`. The clone keeps the engine and doesn't install the desktop again.
+OSMates sends the guest a hash of the password and keeps neither. Add `--engine virtualization` for Apple Virtualization. For a second desktop with the same setup and password, clone the first with `osmates vm clone desk desk-2`. The clone keeps the engine and doesn't install the desktop again.
 
 ## Sign in and out
 

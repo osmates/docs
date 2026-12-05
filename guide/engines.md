@@ -8,17 +8,16 @@ OSMates has two engines. The OSMates engine is OSMates' own virtual machine moni
 
 - Windows and FreeBSD run on the OSMates engine.
 - macOS runs on Apple Virtualization.
-- Linux desktops run on Apple Virtualization on macOS 27, and on the OSMates engine on macOS 26, where only it has 3D acceleration. The desktops are Debian 13 Desktop, Omarchy, and Fedora Workstation.
-- Linux from an ISO runs on the OSMates engine.
+- Linux desktops and Linux from an ISO run on the OSMates engine. The desktops are Debian 13 Desktop, Omarchy, and Fedora Workstation.
 - Linux servers run on Apple Virtualization: Debian, Ubuntu, and Fedora from the library, the server ISOs, the image for agents, disk images, and imported machines.
 
 A desktop, Linux from an ISO, or a server from the library can run on the other engine. Choose it under **Engine** when you [create the machine](create-machine.md#in-the-app), or with `--engine` in Terminal. You can't change a machine's engine later.
 
 ## Choose an engine for Linux
 
-The OSMates engine has 3D acceleration on every macOS that OSMates runs on, a camera, a security key, up to 4 displays, and keys at the boot menu. Apple Virtualization has Rosetta for x86_64 programs, and 3D acceleration and Secure Boot on macOS 27. On macOS 27, it also starts a desktop in less than half the time.
+The OSMates engine has 3D acceleration on every macOS that OSMates runs on, a camera, a security key, up to 4 displays, and keys at the boot menu. Apple Virtualization has Rosetta for x86_64 programs, and 3D acceleration and Secure Boot on macOS 27.
 
-On macOS 26, a Linux machine gets Rosetta or 3D acceleration, not both. A desktop made on one macOS keeps its engine on the other.
+On macOS 26, a Linux machine gets Rosetta or 3D acceleration, not both. Choose Apple Virtualization for a desktop only when you need Rosetta, or Secure Boot on macOS 27.
 
 ## Features by system
 

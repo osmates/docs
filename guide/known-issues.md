@@ -101,12 +101,6 @@ Workaround: turn the display off in the desktop.
 - On KDE Plasma, run `kscreen-doctor output.Unknown-1.disable` in a terminal. Plasma keeps this for the current number of displays, so run it again after you change the number.
 - GNOME has no workaround yet.
 
-## Fedora Workstation's creation fails with 3D acceleration on
-
-With 3D acceleration turned on in New Machine or with `--3d`, Fedora Workstation's creation doesn't finish. On Apple Virtualization the installer stops soon after it starts. On the OSMates engine the creation fails after the installation.
-
-Workaround: delete the creation, then create the machine with 3D acceleration off. On the OSMates engine, [turn 3D acceleration on](linux-graphics.md#use-3d-acceleration) once the creation finishes.
-
 ## A camera or microphone doesn't attach
 
 A Linux machine on Apple Virtualization, or a macOS machine, can refuse a USB camera, microphone, headset, or Bluetooth adapter. The attach fails with the reason.
