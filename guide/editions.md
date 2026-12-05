@@ -10,7 +10,7 @@ Free, Pro, and Team differ in who may use them and what they unlock, and only Pr
 | Pro | Work use, by one person on up to 3 Macs | Any number |
 | Team | Work use in an organization, with Pro for each named seat on up to 3 Macs | Any number |
 
-Prices are at https://osmates.com/pricing. Free runs every system, with snapshots, clones, shared folders, networks, [remote connections](remote.md), and agents over the command line and MCP.
+Prices are at https://osmates.com/pricing. Until OSMates 1.0, Pro is sold as early access. Team comes with 1.0. Free runs every system, with snapshots, clones, shared folders, networks, [remote connections](remote.md), and agents over the command line and MCP.
 
 ## What Pro adds
 
@@ -51,12 +51,13 @@ A setting that needs Pro is dimmed while it's off, with "Requires OSMates Pro." 
 
 A setting you turned on earlier stays on, and you can still turn it off. Running machines never stop because of your edition.
 
-## After Pro's year of updates
+## Pro's year of updates
 
-Pro comes with a year of updates. A release runs as Pro or Free by the date it came out:
+Pro comes with a year of updates, from the day you buy. Pro early access, sold before OSMates 1.0, starts its year on the day 1.0 comes out instead. A release runs as Pro or Free by the date it came out:
 
 | Release dated | Runs as |
 |---|---|
+| Before OSMates 1.0, with early access | Pro, for good |
 | Up to the end of your first year, older releases included | Pro, for good |
 | Within a later year you paid for | Pro, for good |
 | After your last year ends | Free |
@@ -64,6 +65,6 @@ Pro comes with a year of updates. A release runs as Pro or Free by the date it c
 
 OSMates doesn't install a release that would run as Free. To install it anyway, choose **OSMates > Settings**, click **Updates** in the sidebar, then click **Install Anyway**.
 
-To renew, choose **OSMates > Settings**, click **Account** in the sidebar, then click **Manage Account**. Renew before your year ends, and the next year starts where it ends. Renew later, and it starts on the day you pay.
+To renew, choose **OSMates > Settings**, click **Account** in the sidebar, then click **Manage Account**. Renew before your year ends, and the next year starts where it ends. Renew later, and it starts on the day you pay. Early access can renew once 1.0 is out.
 
 Team has no year of updates. A seat covers every release while you hold it.

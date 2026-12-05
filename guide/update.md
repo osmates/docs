@@ -8,7 +8,7 @@ Choose **OSMates > Check for Updates**. If a newer version is out, OSMates shows
 
 Updates come from downloads.osmates.com. Only official builds check for updates, and a build made from source never does.
 
-A Mac with Pro gets only the releases its year of updates covers. See [After Pro's year of updates](editions.md#after-pros-year-of-updates).
+A Mac with Pro gets only the releases its year of updates covers. With early access, that's every beta until OSMates 1.0, then a year. See [Pro's year of updates](editions.md#pros-year-of-updates).
 
 ## Change automatic updates
 

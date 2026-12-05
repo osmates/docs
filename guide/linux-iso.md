@@ -50,11 +50,11 @@ osmates vm start mine
 
 The machine runs on the OSMates engine, whose window takes keys at the installer's boot menu. To run it on Apple Virtualization for Rosetta, set **Engine** in the form, or add `--engine virtualization`.
 
-OSMates doesn't copy the ISO, so leave it where it is until you eject it. An ISO for x86_64 PCs is refused.
+On the OSMates engine, the machine reads the ISO where it is, also on an external drive. Leave it there until you eject it.
 
-On Apple Virtualization, the ISO must be on the same disk as the machine. There, an ISO on an external drive is refused: copy it to your Mac first, or [create the machine on that drive](volumes.md#put-a-machine-on-another-drive).
+On Apple Virtualization, an ISO on another drive than the machine is copied into the machine when you create it. The form says so under the file, and **Needed** counts its size. Ejecting the disc deletes the copy.
 
-Until the system is installed, the machine starts only from its ISO. A start without it fails and says why.
+An ISO for x86_64 PCs is refused. Until the system is installed, the machine starts only from its ISO, and a start without it fails and says why.
 
 ## Install the guest agent by hand
 

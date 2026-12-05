@@ -42,8 +42,6 @@ Shut down the drive's machines before you eject it. Until it's back, they show a
 
 A running machine whose drive you unplug can't read or write its disk. Shut it down, then attach the drive again.
 
-The first time you use a removable drive, you see requests for OSMates and OSMates Worker to access it. Click **Allow** for both.
-
 ## Keep downloaded images on another drive
 
 Restore images, disk images, and installers download once into `~/Library/Caches/OSMates/Images`.
@@ -84,3 +82,14 @@ osmates vm export dev ~/Desktop/dev.qcow2 --format qcow2
 The export reads a clone of the disk, so the machine can start meanwhile. `--replace` writes over an existing file. RAW on exFAT takes the full disk size, and FAT32 can't hold files over 4 GB.
 
 To bring the file back, run `osmates vm import <file>`.
+
+## If OSMates can't read a drive
+
+The first time OSMates reads a removable or network drive, macOS may ask more than once whether OSMates can access it. Click **Allow** each time.
+
+If you clicked **Don't Allow**, OSMates can't use the drive, and a disc on it is refused with "macOS keeps OSMates from reading". To allow it:
+
+1. Choose **Apple menu > System Settings**, then click **Privacy & Security** in the sidebar.
+2. Click **Files & Folders**.
+3. Under each OSMates item, turn on **Removable Volumes** or **Network Volumes**.
+4. Start the machine or insert the disc again.

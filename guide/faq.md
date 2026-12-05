@@ -44,7 +44,7 @@ Yes, with an [activation file](account.md#activate-a-mac-without-internet) made 
 
 ## What happens after Pro's year of updates?
 
-Releases dated within your year keep Pro for good. A later one runs as Free unless you [renewed](editions.md#after-pros-year-of-updates) before it came out.
+Releases dated within your year keep Pro for good. A later one runs as Free unless you [renewed](editions.md#pros-year-of-updates) before it came out.
 
 ## Can I build OSMates from source?
 

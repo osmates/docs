@@ -6,7 +6,11 @@ Requires macOS 26.4 or later on a Mac with Apple silicon.
 
 ## Download OSMates
 
-During the beta, download OSMates from [osmates.com/beta](https://osmates.com/beta) once you've [accepted your invite](beta.md#accept-the-invite). If you see **Sign in with Discord**, click it, then click **Download**.
+During the beta, an invite or Pro early access gets you the download.
+
+With an invite, download OSMates from [osmates.com/beta](https://osmates.com/beta) once you've [accepted it](beta.md#accept-the-invite). If you see **Sign in with Discord**, click it, then click **Download**.
+
+With Pro early access from [osmates.com/pricing](https://osmates.com/pricing), you need no invite. Sign in at account.tablepro.app with the account you bought it on, then click **Download OSMates**.
 
 The disk image is named `OSMates-<version>.dmg`. Later versions come in the app, as [Update OSMates](update.md) explains.
 
