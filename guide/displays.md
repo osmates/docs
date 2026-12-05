@@ -25,13 +25,15 @@ Until the guest agent runs, the pointer works on Display 1 only, and on Apple Vi
 
 ## Fill every screen of your Mac
 
-Choose **View > Enter Full Screen on All Displays**. Each screen shows one display in full screen, up to 4, with Display 1 on the menu bar's screen. The guest arranges the displays as your Mac arranges its screens. Where that would pass Xfce's 8192 pixels, they go in rows instead.
+Choose **View > Enter Full Screen on All Displays**. Each screen shows one display in full screen, up to 4, whatever the number in **Displays**. Display 1 goes on the menu bar's screen.
+
+The guest arranges the displays as your Mac arranges its screens. Where that would pass Xfce's 8192 pixels, they go in rows instead.
 
 While it lasts, plugging in a screen adds a display. Unplugging one takes its display away, and the guest moves that display's windows to the others. Control-Command-F still acts on one window.
 
 To leave, choose **View > Exit Full Screen on All Displays**. The machine goes back to its number of displays.
 
-The command needs **Displays have separate Spaces**. Choose **Apple menu > System Settings**, click **Desktop & Dock** in the sidebar, then turn it on under **Mission Control**. The change takes effect after you log out.
+The command needs a second screen and **Displays have separate Spaces**. To turn that on, choose **Apple menu > System Settings**, then click **Desktop & Dock** in the sidebar. Turn it on under **Mission Control**, then log out for it to take effect.
 
 ## Size each display
 

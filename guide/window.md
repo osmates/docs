@@ -26,9 +26,11 @@ Each of a Linux machine's displays has a window of its own, which sets that disp
 
 ## Use full screen
 
-To fill a screen with the window, choose **View > Enter Full Screen**. The machine takes the screen's size, and takes the new screen's size if you unplug that screen. The toolbar stays unless you turn off **View > Always Show Toolbar in Full Screen**. While the keyboard is captured, the menu bar and Dock hide, so release the keyboard to reach them.
+To fill a screen with the window, choose **View > Enter Full Screen**. The machine takes the screen's size, and the new screen's size if you unplug that screen.
 
-A Linux machine with more than one display can fill every screen at once, one display per screen. Choose **View > Enter Full Screen on All Displays**, as [Use several displays](displays.md#fill-every-screen-of-your-mac) explains. There, unplugging a screen takes its display away instead.
+The toolbar stays unless you turn off **View > Always Show Toolbar in Full Screen**. While the keyboard is captured, the menu bar and Dock hide, so release the keyboard to reach them.
+
+To fill every screen with a Linux machine, one display per screen, choose **View > Enter Full Screen on All Displays**, as [Use several displays](displays.md#fill-every-screen-of-your-mac) explains. There, unplugging a screen takes its display away instead.
 
 ## Use the pointer
 
