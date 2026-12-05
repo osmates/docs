@@ -55,34 +55,21 @@ sudo pacman -S --needed vulkan-virtio vulkan-tools
 
 ## Use more than one display
 
-A Linux machine on the OSMates engine has up to 4 displays, each in its own window. On Apple Virtualization it has one.
+A Linux machine has up to 4 displays, each in a window of its own, and can fill every screen of your Mac. On Apple Virtualization, more than one needs 3D acceleration. [Use several displays](displays.md) explains how to add them and size each one.
 
-1. Choose **Machine > Machine Settings**, then click **Display**.
-2. Choose a number in **Displays**.
+On screens of different scales, each desktop scales its displays as follows:
 
-A running machine gets the new displays at once, as monitors plugged in. In Terminal, run `osmates vm set dev --displays 2`.
-
-Type and point in any display's window, and drag windows from one display to another. Arrange the displays in the guest's display settings. Until the guest agent runs, the pointer works on Display 1 only. It stays there on a desktop other than X11, GNOME, KDE Plasma, and Hyprland.
-
-## Size each display
-
-Each display takes the size of its window. Resize a display's window, zoom it, or put it in full screen, and that display follows. The displays beside it move along, so a row of displays keeps touching.
-
-With Retina on, each display after the first draws at its screen's scale: 2 on a Retina screen, 1 on another. GNOME, KDE Plasma, and Hyprland scale each display on its own. Xfce keeps one scale for every display. Display 1 keeps the machine's scale.
-
-To give one display a size in Terminal, name it counted from 0, so Display 2 is 1:
-
-```sh
-osmates vm resize dev 1920x1080 --scale 1 --display 1
-```
-
-Only Display 1's size stays with the machine. Each other display's window keeps the size you gave it, and at the next start the display takes that size again. A size set in Terminal or in the guest's display settings lasts until the machine stops.
+| Desktop | Displays on a Retina screen and a standard one |
+|---|---|
+| GNOME, KDE Plasma, Hyprland | Each display at its screen's scale |
+| Xfce | One scale for every display, so one of them shows scaled |
 
 ## Limits
 
 | With 3D acceleration on | Apple Virtualization | OSMates engine |
 |---|---|---|
 | Keyboard and pointer | Once the guest agent runs | From the firmware's screen on |
+| [Displays](displays.md) | Up to 4, each taking the pointer once the guest agent runs | Up to 4, Display 1 taking the pointer before the guest agent runs |
 | Boot menu | Takes no keys | Works |
 
 - A machine with 3D on can't suspend or keep its memory in a snapshot. Automatic snapshots save its disks only.

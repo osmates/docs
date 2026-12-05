@@ -74,3 +74,7 @@ OSMates first saves a `Before macOS <version>` snapshot, and installs nothing wi
 To undo the update, revert to that snapshot. To stay there, turn off automatic updates in the machine. If the screen stays black, see [macOS machine breaks after an update](known-issues.md#macos-machine-breaks-after-an-update).
 
 While Software Update offers an update, OSMates also saves the machine every 6 hours on the first day, then daily. A new major version installs only from System Settings in the machine.
+
+## Limits
+
+- A macOS machine has one display, the most Apple Virtualization gives it. **Displays** in Machine Settings shows 1 and says so, and **View > Enter Full Screen on All Displays** stays dimmed. The window goes full screen on any of your Mac's screens.
