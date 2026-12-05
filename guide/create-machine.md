@@ -29,7 +29,9 @@ Machines you [made into templates](templates.md) are listed first. To bring a ma
 
 ![New Machine listing Linux systems, each with its download size](../images/create-machine-systems.png)
 
-The machine appears in the library while it downloads and installs. Quitting OSMates doesn't stop the creation. Linux and FreeBSD machines take your keys from `~/.ssh` for SSH, and a Linux server's password is optional. A machine keeps its engine, as [What each system supports](engines.md#choose-an-engine-for-linux) explains.
+The machine appears in the library while it downloads and installs, then starts with its window open, even if you quit OSMates. To leave it stopped, uncheck **Start when ready** before you click **Create**. While two machines run on OSMates Free, it [waits for one to stop](power.md#start-a-machine).
+
+Linux and FreeBSD machines take your keys from `~/.ssh` for SSH, and a Linux server's password is optional. A machine keeps its engine, as [What each system supports](engines.md#choose-an-engine-for-linux) explains.
 
 ## From a description
 
@@ -48,14 +50,14 @@ Drag an ISO, IPSW, or disk image to the library, or choose **File > Open**. New 
 
 ## In Terminal
 
-List the images, then create a machine named `dev` from the default image, Debian 13:
+List the images, then create a machine named `dev` from the default image, Debian 13, and start it once it's made:
 
 ```sh
 osmates vm images
-osmates vm create dev
+osmates vm create dev --start
 ```
 
-Pass the file with `--iso` for Windows or another Linux, `--ipsw` for macOS, or `--image` for a Linux disk image. Every option is in the [`vm create` reference](https://osmates.com/docs/cli/vm/create).
+Without `--start`, the machine stays stopped. Add `--no-window` to start it with its window closed. Pass the file with `--iso` for Windows or another Linux, `--ipsw` for macOS, or `--image` for a Linux disk image. Every option is in the [`vm create` reference](https://osmates.com/docs/cli/vm/create).
 
 Control-C cancels a creation in Terminal. Downloaded files stay for the next try.
 

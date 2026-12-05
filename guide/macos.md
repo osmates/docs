@@ -10,16 +10,14 @@ With macOS 27 or later on your Mac and in the machine, OSMates sets up the accou
 2. Select **macOS from Apple**, then click **Continue**.
 3. Enter a name, then a **Password** and **Verify** for the account.
 4. Check **Language & Region**, which starts with your Mac's settings, and **Resources**. Then click **Create**.
-5. Start the machine when creation finishes.
 
-Creation starts the machine once to set up the account and the guest agent. The account then signs in by itself. If the machine shows a locked screen, which macOS doesn't report, run `osmates vm sign-in mac --locked`.
+Creation starts the machine once to set up the account and the guest agent, then starts it again with its window open. The account signs in by itself. If the machine shows a locked screen, which macOS doesn't report, run `osmates vm sign-in mac --locked`.
 
 To create a British English machine with a Dvorak keyboard in Terminal, with the password in `$PASSWORD`:
 
 ```sh
-printf '%s\n' "$PASSWORD" | osmates vm create mac --image macos --password-stdin \
+printf '%s\n' "$PASSWORD" | osmates vm create mac --image macos --password-stdin --start \
     --language en-US,en-GB --region GB --time-zone Europe/London --keyboard Dvorak
-osmates vm start mac
 ```
 
 Add `--ipsw` with the path of a restore image you have, and `--remote-login` to turn on Remote Login. To bring a machine from another app, see [Move a machine from another app](import-machine.md#move-macos-from-another-app).
@@ -30,7 +28,7 @@ When your Mac or the restore image is older than macOS 27, you finish Setup Assi
 
 1. Choose **File > New Machine**, select **macOS from Apple** or **macOS from an IPSW File**, then click **Continue**.
 2. For an IPSW file, choose the restore image. Then click **Create**.
-3. Start the machine and finish Setup Assistant.
+3. Once the machine starts, finish Setup Assistant in its window.
 4. In the guest, open `/Volumes/My Shared Files` and install `OSMates Agent.pkg`.
 
 macOS 12 doesn't mount that folder. Copy `OSMates Agent.pkg` from `OSMates.app/Contents/Resources/MacGuestTools` into the guest instead, such as with AirDrop.

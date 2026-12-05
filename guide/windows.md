@@ -9,15 +9,14 @@ Windows 11 for Arm installs from Microsoft's ISO, and each machine needs a Windo
 3. Click **Download from Microsoft**, and download the multi-edition ISO for Arm64.
 4. Drag the ISO to **Installation File**, or click **Choose**.
 5. Enter a name, then a **Password** and **Verify** for the Windows account.
-6. Click **Create**. Windows Setup runs for about 20 minutes, with no key presses.
+6. Click **Create**. Windows Setup runs for about 20 minutes, with no key presses, and then the machine starts.
 
 Setup installs the [guest agent](windows-guest-agent.md) and a local account with your Mac's user name. The first start signs in to it.
 
 To create the same machine in Terminal, with the password in `$PASSWORD`:
 
 ```sh
-printf '%s\n' "$PASSWORD" | osmates vm create win --image windows --iso Win11_Arm64.iso --password-stdin
-osmates vm start win
+printf '%s\n' "$PASSWORD" | osmates vm create win --image windows --iso Win11_Arm64.iso --password-stdin --start
 ```
 
 Add `--user` for another account name. To bring a Windows machine over from another app, see [Move a machine from another app](import-machine.md#move-windows-from-another-app).

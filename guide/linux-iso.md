@@ -36,16 +36,15 @@ For a system New Machine doesn't list, such as Ubuntu Desktop, Kali, or Pop!_OS:
 
 1. Download the system's ISO for arm64, also called aarch64.
 2. Choose **File > New Machine**, select **Linux from an ISO File**, then click **Continue**.
-3. Choose the ISO, click **Create**, then start the machine.
+3. Choose the ISO, then click **Create**. The machine starts from the ISO once it's made.
 4. Install the system in the machine's window. Set the language and your account in its installer.
 5. When the installer asks you to remove the medium, choose **I/O > Disc > Eject** in the window.
 6. [Install the guest agent by hand](#install-the-guest-agent-by-hand).
 
-To create and start the machine in Terminal:
+To create the machine in Terminal and start it once it's made:
 
 ```sh
-osmates vm create mine --image linux-iso --iso ~/Downloads/distro-arm64.iso
-osmates vm start mine
+osmates vm create mine --image linux-iso --iso ~/Downloads/distro-arm64.iso --start
 ```
 
 The machine runs on the OSMates engine, whose window takes keys at the installer's boot menu. To run it on Apple Virtualization for Rosetta, set **Engine** in the form, or add `--engine virtualization`.

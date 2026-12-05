@@ -8,7 +8,7 @@ A Debian, Ubuntu, or Fedora server starts from its vendor's cloud image and has 
 2. Select **Debian 13 (trixie)**, **Ubuntu 26.04 LTS**, or **Fedora 44 Cloud**, then click **Continue**.
 3. Enter a name. Your public keys from `~/.ssh` are already selected under **Public Keys**.
 4. Under **Account**, enter a password twice, or leave it empty.
-5. Click **Create**, then start the machine.
+5. Click **Create**. The server starts once it's made.
 
 The first machine from an image downloads it. The account has your Mac's user name, your SSH keys, sudo without a password, and the [password](#give-the-account-a-password) you gave, if any.
 
