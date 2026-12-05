@@ -55,14 +55,18 @@ sudo pacman -S --needed vulkan-virtio vulkan-tools
 
 ## Use more than one display
 
-A Linux machine on the OSMates engine has up to 4 displays, each in its own window. On Apple Virtualization it has one.
+A Linux machine has up to 4 displays, each in its own window. On Apple Virtualization, more than one needs 3D acceleration, so macOS 27. Without it, the machine has one display, and **Displays** in Machine Settings says why.
 
 1. Choose **Machine > Machine Settings**, then click **Display**.
 2. Choose a number in **Displays**.
 
-A running machine gets the new displays at once, as monitors plugged in. In Terminal, run `osmates vm set dev --displays 2`.
+A running machine gets the new displays at once, as monitors plugged in. In Terminal, run `osmates vm set dev --displays 2`. On Apple Virtualization, the number stays while 3D acceleration is off, for when you turn it on.
 
-Type and point in any display's window, and drag windows from one display to another. Arrange the displays in the guest's display settings. Until the guest agent runs, the pointer works on Display 1 only. It stays there on a desktop other than X11, GNOME, KDE Plasma, and Hyprland.
+Type and point in any display's window, and drag windows from one display to another. Arrange the displays in the guest's display settings.
+
+On Xfce, a new display goes to the right of the others, or below them where the row would pass 8192 pixels. Xfce also opens its display settings for it.
+
+Until the guest agent runs, the pointer works on Display 1 only, and on Apple Virtualization on none. It stays on Display 1 on a desktop other than X11, GNOME, KDE Plasma, and Hyprland.
 
 ## Size each display
 

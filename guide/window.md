@@ -28,7 +28,9 @@ A Linux machine's other displays open in windows of their own, and each sets its
 
 ## Use the pointer
 
-Over a Linux machine's display on the OSMates engine, your Mac's pointer takes the shape of the guest's pointer, such as an arrow or a text cursor. It moves with your hand at once. While an agent drives the machine, your Mac's arrow shows and the guest draws its own pointer. Omarchy draws its own pointer too, and your Mac's pointer hides over its display.
+Over a Linux machine's display, your Mac's pointer takes the shape of the guest's pointer, such as an arrow or a text cursor. It moves with your hand at once. On Apple Virtualization, this needs 3D acceleration, and your Mac's arrow shows until the guest agent runs.
+
+While an agent drives the machine, your Mac's arrow shows and the guest draws its own pointer. Omarchy draws its own pointer too, and your Mac's pointer hides over its display.
 
 ## Capture the pointer for games
 
