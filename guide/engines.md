@@ -15,7 +15,7 @@ A desktop, Linux from an ISO, or a server from the library can run on the other 
 
 ## Choose an engine for Linux
 
-The OSMates engine has 3D acceleration on every macOS that OSMates runs on, a camera, a security key, up to 4 displays, and keys at the boot menu. Apple Virtualization has Rosetta for x86_64 programs. On macOS 27, it adds Secure Boot, and 3D acceleration with up to 4 displays.
+The OSMates engine has 3D acceleration on every macOS that OSMates runs on, a camera, a security key, up to 4 [displays](displays.md), and keys at the boot menu. Apple Virtualization has Rosetta for x86_64 programs. On macOS 27, it adds Secure Boot, and 3D acceleration with up to 4 displays.
 
 On macOS 26, a Linux machine gets Rosetta or 3D acceleration, not both, and Apple Virtualization shows one display. Choose Apple Virtualization for a desktop only when you need Rosetta, or Secure Boot on macOS 27.
 
@@ -38,7 +38,7 @@ On macOS 26, a Linux machine gets Rosetta or 3D acceleration, not both, and Appl
 | 3D acceleration | No, drawn in software | Yes, with a display | Yes, with a display, macOS 27 | Metal | No |
 | Keys at the boot menu with 3D on | Not applicable | Yes | No | Not applicable | Not applicable |
 | Suspend, and memory in snapshots | Yes | Yes, with 3D off | Yes, with 3D off | Yes | Yes |
-| Displays | 1 | Up to 4 | Up to 4 with 3D acceleration, macOS 27; 1 without | 1 | 1 |
+| [Displays](displays.md) | 1 | Up to 4 | Up to 4 with 3D acceleration, macOS 27; 1 without | 1 | 1 |
 | Nested virtualization, M3 or later | Yes | Yes | Yes | No | No |
 | Network activity with Open access | Shown | Shown | Not shown | Not shown | Shown |
 | [Credentials](credentials.md) with Open access | Yes | Yes | No | No | No credentials |

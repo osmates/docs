@@ -12,7 +12,7 @@ A paused or stopped window says why. Once the cause is gone, click **Resume** or
 
 ## Use the toolbar
 
-To add **Force Stop**, **Restart**, or **Capture Keyboard**, choose **View > Customize Toolbar**.
+To add **Force Stop**, **Restart**, **Capture Keyboard**, or a Linux machine's **All Displays**, choose **View > Customize Toolbar**.
 
 Actions not in the toolbar are in the Machine and I/O menus. To change the hardware, see [Change a machine's settings](settings.md).
 
@@ -20,11 +20,15 @@ Actions not in the toolbar are in the Machine and I/O menus. To change the hardw
 
 Drag the window's edge to change the guest's resolution, if the guest supports it. For a fixed size, see [Change the display](settings.md#change-the-display).
 
-To fill the screen, choose **View > Enter Full Screen**. The toolbar stays unless you turn off **View > Always Show Toolbar in Full Screen**. While the keyboard is captured, release it to reach the menu bar and Dock.
+When you unplug a screen, the window moves to another one and shrinks to fit. The machine keeps its resolution until you resize the window.
 
-When you unplug a screen, the window moves to another one and shrinks to fit. The machine keeps its resolution until you resize the window, or takes the new screen's size in full screen.
+Each of a Linux machine's displays has a window of its own, which sets that display's resolution the same way, as [Use several displays](displays.md#size-each-display) explains. Each of these windows opens on the screen it was last on. When you plug that screen in again, the window goes back to it, unless you moved the window meanwhile.
 
-A Linux machine's other displays open in windows of their own, and each sets its display's resolution the same way, as [Size each display](linux-graphics.md#size-each-display) explains. Each of these windows opens on the screen it was last on. When you plug that screen in again, the window goes back to it, unless you moved the window meanwhile.
+## Use full screen
+
+To fill a screen with the window, choose **View > Enter Full Screen**. The machine takes the screen's size, and takes the new screen's size if you unplug that screen. The toolbar stays unless you turn off **View > Always Show Toolbar in Full Screen**. While the keyboard is captured, the menu bar and Dock hide, so release the keyboard to reach them.
+
+A Linux machine with more than one display can fill every screen at once, one display per screen. Choose **View > Enter Full Screen on All Displays**, as [Use several displays](displays.md#fill-every-screen-of-your-mac) explains. There, unplugging a screen takes its display away instead.
 
 ## Use the pointer
 

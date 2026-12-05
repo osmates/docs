@@ -16,7 +16,7 @@ OSMates checks each download against the vendor's checksum, and later machines r
 
 ## Choose the engine
 
-A desktop runs on the OSMates engine, which draws it on your Mac's GPU on macOS 26 and macOS 27. It also gets sound, a camera, a security key, up to 4 displays, and keys at the boot menu. It has no Rosetta or Secure Boot.
+A desktop runs on the OSMates engine, which draws it on your Mac's GPU on macOS 26 and macOS 27. It also gets sound, a camera, a security key, up to 4 [displays](displays.md), and keys at the boot menu. It has no Rosetta or Secure Boot.
 
 Apple Virtualization is the other choice under **Engine**, for Rosetta to run x86_64 programs, or Secure Boot on macOS 27. On macOS 27, it also draws on your Mac's GPU, with up to 4 displays. On macOS 26, it draws the desktop in software, on one display.
 

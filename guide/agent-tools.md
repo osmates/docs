@@ -18,7 +18,7 @@ An agent takes a screenshot, then acts on coordinates in it, with the screenshot
 
 Pressed keys and buttons go up when the agent's session ends, even if its program is killed.
 
-On a machine with more than one display, `screen_capture`, `screen_text`, and `input_actions` take `display`, counted from 0. A drag's `to_display` ends it on another display. Displays after the first take the pointer once the guest agent reports the desktop's layout.
+On a machine with [more than one display](displays.md), `screen_capture`, `screen_text`, and `input_actions` take `display`, counted from 0. A `frame_id` holds the call's points to its screenshot's display, and a drag's `to_display` ends it on another. Displays after the first take the pointer once the guest agent reports the desktop's layout.
 
 ## Window controls
 

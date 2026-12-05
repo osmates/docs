@@ -77,4 +77,4 @@ While Software Update offers an update, OSMates also saves the machine every 6 h
 
 ## Limits
 
-- A macOS machine has one display, the most Apple Virtualization gives it. **Displays** in Machine Settings shows 1 and says so. The window goes full screen on any of your Mac's screens.
+- A macOS machine has one display, the most Apple Virtualization gives it. **Displays** in Machine Settings shows 1 and says so, and **View > Enter Full Screen on All Displays** stays dimmed. The window goes full screen on any of your Mac's screens.
