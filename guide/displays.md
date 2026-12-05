@@ -25,15 +25,13 @@ Until the guest agent runs, the pointer works on Display 1 only, and on Apple Vi
 
 ## Fill every screen of your Mac
 
-Choose **View > Enter Full Screen on All Displays**. Each screen shows one display in full screen, up to 4, with Display 1 on the menu bar's screen. The guest arranges the displays as your Mac arranges its screens.
+Choose **View > Enter Full Screen on All Displays**. Each screen shows one display in full screen, up to 4, with Display 1 on the menu bar's screen. The guest arranges the displays as your Mac arranges its screens. Where that would pass Xfce's 8192 pixels, they go in rows instead.
 
 While it lasts, plugging in a screen adds a display. Unplugging one takes its display away, and the guest moves that display's windows to the others. Control-Command-F still acts on one window.
 
 To leave, choose **View > Exit Full Screen on All Displays**. The machine goes back to its number of displays.
 
 The command needs **Displays have separate Spaces**. Choose **Apple menu > System Settings**, click **Desktop & Dock** in the sidebar, then turn it on under **Mission Control**. The change takes effect after you log out.
-
-With the toolbar shown in full screen, displays on screens one above another don't touch in the guest. To make them touch, turn off **View > Always Show Toolbar in Full Screen**.
 
 ## Size each display
 
@@ -47,7 +45,7 @@ Terminal and agents count displays from 0, so Display 2 is 1. To give it a size:
 osmates vm resize dev 1920x1080 --scale 1 --display 1
 ```
 
-Only Display 1's size stays with the machine. Another display takes its window's size again at the next start. A size set in Terminal or in the guest lasts until the machine stops.
+Only Display 1's size stays with the machine. Another display takes its window's size at each start, so a size set in Terminal or the guest lasts until the machine stops.
 
 Agents name a display the same way: `--display` in [Terminal](cli.md#click-and-type-in-a-machine), and `display` in the [MCP tools](agent-tools.md#screenshots-and-input).
 
