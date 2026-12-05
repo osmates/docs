@@ -60,6 +60,16 @@ OSMates notifies you when a creation finishes, space or memory runs low, or a ma
 
 Click a notification to open the machine. The same notification appears at most once every 30 minutes. To change how they look, choose **Apple menu > System Settings**, click **Notifications** in the sidebar, then click **OSMates**.
 
-## If the library says OSMates Isn't Running
+## If the library can't reach the background service
 
-The background service has stopped answering, and machine actions stay dimmed. Click **Register**, **Try Again**, or **Open Login Items Settings**, whichever the library shows. See [Start the background service](install.md#start-the-background-service).
+The library shows the service's problem in place of your machines, and machine actions stay dimmed. Click the button under it:
+
+| The library shows | Click |
+|---|---|
+| Background Service Is Off | **Turn On** |
+| Allow OSMates in System Settings | **Open Login Items Settings**, then turn on **OSMates** and return to OSMates |
+| Background Service Didn't Start | **Try Again** |
+| OSMates Is Missing a Part | **Open Download Page**, then [install OSMates](install.md) again |
+| Background Service Isn't Responding | **Try Again**, or **Collect Diagnostics** to [report a problem](report-a-problem.md) |
+
+To see the same problem and button in Settings, choose **OSMates > Settings**, then click **General** in the sidebar.
