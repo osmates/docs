@@ -54,7 +54,7 @@ On the OSMates engine, the machine reads the ISO where it is, also on an externa
 
 On Apple Virtualization, an ISO on another drive than the machine is copied into the machine when you create it. The form says so under the file, and **Needed** counts its size. Ejecting the disc deletes the copy.
 
-An ISO for x86_64 PCs is refused. Until the system is installed, the machine starts only from its ISO, and a start without it fails and says why.
+An ISO for x86_64 PCs is refused.
 
 ## Install the guest agent by hand
 
@@ -67,3 +67,17 @@ For an image without cloud-init, create the machine with `--display`, then answe
 3. Run the command as root in the guest.
 
 The command needs systemd or OpenRC. It adds no account and no SSH keys.
+
+## If the machine has nothing to start from
+
+Until the installer writes its boot loader to the disk, the machine starts only from its ISO. Without the ISO, the start fails and names the ISO it can't open, or the one you made the machine from.
+
+1. Click **Insert Disc** in the message, or put the ISO back where it was.
+2. Start the machine, then finish the installation in its window.
+
+In Terminal:
+
+```sh
+osmates vm disc insert mine ~/Downloads/distro-arm64.iso
+osmates vm start mine
+```
