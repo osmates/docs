@@ -4,7 +4,7 @@ Short answers to what people ask before they buy or install OSMates, each with t
 
 ## Does it run on Linux or on an Intel Mac?
 
-No. OSMates needs a Mac with Apple silicon on macOS 27 or later, as [Requirements](requirements.md) lists.
+No. OSMates needs macOS 26.4 or later on a Mac with Apple silicon, as [Requirements](requirements.md) lists.
 
 ## Can I run x64 systems?
 
@@ -12,7 +12,7 @@ No, every machine runs an Arm64 system. Windows 11 for Arm runs x64 programs its
 
 ## Which engine runs each system?
 
-The OSMates engine runs Windows and FreeBSD. Apple Virtualization runs macOS and Linux, but a Linux server from the library can run on the OSMates engine instead. See [What each system supports](engines.md).
+The OSMates engine runs Windows, FreeBSD, Linux desktops, and Linux from an ISO. Apple Virtualization runs macOS and Linux servers. A Linux desktop, Linux from an ISO, or a server from the library can run on the other engine when you choose it at creation. See [What each system supports](engines.md).
 
 ## Does Windows get 3D?
 

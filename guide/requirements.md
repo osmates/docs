@@ -1,13 +1,24 @@
 # Requirements
 
-You need macOS 27 or later on a Mac with Apple silicon, plus memory and disk space for each machine.
+You need macOS 26.4 or later on a Mac with Apple silicon, plus memory and disk space for each machine.
 
 ## Check your Mac
 
-1. Choose **Apple menu > About This Mac** and check that it shows macOS 27 or later.
+1. Choose **Apple menu > About This Mac** and check that it shows macOS 26.4 or later.
 2. Check the free space on the volume that holds your home folder.
 
 New Machine shows the space a machine needs before you create it. The free-space limits are in [Manage disk space](storage.md#keep-room-on-your-mac).
+
+## What needs macOS 27
+
+On macOS 26, OSMates runs Windows, Linux, and macOS machines with networks, snapshots, and agents. These need macOS 27 or later on your Mac:
+
+- [USB devices](usb.md) in any machine.
+- [3D acceleration](linux-graphics.md#use-3d-acceleration) and [Secure Boot](linux-use.md#use-secure-boot) for Linux on Apple Virtualization. Linux desktops run on the OSMates engine, which has 3D on macOS 26 too, as does a server you create there.
+- Unattended setup of a [macOS machine](macos.md), and [macOS for Xcode](macos-xcode.md).
+- The guest's own CPU time in a machine's **Usage** on the OSMates engine.
+
+A macOS 27 machine needs macOS 26.6 or later on your Mac. The fix for macOS machines that break after an update needs macOS 27.2, as [Known issues](known-issues.md#macos-machine-breaks-after-an-update) says.
 
 ## What each machine gets
 

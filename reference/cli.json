@@ -228,7 +228,7 @@
                 "valueName": "scale"
               },
               {
-                "abstract": "Linux with a display: draw with the Mac's GPU, OpenGL ES 3.0. Default: on for debian-13-desktop and omarchy.",
+                "abstract": "Linux with a display: draw with the Mac's GPU, OpenGL ES 3.0. Default: on for debian-13-desktop, omarchy and fedora-44-workstation-iso.",
                 "discussion": "A machine with 3D can't be suspended or keep its memory in a snapshot.",
                 "isOptional": true,
                 "isRepeating": false,
@@ -248,7 +248,7 @@
                 "valueName": "3d"
               },
               {
-                "abstract": "Linux with a display: draw with the Mac's GPU, OpenGL ES 3.0. Default: on for debian-13-desktop and omarchy.",
+                "abstract": "Linux with a display: draw with the Mac's GPU, OpenGL ES 3.0. Default: on for debian-13-desktop, omarchy and fedora-44-workstation-iso.",
                 "discussion": "A machine with 3D can't be suspended or keep its memory in a snapshot.",
                 "isOptional": true,
                 "isRepeating": false,
@@ -308,12 +308,12 @@
                 "valueName": "no-secure-boot"
               },
               {
-                "abstract": "A Linux cloud image's engine: virtualization for Apple Virtualization, or hypervisor for the OSMates engine. Default: virtualization.",
+                "abstract": "A Linux machine's engine: hypervisor for the OSMates engine, or virtualization for Apple Virtualization. Default: hypervisor for a desktop or an ISO you install, virtualization otherwise.",
                 "allValues": [
                   "virtualization",
                   "hypervisor"
                 ],
-                "discussion": "The OSMates engine adds the Mac's battery, the back and forward mouse buttons, and sound. It has no Rosetta or Secure Boot. `osmates vm info` shows a machine's engine.",
+                "discussion": "The OSMates engine has 3D acceleration on every macOS OSMates runs on, sound, a camera, a security key, up to 4 displays and the Mac's battery. Apple Virtualization has Rosetta, and from macOS 27 Secure Boot and 3D acceleration, with up to 4 displays. `osmates vm images` names each image's engines; `osmates vm info` names a machine's.",
                 "isOptional": true,
                 "isRepeating": false,
                 "kind": "option",
@@ -371,7 +371,7 @@
               },
               {
                 "abstract": "macOS: a restore image (IPSW) file to install instead of the newest one.",
-                "discussion": "One older than macOS 27 runs Setup Assistant in the machine's window, which asks for the account.",
+                "discussion": "One older than macOS 27, or any on a Mac older than macOS 27, runs Setup Assistant in the machine's window, which asks for the account.",
                 "isOptional": true,
                 "isRepeating": false,
                 "kind": "option",
@@ -391,7 +391,7 @@
               },
               {
                 "abstract": "Windows: Microsoft's Windows 11 ISO for Arm. linux-iso: the arm64 ISO to install from.",
-                "discussion": "OSMates checks a Windows ISO before it copies anything, and says why when it can't install from it. linux-iso puts the ISO in the DVD drive without copying it, and you install in the machine's window.",
+                "discussion": "OSMates checks a Windows ISO before it copies anything, and says why when it can't install from it. linux-iso puts the ISO in the DVD drive, and you install in the machine's window. It copies the ISO only for Apple Virtualization, when the ISO is on another volume than the machine: the copy takes the ISO's size until you eject it.",
                 "isOptional": true,
                 "isRepeating": false,
                 "kind": "option",
@@ -410,7 +410,7 @@
                 "valueName": "iso"
               },
               {
-                "abstract": "Read the account's password from standard input: Windows, macOS 27 and Linux desktops need one.",
+                "abstract": "Read the account's password from standard input: Windows, Linux desktops and macOS 27 on a Mac with macOS 27 need one.",
                 "discussion": "OSMates keeps a macOS or Windows password in your Keychain, to sign in. A Linux password is hashed on this Mac for the guest and never kept. It signs in at the guest's screen and console; SSH takes keys only.",
                 "isOptional": true,
                 "isRepeating": false,
@@ -733,7 +733,7 @@
               }
             ],
             "commandName": "create",
-            "discussion": "With no options, makes a Debian 13 machine. `osmates vm images` lists the other systems and their defaults.\n\nWindows needs Microsoft's Windows 11 ISO for Arm in --iso, and a password from --password-stdin. macOS downloads Apple's newest restore image, tens of gigabytes, unless --ipsw names one. From macOS 27 on, it needs --password-stdin too, as a Linux desktop does. A Linux server takes one if you give it.\n\nControl-C deletes the unfinished machine and keeps the download. A creation that failed or stopped with osmatesd goes on with --resume, or goes with `osmates vm delete`.\n\nEach system's options: https://osmates.com/docs/create-machine\n\nExamples:\n$ osmates vm create dev\n$ osmates vm create web --image ubuntu-26.04 --memory 8G\n$ printf '%s\\n' \"$PASSWORD\" | osmates vm create win --image windows --iso Win11_Arm64.iso --password-stdin\n$ printf '%s\\n' \"$PASSWORD\" | osmates vm create desk --image debian-13-desktop --password-stdin",
+            "discussion": "With no options, makes a Debian 13 machine. `osmates vm images` lists the other systems and their defaults.\n\nWindows needs Microsoft's Windows 11 ISO for Arm in --iso, and a password from --password-stdin. macOS downloads Apple's newest restore image, tens of gigabytes, unless --ipsw names one. From macOS 27 on, on a Mac with macOS 27 or later, it needs --password-stdin too, as a Linux desktop does. A Linux server takes one if you give it.\n\nControl-C deletes the unfinished machine and keeps the download. A creation that failed or stopped with osmatesd goes on with --resume, or goes with `osmates vm delete`.\n\nEach system's options: https://osmates.com/docs/create-machine\n\nExamples:\n$ osmates vm create dev\n$ osmates vm create web --image ubuntu-26.04 --memory 8G\n$ printf '%s\\n' \"$PASSWORD\" | osmates vm create win --image windows --iso Win11_Arm64.iso --password-stdin\n$ printf '%s\\n' \"$PASSWORD\" | osmates vm create desk --image debian-13-desktop --password-stdin",
             "shouldDisplay": true,
             "superCommands": [
               "osmates",
@@ -2265,7 +2265,7 @@
               },
               {
                 "abstract": "Draw a Linux machine's display with the Mac's GPU, OpenGL ES 3.0, from its next start.",
-                "discussion": "--no-3d goes back to the engine's 2D display. A machine with 3D can't be suspended or keep its memory in a snapshot. debian-13-desktop and omarchy machines have it from their creation.",
+                "discussion": "--no-3d goes back to the engine's 2D display. A machine with 3D can't be suspended or keep its memory in a snapshot. debian-13-desktop, omarchy and fedora-44-workstation-iso machines have it from their creation.",
                 "isOptional": true,
                 "isRepeating": false,
                 "kind": "flag",
@@ -2285,7 +2285,7 @@
               },
               {
                 "abstract": "Draw a Linux machine's display with the Mac's GPU, OpenGL ES 3.0, from its next start.",
-                "discussion": "--no-3d goes back to the engine's 2D display. A machine with 3D can't be suspended or keep its memory in a snapshot. debian-13-desktop and omarchy machines have it from their creation.",
+                "discussion": "--no-3d goes back to the engine's 2D display. A machine with 3D can't be suspended or keep its memory in a snapshot. debian-13-desktop, omarchy and fedora-44-workstation-iso machines have it from their creation.",
                 "isOptional": true,
                 "isRepeating": false,
                 "kind": "flag",
@@ -2384,8 +2384,8 @@
                 "valueName": "no-security-key"
               },
               {
-                "abstract": "The displays of a machine on the OSMates engine, 1 to 4, from its next start.",
-                "discussion": "Linux draws each in a window of its own. The Windows display driver draws only the first, and with more than one, that display loses its EDID modes, 120 Hz among them.",
+                "abstract": "The displays of a machine on the OSMates engine, or of a Linux machine on Apple Virtualization, 1 to 4.",
+                "discussion": "Linux draws each in a window of its own, and a running machine connects or disconnects them at once, as monitors plug in. On Apple Virtualization, Linux needs 3D acceleration for more than one, which needs macOS 27; a macOS machine has one. The Windows display driver draws only the first, and with more than one, that display loses its EDID modes, 120 Hz among them; Windows takes the count from its next start.",
                 "isOptional": true,
                 "isRepeating": false,
                 "kind": "option",
@@ -2504,7 +2504,7 @@
               }
             ],
             "commandName": "set",
-            "discussion": "Most settings change at once, also while the machine runs. --cpus, --memory, --processor-name, --network, --rosetta, --3d, --secure-boot, --security-key, --displays, --hdr and --nested-virtualization change only while it's shut down.\n\n--disk grows the disk of a shut-down machine as a job that Control-C cancels. The other options apply once the disk has grown.\n\nA machine from a spec file changes only while it runs. Then only its clipboard, shortcuts, shares, forwards and --keep-awake change, and on the OSMates engine its mute, microphone and camera. A clone made with --preset agent-sandbox takes no clipboard and no share.\n\nEach setting in the app: https://osmates.com/docs/settings\n\nExamples:\n$ osmates vm set dev --cpus 8 --memory 16G\n$ osmates vm set dev --share code=$HOME/src --forward 8080:80\n$ osmates vm set dev --clipboard off",
+            "discussion": "Most settings change at once, also while the machine runs. --cpus, --memory, --processor-name, --network, --rosetta, --3d, --secure-boot, --security-key, --hdr and --nested-virtualization change only while it's shut down, and so does --displays, except on a Linux machine, which plugs its displays in at once.\n\n--disk grows the disk of a shut-down machine as a job that Control-C cancels. The other options apply once the disk has grown.\n\nA machine from a spec file changes only while it runs. Then only its clipboard, shortcuts, shares, forwards and --keep-awake change, and on the OSMates engine its mute, microphone and camera. A clone made with --preset agent-sandbox takes no clipboard and no share.\n\nEach setting in the app: https://osmates.com/docs/settings\n\nExamples:\n$ osmates vm set dev --cpus 8 --memory 16G\n$ osmates vm set dev --share code=$HOME/src --forward 8080:80\n$ osmates vm set dev --clipboard off",
             "shouldDisplay": true,
             "superCommands": [
               "osmates",
@@ -3608,6 +3608,26 @@
                 "valueName": "scale"
               },
               {
+                "abstract": "The display, from 0 to 3: a Linux machine can have up to 4, and on Apple Virtualization that needs 3D acceleration.",
+                "defaultValue": "0",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "display"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "display"
+                },
+                "shouldDisplay": true,
+                "valueName": "display"
+              },
+              {
                 "abstract": "Print machine-readable JSON.",
                 "isOptional": true,
                 "isRepeating": false,
@@ -3628,7 +3648,7 @@
               }
             ],
             "commandName": "resize",
-            "discussion": "A running Windows machine shows the new size within a second at a user's desktop or its lock screen; at the login screen or a User Account Control prompt it waits for that desktop. Windows takes a new scale on the user's desktop and draws at it from the next sign-in, so a scale set at the login screen or on a stopped machine shows from the second. A Linux X11 desktop changes its mode, and the result says when it keeps its own; at scale 2 Hyprland draws at twice the size, GNOME does with 3D acceleration on, and Xfce keeps its own scale; a Linux console keeps its own mode inside the new size, with bars around it; a macOS machine keeps the scale and density its window gave it. A stopped machine starts with the new display.",
+            "discussion": "A running Windows machine shows the new size within a second at a user's desktop or its lock screen; at the login screen or a User Account Control prompt it waits for that desktop. Windows takes a new scale on the user's desktop and draws at it from the next sign-in, so a scale set at the login screen or on a stopped machine shows from the second. A Linux X11 desktop changes its mode, and the result says when it keeps its own; GNOME, Plasma and Hyprland take the mode and the scale of the display, and Xfce keeps one scale for every display; the displays beside it move with its new size. A Linux console keeps its own mode inside the new size, with bars around it; a macOS machine keeps the scale and density its window gave it. A stopped machine starts with the new display 0; a display after the first takes the size of its window again at the next start.",
             "shouldDisplay": true,
             "superCommands": [
               "osmates",
@@ -3792,7 +3812,7 @@
                 "valueName": "machine"
               },
               {
-                "abstract": "The display, from 0: a Windows machine on the OSMates engine can have up to 4.",
+                "abstract": "The display, from 0 to 3: a Linux machine can have up to 4, and on Apple Virtualization that needs 3D acceleration.",
                 "defaultValue": "0",
                 "isOptional": true,
                 "isRepeating": false,
@@ -3855,7 +3875,7 @@
                 "valueName": "machine"
               },
               {
-                "abstract": "The display, from 0: a Windows machine on the OSMates engine can have up to 4.",
+                "abstract": "The display, from 0 to 3: a Linux machine can have up to 4, and on Apple Virtualization that needs 3D acceleration.",
                 "defaultValue": "0",
                 "isOptional": true,
                 "isRepeating": false,
@@ -4230,7 +4250,7 @@
                 "valueName": "machine"
               },
               {
-                "abstract": "The display, from 0: a Windows machine on the OSMates engine can have up to 4.",
+                "abstract": "The display, from 0 to 3: a Linux machine can have up to 4, and on Apple Virtualization that needs 3D acceleration.",
                 "defaultValue": "0",
                 "isOptional": true,
                 "isRepeating": false,
@@ -4495,6 +4515,26 @@
                 "valueName": "y"
               },
               {
+                "abstract": "The display, from 0 to 3: a Linux machine can have up to 4, and on Apple Virtualization that needs 3D acceleration.",
+                "defaultValue": "0",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "display"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "display"
+                },
+                "shouldDisplay": true,
+                "valueName": "display"
+              },
+              {
                 "abstract": "The frame the coordinates come from, as vm screenshot prints it. The input is refused when the display has shown another size, or the machine started again, since.",
                 "isOptional": true,
                 "isRepeating": false,
@@ -4550,6 +4590,26 @@
                 "parsingStrategy": "default",
                 "shouldDisplay": true,
                 "valueName": "y"
+              },
+              {
+                "abstract": "The display, from 0 to 3: a Linux machine can have up to 4, and on Apple Virtualization that needs 3D acceleration.",
+                "defaultValue": "0",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "display"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "display"
+                },
+                "shouldDisplay": true,
+                "valueName": "display"
               },
               {
                 "abstract": "Keys to hold, joined by +, such as shift or ctrl+alt.",
@@ -4729,6 +4789,45 @@
                 },
                 "shouldDisplay": true,
                 "valueName": "button"
+              },
+              {
+                "abstract": "The display, from 0 to 3: a Linux machine can have up to 4, and on Apple Virtualization that needs 3D acceleration.",
+                "defaultValue": "0",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "display"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "display"
+                },
+                "shouldDisplay": true,
+                "valueName": "display"
+              },
+              {
+                "abstract": "The display the points after the first are on, from 0 to 3. Default: --display.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "to-display"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "to-display"
+                },
+                "shouldDisplay": true,
+                "valueName": "to-display"
               }
             ],
             "commandName": "drag",
@@ -4767,6 +4866,26 @@
                 "parsingStrategy": "default",
                 "shouldDisplay": true,
                 "valueName": "y"
+              },
+              {
+                "abstract": "The display, from 0 to 3: a Linux machine can have up to 4, and on Apple Virtualization that needs 3D acceleration.",
+                "defaultValue": "0",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "display"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "display"
+                },
+                "shouldDisplay": true,
+                "valueName": "display"
               },
               {
                 "abstract": "Keys to hold, joined by +, such as shift or ctrl+alt.",
@@ -7906,7 +8025,7 @@
                 "valueName": "region"
               },
               {
-                "abstract": "The display, counted from 0. Default: 0. A Windows machine on the OSMates engine can have up to 4.",
+                "abstract": "The display, counted from 0. Default: 0. A Linux machine can have up to 4, and on Apple Virtualization that needs 3D acceleration.",
                 "isOptional": true,
                 "isRepeating": false,
                 "kind": "option",
@@ -8135,7 +8254,7 @@
                 "valueName": "screenshot"
               },
               {
-                "abstract": "The display, counted from 0. Default: 0. A Windows machine on the OSMates engine can have up to 4.",
+                "abstract": "The display, counted from 0. Default: 0. A Linux machine can have up to 4, and on Apple Virtualization that needs 3D acceleration.",
                 "isOptional": true,
                 "isRepeating": false,
                 "kind": "option",
@@ -8307,7 +8426,7 @@
                 "valueName": "min-confidence"
               },
               {
-                "abstract": "The display, counted from 0. Default: 0. A Windows machine on the OSMates engine can have up to 4.",
+                "abstract": "The display, counted from 0. Default: 0. A Linux machine can have up to 4, and on Apple Virtualization that needs 3D acceleration.",
                 "isOptional": true,
                 "isRepeating": false,
                 "kind": "option",
@@ -8917,6 +9036,25 @@
                 "valueName": "format"
               },
               {
+                "abstract": "The display the points, --frame-id and --screenshot-after are of, counted from 0. Default: 0. Displays after 0 take the pointer once the guest agent reports the desktop's layout.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "display"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "display"
+                },
+                "shouldDisplay": true,
+                "valueName": "display"
+              },
+              {
                 "abstract": "Print the tool's structured content as one line of JSON.",
                 "isOptional": true,
                 "isRepeating": false,
@@ -9107,6 +9245,25 @@
                 "valueName": "format"
               },
               {
+                "abstract": "The display the points, --frame-id and --screenshot-after are of, counted from 0. Default: 0. Displays after 0 take the pointer once the guest agent reports the desktop's layout.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "display"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "display"
+                },
+                "shouldDisplay": true,
+                "valueName": "display"
+              },
+              {
                 "abstract": "Print the tool's structured content as one line of JSON.",
                 "isOptional": true,
                 "isRepeating": false,
@@ -9153,6 +9310,25 @@
                 "parsingStrategy": "default",
                 "shouldDisplay": true,
                 "valueName": "points"
+              },
+              {
+                "abstract": "The display the points after the first are on, counted from 0. Default: --display.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "to-display"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "to-display"
+                },
+                "shouldDisplay": true,
+                "valueName": "to-display"
               },
               {
                 "abstract": "Keys to hold, joined by +, such as shift or ctrl+alt.",
@@ -9286,6 +9462,25 @@
                 },
                 "shouldDisplay": true,
                 "valueName": "format"
+              },
+              {
+                "abstract": "The display the points, --frame-id and --screenshot-after are of, counted from 0. Default: 0. Displays after 0 take the pointer once the guest agent reports the desktop's layout.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "display"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "display"
+                },
+                "shouldDisplay": true,
+                "valueName": "display"
               },
               {
                 "abstract": "Print the tool's structured content as one line of JSON.",
@@ -9518,6 +9713,25 @@
                 "valueName": "format"
               },
               {
+                "abstract": "The display the points, --frame-id and --screenshot-after are of, counted from 0. Default: 0. Displays after 0 take the pointer once the guest agent reports the desktop's layout.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "display"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "display"
+                },
+                "shouldDisplay": true,
+                "valueName": "display"
+              },
+              {
                 "abstract": "Print the tool's structured content as one line of JSON.",
                 "isOptional": true,
                 "isRepeating": false,
@@ -9700,6 +9914,25 @@
                 "valueName": "format"
               },
               {
+                "abstract": "The display the points, --frame-id and --screenshot-after are of, counted from 0. Default: 0. Displays after 0 take the pointer once the guest agent reports the desktop's layout.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "display"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "display"
+                },
+                "shouldDisplay": true,
+                "valueName": "display"
+              },
+              {
                 "abstract": "Print the tool's structured content as one line of JSON.",
                 "isOptional": true,
                 "isRepeating": false,
@@ -9860,6 +10093,25 @@
                 },
                 "shouldDisplay": true,
                 "valueName": "format"
+              },
+              {
+                "abstract": "The display the points, --frame-id and --screenshot-after are of, counted from 0. Default: 0. Displays after 0 take the pointer once the guest agent reports the desktop's layout.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "display"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "display"
+                },
+                "shouldDisplay": true,
+                "valueName": "display"
               },
               {
                 "abstract": "Print the tool's structured content as one line of JSON.",

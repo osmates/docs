@@ -630,6 +630,12 @@
                   ],
                   "type": "string"
                 },
+                "display": {
+                  "description": "This action's display; default the call's.",
+                  "maximum": 3,
+                  "minimum": 0,
+                  "type": "integer"
+                },
                 "duration": {
                   "description": "Seconds, at most 300.",
                   "type": "number"
@@ -741,6 +747,12 @@
                   "description": "Text to type, keys to press (ctrl+c), or modifiers held during a click or scroll.",
                   "type": "string"
                 },
+                "to_display": {
+                  "description": "A drag's end display, which its points after the first are on; default its display.",
+                  "maximum": 3,
+                  "minimum": 0,
+                  "type": "integer"
+                },
                 "x": {
                   "type": "number"
                 },
@@ -764,6 +776,12 @@
               "normalized_1000"
             ],
             "type": "string"
+          },
+          "display": {
+            "description": "The display the coordinates, frame_id and screenshot_after are of, from 0 (default). Displays after 0 take the pointer once the guest agent reports the desktop's layout.",
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
           },
           "format": {
             "description": "Default jpeg.",
@@ -6067,7 +6085,7 @@
             "type": "string"
           },
           "display": {
-            "description": "Which display, from 0 (default). A machine on the OSMates engine can have up to 4; input goes to display 0.",
+            "description": "Which display, from 0 (default). A Linux machine can have up to 4, and on Apple Virtualization that needs 3D acceleration.",
             "maximum": 3,
             "minimum": 0,
             "type": "integer"
@@ -6703,7 +6721,7 @@
             "type": "string"
           },
           "display": {
-            "description": "Which display, from 0 (default). A machine on the OSMates engine can have up to 4; input goes to display 0.",
+            "description": "Which display, from 0 (default). A Linux machine can have up to 4, and on Apple Virtualization that needs 3D acceleration.",
             "maximum": 3,
             "minimum": 0,
             "type": "integer"
@@ -6822,7 +6840,7 @@
         "additionalProperties": false,
         "properties": {
           "display": {
-            "description": "Which display, from 0 (default). A machine on the OSMates engine can have up to 4; input goes to display 0.",
+            "description": "Which display, from 0 (default). A Linux machine can have up to 4, and on Apple Virtualization that needs 3D acceleration.",
             "maximum": 3,
             "minimum": 0,
             "type": "integer"
@@ -8765,7 +8783,7 @@
             "type": "object"
           },
           "engine": {
-            "description": "A Linux cloud image: virtualization for Apple Virtualization, the default, or hypervisor for the OSMates engine, with battery and sound, without Rosetta.",
+            "description": "Linux: hypervisor for the OSMates engine or virtualization for Apple Virtualization. Default: hypervisor for a desktop or an ISO installed by hand, virtualization otherwise. The OSMates engine has 3D on every macOS, sound, a camera and a security key; Apple Virtualization has Rosetta.",
             "enum": [
               "virtualization",
               "hypervisor"
@@ -8799,7 +8817,7 @@
             "type": "string"
           },
           "password": {
-            "description": "The account's password. macos and windows: kept in the Keychain for vm_sign_in; required for windows, and for macos unless an IPSW older than macOS 27 is handed. linux: hashed, never kept; required for a desktop, optional for a server; SSH takes keys only.",
+            "description": "The account's password. macos and windows: kept in the Keychain for vm_sign_in; required for windows, and for macos unless an IPSW older than macOS 27 is handed or the Mac is older than macOS 27. linux: hashed, never kept; required for a desktop, optional for a server; SSH takes keys only.",
             "type": "string"
           },
           "product_key": {
@@ -16755,6 +16773,48 @@
             ],
             "type": "object"
           },
+          "DesktopLayout.Units": {
+            "enum": [
+              "logical",
+              "pixels"
+            ],
+            "type": "string"
+          },
+          "DesktopLayoutSource": {
+            "oneOf": [
+              {
+                "enum": [
+                  "agent"
+                ],
+                "type": "string"
+              },
+              {
+                "enum": [
+                  "device"
+                ],
+                "type": "string"
+              },
+              {
+                "properties": {
+                  "unreadable": {
+                    "properties": {
+                      "reason": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "reason"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "unreadable"
+                ],
+                "type": "object"
+              }
+            ]
+          },
           "DiscDrive": {
             "properties": {
               "disc": {
@@ -16824,6 +16884,9 @@
           },
           "DisplayPoint": {
             "properties": {
+              "display": {
+                "type": "integer"
+              },
               "x": {
                 "type": "integer"
               },
@@ -17952,7 +18015,6 @@
             },
             "required": [
               "elapsed",
-              "guestBusy",
               "guestCPUs",
               "macCPU"
             ],
@@ -17972,6 +18034,100 @@
               "nestedVirtualization"
             ],
             "type": "string"
+          },
+          "MachineDisplays": {
+            "properties": {
+              "desktop": {
+                "type": "string"
+              },
+              "displays": {
+                "items": {
+                  "$ref": "#/$defs/MachineDisplays.Entry"
+                },
+                "type": "array"
+              },
+              "source": {
+                "$ref": "#/$defs/DesktopLayoutSource"
+              },
+              "units": {
+                "$ref": "#/$defs/DesktopLayout.Units"
+              }
+            },
+            "required": [
+              "displays",
+              "source"
+            ],
+            "type": "object"
+          },
+          "MachineDisplays.Entry": {
+            "properties": {
+              "connected": {
+                "type": "boolean"
+              },
+              "display": {
+                "type": "integer"
+              },
+              "guestCursor": {
+                "$ref": "#/$defs/DisplayPoint"
+              },
+              "height": {
+                "type": "integer"
+              },
+              "place": {
+                "$ref": "#/$defs/MachineDisplays.Place"
+              },
+              "scale": {
+                "type": "integer"
+              },
+              "takesPointer": {
+                "type": "boolean"
+              },
+              "width": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "connected",
+              "display",
+              "scale",
+              "takesPointer"
+            ],
+            "type": "object"
+          },
+          "MachineDisplays.Place": {
+            "properties": {
+              "connector": {
+                "type": "string"
+              },
+              "height": {
+                "type": "integer"
+              },
+              "primary": {
+                "type": "boolean"
+              },
+              "scale": {
+                "type": "number"
+              },
+              "width": {
+                "type": "integer"
+              },
+              "x": {
+                "type": "integer"
+              },
+              "y": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "connector",
+              "height",
+              "primary",
+              "scale",
+              "width",
+              "x",
+              "y"
+            ],
+            "type": "object"
           },
           "MachineHardware": {
             "properties": {
@@ -18286,6 +18442,18 @@
             "enum": [
               "shared",
               "hostOnly"
+            ],
+            "type": "string"
+          },
+          "OneDisplayReason": {
+            "enum": [
+              "macOS",
+              "linuxWithout3D",
+              "linux3DNeedsMacOS",
+              "windows",
+              "freeBSD",
+              "otherSystem",
+              "noDisplay"
             ],
             "type": "string"
           },
@@ -20434,6 +20602,9 @@
           "display": {
             "$ref": "#/$defs/DisplayState"
           },
+          "displays": {
+            "$ref": "#/$defs/MachineDisplays"
+          },
           "egress": {
             "properties": {
               "allowed": {
@@ -20539,6 +20710,9 @@
           },
           "move": {
             "$ref": "#/$defs/JobID"
+          },
+          "oneDisplay": {
+            "$ref": "#/$defs/OneDisplayReason"
           },
           "repositoryShares": {
             "items": {
@@ -23408,10 +23582,16 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Changes the size of a machine's display in pixels, and a Windows or Linux machine's scale, 1 for 100% or 2 for 200%. A running Windows machine shows the size within a second at a user's desktop or its lock screen; at the login screen or a User Account Control prompt it waits for the desktop, and it draws at a new scale from the next sign-in. A Linux X11 desktop changes its mode and keeps its scale; Hyprland takes both; a Linux console keeps its own, with bars around it; a macOS machine keeps the scale its window gave it. A stopped machine starts with the display. The result says whether the display shows it, or what it waits for. Coordinates are of the new size: take a new screenshot.",
+      "description": "Changes the size of a machine's display in pixels, and a Windows or Linux machine's scale, 1 for 100% or 2 for 200%. A running Windows machine shows the size within a second at a user's desktop or its lock screen; at the login screen or a User Account Control prompt it waits for the desktop, and it draws at a new scale from the next sign-in. A Linux X11 desktop changes its mode and keeps one scale; GNOME, Plasma and Hyprland take both, for each display; a Linux console keeps its own, with bars around it; a macOS machine keeps the scale its window gave it. A stopped machine starts with the new display 0; one after it takes its window's size again at the next start. The result says whether the display shows it, or what it waits for. Coordinates are of the new size: take a new screenshot.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
+          "display": {
+            "description": "Which display, from 0 (default). A Linux machine can have up to 4, and on Apple Virtualization that needs 3D acceleration.",
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
           "height": {
             "description": "Pixels; for Linux and on the OSMates engine at most 4095, even for Linux at scale 2; for Windows 8184; on the OSMates engine at least 480, and for Windows at least 720 times the scale.",
             "maximum": 8192,
@@ -29213,6 +29393,9 @@
             ],
             "type": "object"
           },
+          "MacOSVersion": {
+            "type": "string"
+          },
           "USBAvailability": {
             "oneOf": [
               {
@@ -29281,6 +29464,25 @@
                 },
                 "required": [
                   "unavailable"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "needsMacOS": {
+                    "properties": {
+                      "minimum": {
+                        "$ref": "#/$defs/MacOSVersion"
+                      }
+                    },
+                    "required": [
+                      "minimum"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "needsMacOS"
                 ],
                 "type": "object"
               }

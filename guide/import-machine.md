@@ -96,7 +96,7 @@ OSMates first checks that your Mac supports the machine's hardware model.
 1. In the original app, resume the machine if it's suspended, then shut it down.
 2. In OSMates, choose **File > Open** and select its folder.
 3. Start the machine and sign in.
-4. Open **My Shared Files** and install **OSMates Agent.pkg**. For macOS 12, see [Install an older macOS](macos.md#install-an-older-macos).
+4. Open **My Shared Files** and install **OSMates Agent.pkg**. For macOS 12, see [Set up macOS yourself](macos.md#set-up-macos-yourself).
 
 To save the password for `osmates vm sign-in`, import in Terminal:
 

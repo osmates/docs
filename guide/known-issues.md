@@ -8,11 +8,11 @@ The issues run in this order: macOS, Windows, Linux, devices and files, imported
 
 An update inside a machine to macOS 14.8.9, 15.8, 15.8.1, or 26.7.x can break it. The screen stays black, or memory is capped at about 1.75 GB. The machine window and `osmates vm info` say when memory is capped.
 
-Apple fixed it for machines updated to 26.7.2 or 15.8.2 on a Mac with macOS 27.2 or later. A machine that was never updated can still break once.
+Apple fixed it for machines updated to 26.7.2 or 15.8.2 on a Mac with macOS 27.2 or later. A machine that was never updated can still break once. On a Mac with macOS 26, the fix doesn't apply, so the snapshot is the only way back.
 
 Workaround: update your Mac first, and keep a snapshot from before the machine's update.
 
-1. Update your Mac to macOS 27.2 or later.
+1. Update your Mac to macOS 27.2 or later, if it runs macOS 27.
 2. Update the machine with **Machine > Update macOS**, which saves a snapshot first. See [Update macOS inside a machine](macos.md#update-macos-inside-a-machine).
 3. If the update breaks the machine, revert to its `Before macOS <version>` snapshot.
 4. To use the version that breaks, install a new machine from its restore image.
@@ -82,15 +82,30 @@ Workaround: in the image's boot loader, add `console=hvc0 console=tty0` to the k
 
 ## GNOME or KDE picks the wrong scale
 
-With [3D acceleration](linux-graphics.md) on, a Linux desktop learns the display's size and can pick its own scale from it. GNOME keeps 100% in a window of about 800 by 450 or 800 by 500 points. KDE Plasma picks about 130%, or 225% with Retina on.
+With [3D acceleration](linux-graphics.md) on, a Linux desktop learns the display's size and can pick its own scale from it. GNOME keeps 100% in a window of about 800 by 450 or 800 by 500 points. Before you resize its window on the OSMates engine, KDE Plasma may pick about 130%, or 225% with Retina on.
 
-Workaround: set the scale in the desktop's display settings, or resize the window.
+Workaround: resize the window, which sets 100%, or 200% with Retina on. Or set the scale in the desktop's display settings.
+
+## Linux desktop shows an extra display
+
+On the OSMates engine, GNOME, KDE Plasma, and Hyprland list the firmware's 800 by 600 screen as one more display, named Unknown. No window shows it, but apps can open on it, and windows from a display you remove can move to it. At the GNOME login screen, a click lands to the right of the pointer.
+
+Workaround: turn the display off in the desktop.
+
+- On Omarchy, add this line to `~/.config/hypr/monitors.lua`, then restart the machine:
+
+  ```lua
+  hl.monitor({ output = "Unknown-1", disabled = true })
+  ```
+
+- On KDE Plasma, run `kscreen-doctor output.Unknown-1.disable` in a terminal. Plasma keeps this for the current number of displays, so run it again after you change the number.
+- GNOME has no workaround yet.
 
 ## A camera or microphone doesn't attach
 
 A Linux machine on Apple Virtualization, or a macOS machine, can refuse a USB camera, microphone, headset, or Bluetooth adapter. The attach fails with the reason.
 
-Workaround: attach the device to a Windows machine, or to a Linux server on the OSMates engine. See [Use USB devices](usb.md) and [What each system supports](engines.md).
+Workaround: attach the device to a Windows machine, or to a Linux machine on the OSMates engine. See [Use USB devices](usb.md) and [What each system supports](engines.md).
 
 ## Shared folder doesn't report deleted files
 

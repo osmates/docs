@@ -8,9 +8,10 @@ A problem with a workaround is in [Fix a known problem](known-issues.md). What d
 
 - Windows draws 3D in software, without your Mac's GPU. See [Use 3D graphics](windows-use.md#use-3d-graphics).
 - Windows draws only its first display, the one its virtio-win display driver drives.
+- A macOS machine has one display, and so does Linux on Apple Virtualization without 3D acceleration. Apple Virtualization gives them no more.
 - Windows and Linux show no HDR. Their display drivers draw 8-bit color only.
 - Linux with [3D acceleration](linux-graphics.md#limits) on can't suspend or keep memory in a snapshot.
-- Xfce, and GNOME without 3D acceleration, don't follow [Retina](linux-graphics.md#draw-sharp-on-a-retina-screen).
+- Xfce, and GNOME on Apple Virtualization without 3D acceleration, don't follow [Retina](linux-graphics.md#draw-sharp-on-a-retina-screen).
 
 ## Windows
 

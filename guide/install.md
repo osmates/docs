@@ -2,7 +2,7 @@
 
 Download OSMates, start its background service, and add the `osmates` command to Terminal.
 
-Requires macOS 27 or later on a Mac with Apple silicon.
+Requires macOS 26.4 or later on a Mac with Apple silicon.
 
 ## Download OSMates
 

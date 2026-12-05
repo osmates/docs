@@ -8,29 +8,37 @@ OSMates has two engines. The OSMates engine is OSMates' own virtual machine moni
 
 - Windows and FreeBSD run on the OSMates engine.
 - macOS runs on Apple Virtualization.
-- Linux runs on Apple Virtualization. A Debian, Ubuntu, or Fedora server made from a library image can run on the OSMates engine instead.
+- Linux desktops and Linux from an ISO run on the OSMates engine. The desktops are Debian 13 Desktop, Omarchy, and Fedora Workstation.
+- Linux servers run on Apple Virtualization: Debian, Ubuntu, and Fedora from the library, the server ISOs, the image for agents, disk images, and imported machines.
 
-Linux desktops, Omarchy, the image for agents, the server ISOs, disk images, and imported machines run on Apple Virtualization only. To put a server on the OSMates engine, choose it when you [create the server](linux.md#run-a-server-on-the-osmates-engine). You can't change a machine's engine later.
+A desktop, Linux from an ISO, or a server from the library can run on the other engine. Choose it under **Engine** when you [create the machine](create-machine.md#in-the-app), or with `--engine` in Terminal. You can't change a machine's engine later.
+
+## Choose an engine for Linux
+
+The OSMates engine has 3D acceleration on every macOS that OSMates runs on, a camera, a security key, up to 4 displays, and keys at the boot menu. Apple Virtualization has Rosetta for x86_64 programs. On macOS 27, it adds Secure Boot, and 3D acceleration with up to 4 displays.
+
+On macOS 26, a Linux machine gets Rosetta or 3D acceleration, not both, and Apple Virtualization shows one display. Choose Apple Virtualization for a desktop only when you need Rosetta, or Secure Boot on macOS 27.
 
 ## Features by system
 
-| Feature | Windows | Linux server, OSMates engine | Linux, Apple Virtualization | macOS | FreeBSD |
+| Feature | Windows | Linux, OSMates engine | Linux, Apple Virtualization | macOS | FreeBSD |
 |---|---|---|---|---|---|
-| Sound | Yes | Yes | Debian 13 Desktop, Omarchy, and Fedora Workstation | Yes | Yes |
+| Sound | Yes | Yes | Desktops | Yes | Yes |
 | Microphone switch takes effect | At once | At once | At the next start | At the next start | At once |
 | [Your Mac's camera](camera.md) | Yes | Yes | No | No | No |
 | [Security key](security-key.md) | Yes | Yes | No | No | No |
-| [USB devices](usb.md) | 8 USB 3 and 8 others at once | 8 USB 3 and 8 others at once | With a display, or after a restart | Yes | 8 USB 3 and 8 others at once |
+| [USB devices](usb.md), macOS 27 | 8 USB 3 and 8 others at once | 8 USB 3 and 8 others at once | With a display, or after a restart | Yes | 8 USB 3 and 8 others at once |
 | USB cameras, microphones, and Bluetooth adapters | Yes | Yes | Can be refused | Can be refused | Not tested |
 | Your Mac's battery | Yes | Yes | No | No | Yes |
 | Back and forward mouse buttons | Yes | Yes | No | No | Yes |
 | Processor Name setting | Yes | Yes | No | No | Yes |
-| Secure Boot | Always on | No | Yes, a setting | Not applicable | No |
+| Secure Boot | Always on | No | Yes, a setting, macOS 27 | Not applicable | No |
 | TPM 2.0 | Yes | No | No | No | No |
 | Rosetta for x86_64 programs | Not applicable | No | Yes, a setting | Not applicable | No |
-| 3D acceleration | No, drawn in software | Yes, with a display | Yes, with a display | Metal | No |
+| 3D acceleration | No, drawn in software | Yes, with a display | Yes, with a display, macOS 27 | Metal | No |
+| Keys at the boot menu with 3D on | Not applicable | Yes | No | Not applicable | Not applicable |
 | Suspend, and memory in snapshots | Yes | Yes, with 3D off | Yes, with 3D off | Yes | Yes |
-| Displays | 1 | Up to 4 | 1 | 1 | 1 |
+| Displays | 1 | Up to 4 | Up to 4 with 3D acceleration, macOS 27; 1 without | 1 | 1 |
 | Nested virtualization, M3 or later | Yes | Yes | Yes | No | No |
 | Network activity with Open access | Shown | Shown | Not shown | Not shown | Shown |
 | [Credentials](credentials.md) with Open access | Yes | Yes | No | No | No credentials |
@@ -39,7 +47,7 @@ Linux desktops, Omarchy, the image for agents, the server ISOs, disk images, and
 | Files dragged to or from the window | Yes | No | No | Yes | No |
 | Shared folders | Yes | Yes | Yes | Yes | No |
 
-No machine can suspend or keep memory in a snapshot while a USB device from your Mac is attached. A Windows machine also can't on its basic display.
+A cell that says macOS 27 needs macOS 27 or later on your Mac. No machine can suspend or keep memory in a snapshot while a USB device from your Mac is attached. A Windows machine also can't on its basic display.
 
 ## Other differences
 

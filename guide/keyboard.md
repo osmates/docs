@@ -7,6 +7,8 @@ Click in a machine's window and the guest gets every key, until Control-Option g
 1. Click inside the machine's display. The guest gets every key, Command-Q and Command-W included.
 2. Press Control-Option to give the keyboard back to your Mac.
 
+On a machine with more than one display, the guest keeps the keyboard as you click from one display's window to another.
+
 Until you click, the window's subtitle says Click to type. A window that Terminal or an agent opened takes two clicks: one brings it forward, the next captures keys.
 
 With VoiceOver on, Control-Option stays with VoiceOver. Choose **I/O > Release Keyboard** instead.

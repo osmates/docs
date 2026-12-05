@@ -2,6 +2,8 @@
 
 Attach a USB drive, security key, webcam, or other device plugged into your Mac to a running machine.
 
+Requires macOS 27 or later on your Mac. On macOS 26, **I/O > USB Devices** and the **USB** settings say so, and each machine keeps the devices it remembers for a Mac on 27.
+
 ## Give a device to OSMates
 
 macOS decides which app gets a USB device, and you choose once for each device.

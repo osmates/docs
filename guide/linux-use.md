@@ -25,7 +25,7 @@ For Retina and 3D acceleration, see [Displays and 3D in Linux](linux-graphics.md
 
 ## Run x86_64 programs with Rosetta
 
-Rosetta runs x86_64 programs in a Linux machine on Apple Virtualization. It's off on new machines, and the OSMates engine has none.
+Rosetta runs x86_64 programs in a Linux machine on Apple Virtualization. It's off on new machines, and the OSMates engine has none. Servers run on Apple Virtualization. Desktops run on the OSMates engine unless you choose Apple Virtualization when you [create them](linux-desktop.md#choose-the-engine). On macOS 26, a machine on Apple Virtualization has no 3D acceleration.
 
 1. Shut the machine down.
 2. Choose **Machine > Machine Settings**, then click **Hardware**.
@@ -45,7 +45,11 @@ printf '%s' ':rosetta:M::\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00
 
 ## Use Secure Boot
 
-Debian 13 and Ubuntu 26.04 start with Secure Boot on, as does any image with a boot loader Microsoft signed in 2011. Fedora 44's loader has only Microsoft's 2023 signature, so Fedora 44 starts with Secure Boot off and can't start with it on. The OSMates engine has no Secure Boot.
+Secure Boot needs Apple Virtualization and macOS 27 or later on your Mac. The OSMates engine has none for Linux, so a desktop has it only when you create it on Apple Virtualization.
+
+On Apple Virtualization, Debian 13, Debian 13 Desktop, and Ubuntu 26.04 start with Secure Boot on, as does any image with a boot loader Microsoft signed in 2011. Fedora 44's loader has only Microsoft's 2023 signature, so Fedora 44 starts with Secure Boot off and can't start with it on.
+
+On macOS 26, new machines start with it off. A machine made with it on a Mac with macOS 27 starts only once you turn it off, and its firmware keeps checking signatures until the machine starts on a Mac with macOS 27 again.
 
 With it on, most distributions load only signed kernel modules, so DKMS modules you build don't load. To check the state, run `mokutil --sb-state` in the machine.
 

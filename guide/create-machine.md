@@ -24,11 +24,12 @@ Machines you [made into templates](templates.md) are listed first. To bring a ma
 1. Choose **File > New Machine**.
 2. Select a system, then click **Continue**.
 3. Enter a name. For Windows, macOS, or a Linux desktop, enter a password too.
-4. Click **Create**.
+4. For Linux, check **Engine**. A desktop and Linux from an ISO start on **OSMates**, and a server on **Apple Virtualization**.
+5. Click **Create**.
 
 ![New Machine listing Linux systems, each with its download size](../images/create-machine-systems.png)
 
-The machine appears in the library while it downloads and installs. Quitting OSMates doesn't stop the creation. Linux and FreeBSD machines take your keys from `~/.ssh` for SSH, and a Linux server's password is optional.
+The machine appears in the library while it downloads and installs. Quitting OSMates doesn't stop the creation. Linux and FreeBSD machines take your keys from `~/.ssh` for SSH, and a Linux server's password is optional. A machine keeps its engine, as [What each system supports](engines.md#choose-an-engine-for-linux) explains.
 
 ## From a description
 

@@ -4,13 +4,15 @@ macOS installs in a machine from Apple's newest restore image for your Mac, or f
 
 ## Install macOS
 
+With macOS 27 or later on your Mac and in the machine, OSMates sets up the account and the guest agent for you.
+
 1. Choose **File > New Machine**.
 2. Select **macOS from Apple**, then click **Continue**.
 3. Enter a name, then a **Password** and **Verify** for the account.
 4. Check **Language & Region**, which starts with your Mac's settings, and **Resources**. Then click **Create**.
 5. Start the machine when creation finishes.
 
-For macOS 27 or later, creation starts the machine once to set up the account and the guest agent. The account then signs in by itself. If the machine shows a locked screen, which macOS doesn't report, run `osmates vm sign-in mac --locked`.
+Creation starts the machine once to set up the account and the guest agent. The account then signs in by itself. If the machine shows a locked screen, which macOS doesn't report, run `osmates vm sign-in mac --locked`.
 
 To create a British English machine with a Dvorak keyboard in Terminal, with the password in `$PASSWORD`:
 
@@ -22,16 +24,18 @@ osmates vm start mac
 
 Add `--ipsw` with the path of a restore image you have, and `--remote-login` to turn on Remote Login. To bring a machine from another app, see [Move a machine from another app](import-machine.md#move-macos-from-another-app).
 
-## Install an older macOS
+## Set up macOS yourself
 
-Before macOS 27, you finish Setup Assistant and install the guest agent yourself.
+When your Mac or the restore image is older than macOS 27, you finish Setup Assistant and install the guest agent yourself. New Machine then asks for no password.
 
-1. Choose **File > New Machine**, select **macOS from an IPSW File**, then click **Continue**.
-2. Choose the restore image, then click **Create**.
+1. Choose **File > New Machine**, select **macOS from Apple** or **macOS from an IPSW File**, then click **Continue**.
+2. For an IPSW file, choose the restore image. Then click **Create**.
 3. Start the machine and finish Setup Assistant.
 4. In the guest, open `/Volumes/My Shared Files` and install `OSMates Agent.pkg`.
 
 macOS 12 doesn't mount that folder. Copy `OSMates Agent.pkg` from `OSMates.app/Contents/Resources/MacGuestTools` into the guest instead, such as with AirDrop.
+
+A macOS 27 machine needs macOS 26.6 or later on your Mac. On macOS 26.4 or 26.5, New Machine refuses a macOS 27 restore image. Update your Mac in **System Settings > General > Software Update**, or use an IPSW of macOS 26.
 
 ## Run two macOS machines at once
 
@@ -70,3 +74,7 @@ OSMates first saves a `Before macOS <version>` snapshot, and installs nothing wi
 To undo the update, revert to that snapshot. To stay there, turn off automatic updates in the machine. If the screen stays black, see [macOS machine breaks after an update](known-issues.md#macos-machine-breaks-after-an-update).
 
 While Software Update offers an update, OSMates also saves the machine every 6 hours on the first day, then daily. A new major version installs only from System Settings in the machine.
+
+## Limits
+
+- A macOS machine has one display, the most Apple Virtualization gives it. **Displays** in Machine Settings shows 1 and says so. The window goes full screen on any of your Mac's screens.

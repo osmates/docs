@@ -23,7 +23,7 @@ For an existing machine:
 
 1. In the machine, choose **Apple menu > System Settings**, then click **General** in the sidebar.
 2. Click **Sharing**, then turn on **Remote Login**.
-3. Before macOS 27, also [install the guest agent](macos.md#install-an-older-macos).
+3. If you set macOS up yourself, also [install the guest agent](macos.md#set-up-macos-yourself).
 
 ### Add OpenSSH Server to Windows
 

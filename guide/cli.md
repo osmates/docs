@@ -72,6 +72,8 @@ osmates vm key dev ctrl+c
 
 The frame stops a click from landing after the display changed or the machine restarted. If the click is refused, take a new screenshot.
 
+On a machine with more than one display, give the display, counted from 0, to the screenshot and the click: `osmates vm click dev 250 150 --display 1`. `vm drag` ends on another display with `--to-display`.
+
 To act on a control by its reference instead, read the controls first. Wayland desktops return controls without positions.
 
 ```sh

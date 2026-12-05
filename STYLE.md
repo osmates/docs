@@ -113,7 +113,7 @@ How to write a page in `guide/`. `scripts/check-style.sh` finds what a search ca
 | guest | guest OS | The system inside a machine. |
 | guest agent | the agent, OSMates Agent | OSMates Agent only as the app's name in macOS privacy settings. |
 | AI agent | agent, on first mention | Then "agent", except on a page that also has the guest agent. |
-| the OSMates engine | OSMates' own engine, Hypervisor.framework | Runs Windows, FreeBSD, and Linux servers created on it. |
+| the OSMates engine | OSMates' own engine, Hypervisor.framework | Runs Windows, FreeBSD, and the Linux machines created on it. |
 | Apple Virtualization | Virtualization.framework, Apple's Virtualization framework | Runs macOS and Linux. |
 | background service | osmatesd, the daemon | `osmatesd` only in code and logs. |
 | revert | restore, roll back, go back | To a snapshot, as **Revert** says. |
