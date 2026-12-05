@@ -6,7 +6,7 @@ Move files between your Mac and a machine by copying them, sharing a folder, or 
 
 In a Windows or macOS machine, drag files between Finder and the machine window. This works while you're signed in at the machine and its screen is unlocked.
 
-To copy in Terminal, put the machine's name before the guest's full path:
+To copy in Terminal, put the machine's host name before the guest's full path:
 
 ```sh
 osmates vm copy notes.txt dev:/tmp/

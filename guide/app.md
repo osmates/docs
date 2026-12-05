@@ -4,7 +4,7 @@ The library window lists your machines, and its menus, the menu bar item, and Se
 
 ## Find a machine
 
-Select a machine in the library's sidebar. To filter by name, system, state, or agent, type in **Search Machines**.
+Select a machine in the library's sidebar. To filter by name, host name, system, state, or agent, type in **Search Machines**. To change a name, see [Rename a machine](rename.md).
 
 The sidebar groups machines under Machines, then Templates, Temporary, and Not in Library when they have any. Temporary machines are deleted when they stop. Not in Library holds running machines opened from a spec file.
 

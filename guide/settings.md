@@ -8,6 +8,7 @@ Select the machine, choose **Machine > Machine Settings**, then click a pane in 
 
 | To change | Pane | Guide |
 |---|---|---|
+| Name and host name | General | [Rename a machine](rename.md) |
 | CPUs, memory, Rosetta, Secure Boot, or nested virtualization | Hardware | [Run a hypervisor inside a machine](nested-virtualization.md) |
 | A Windows machine's firmware | Hardware | [Update the firmware](windows-use.md#update-the-firmware) |
 | Disk size | Storage | [Grow a disk](storage.md#grow-a-disk) |
@@ -21,7 +22,7 @@ Select the machine, choose **Machine > Machine Settings**, then click a pane in 
 | Snapshot schedule | Snapshots | [Save and restore a machine](snapshots.md#schedule-automatic-snapshots) |
 | Agent recording, access, and credentials | Agents | [Review what an agent did](agent-history.md), [Keep tokens out of your machines](credentials.md) |
 
-The sidebar lists only the panes the machine has. Display needs a display, Sound needs sound, and Devices needs a camera or a security key. [What each system supports](engines.md) lists which machines have them.
+The sidebar lists only the panes the machine has, and every machine has General. Display needs a display, Sound needs sound, and Devices needs a camera or a security key. [What each system supports](engines.md) lists which machines have them.
 
 To find a setting, type in **Search** at the top of the sidebar, or press Command-F. Results come from this machine's settings and replace the panes as you type, each under its pane's name. Select one to open its pane with the setting in view. Press Escape to see the panes again.
 

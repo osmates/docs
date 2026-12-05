@@ -5,7 +5,7 @@
   },
   {
     "title": "Machines",
-    "pages": ["window", "keyboard", "power", "settings", "shortcuts", "nested-virtualization", "storage", "volumes", "usb", "camera", "security-key"]
+    "pages": ["window", "keyboard", "power", "settings", "rename", "shortcuts", "nested-virtualization", "storage", "volumes", "usb", "camera", "security-key"]
   },
   {
     "title": "Systems",

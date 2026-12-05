@@ -24,8 +24,10 @@ The disk keeps its size, and CPUs and memory stay as they were, within what your
 
 ```sh
 osmates vm import --check ~/Machines/Windows-11
-osmates vm import ~/Machines/Windows-11 --name win11
+osmates vm import ~/Machines/Windows-11 --name "Windows 11"
 ```
+
+Without `--name`, the machine keeps the name the other app gave it. Its host name comes from that name unless you give `--host-name`.
 
 The [`vm import` reference](https://osmates.com/docs/cli/vm/import) lists the other options.
 
