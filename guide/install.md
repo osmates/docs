@@ -20,12 +20,12 @@ The Debian machine has no desktop, and you sign in from Terminal with your keys 
 
 ## Start the background service
 
-The background service keeps machines running after you quit OSMates. If the welcome window shows **Register**, click it. If it shows **Open Login Items Settings**:
+The background service keeps machines running after you quit OSMates. If the welcome window shows **Turn On**, click it. If it shows **Open Login Items Settings**:
 
 1. Click **Open Login Items Settings**.
 2. Turn on **OSMates**, then return to OSMates.
 
-To check the service later, choose **OSMates > Settings**, then click **General** in the sidebar.
+To check the service later, choose **OSMates > Settings**, then click **General** in the sidebar. Status reads On while the service runs.
 
 ## Add the command line
 
@@ -56,7 +56,7 @@ sudo mkdir -p /usr/local/bin && sudo ln -sfn /Applications/OSMates.app/Contents/
 3. If you set up ssh by name, run `osmates ssh-config uninstall`.
 4. Choose **OSMates > Settings**, click **Command Line** in the sidebar, then turn off both switches.
 5. If you signed in, [sign out](account.md#sign-out) and remove this Mac to free its place.
-6. Click **General** in the sidebar, then click **Unregister**.
+6. Click **General** in the sidebar, click **Turn Off**, then click **Turn Off** again to confirm.
 7. Quit OSMates and move it to the Trash.
 
 Your machines stay in `~/Library/Application Support/OSMates`, and downloaded images in `~/Library/Caches/OSMates` or the folder you chose. To delete both folders, which you can't undo:
