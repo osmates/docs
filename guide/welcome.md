@@ -47,7 +47,7 @@ These pages appear only when the table says. Each answer can be changed later in
 | Help Improve OSMates | In the official app, unless your organization turned reports off | Check **Send crash reports**, **Send usage statistics**, or neither, then click **Continue**. |
 | Connect Your AI Agents | An agent app is on this Mac and none is connected, or your answer included agents | Click **Connect** next to an agent, as in [Connect an agent](agents.md), then **Continue**. Or click **Set Up Later**. |
 
-Both reports stay off unless you check them, and [Collect diagnostics](diagnostics.md#send-crash-reports-and-usage-statistics) says what each holds. Help Improve OSMates also turns on [automatic update checks](update.md#change-automatic-updates), unless you turned them off before.
+Both reports stay off unless you check them, and [Collect diagnostics](diagnostics.md#send-crash-reports-and-usage-statistics) says what each holds. OSMates [checks for updates](update.md#see-when-an-update-is-out) from its first launch, and an Update button shows in the window's title bar when a newer version is out.
 
 After your first Connect, if you see a macOS alert about notifications from OSMates, click **Allow**. Agents' questions then reach you while you're in another app.
 

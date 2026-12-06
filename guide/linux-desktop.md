@@ -23,6 +23,8 @@ Apple Virtualization is the other choice under **Engine**, for Rosetta to run x8
 
 A desktop keeps its engine. One made on Apple Virtualization starts on the software display on macOS 26. For 3D there, create a new desktop and copy your files over a [shared folder](files.md). [What each system supports](engines.md) compares the engines.
 
+Debian 13 Desktop gets OpenGL on the GPU, but not Vulkan. If you install `mesa-vulkan-drivers` there, see [Vulkan programs fail on Debian 13](known-issues.md#vulkan-programs-fail-on-debian-13).
+
 ## Create the desktop
 
 1. Choose **File > New Machine**.
