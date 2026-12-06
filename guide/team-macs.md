@@ -48,7 +48,7 @@ To stop every Mac at once, turn off **Reports**. Each Mac's last report is delet
 - How many temporary machines there are.
 - For each other machine: its system and version, what it was made from, its network access, shared folders on or off, clipboard, agent sandbox, processors, memory, and disk size.
 
-A template pulled from a registry shows its repository, digest, and signing key only when `ImageRepositories` names the repository. A report never holds a machine's name, a path, or anything a guest wrote. The [privacy page](https://osmates.com/privacy#team-macs) lists every field.
+A template pulled from a registry shows its repository, digest, and signing key only when `ImageRepositories` names the repository. A report never holds a machine's name, a path, or anything a guest wrote. The [privacy page](https://osmates.com/privacy#team-macs) says who handles reports and when they're deleted, and links a list of every field.
 
 ## Limits
 
