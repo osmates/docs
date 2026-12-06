@@ -8,19 +8,20 @@ The official app checks for updates once a day from its first launch. The backgr
 
 | Where | What you see |
 |---|---|
-| Library and welcome window | **Update** in the toolbar |
+| Library and welcome window | An Update button in the toolbar |
 | OSMates menu | "1 update" next to Check for Updates |
-| Updates settings | The new version and **Update** |
+| Updates settings | The new version, with an Update button |
 | Notifications | "Update available", once per version, while OSMates isn't the active app |
 | Dock | A badge on OSMates until you switch to it |
 | Terminal | A line in `osmates status` |
 
-If OSMates isn't open, it opens in the background to show the notification. The notification and the badge follow your settings for OSMates under **Notifications** in System Settings. AI agents connected to OSMates hear of the new version when their session starts.
+If OSMates isn't open, it opens in the background to show the notification. The notification and the badge follow your settings for OSMates under Notifications in System Settings. AI agents connected to OSMates hear of the new version when their session starts.
 
 ## Install an update
 
 1. Click **Update** in the library's toolbar, or choose **OSMates > Check for Updates**.
-2. Read the release notes, then click **Install Update**. OSMates relaunches as the new version, and running machines keep running.
+2. Read the release notes, then click **Install Update**.
+3. Once the update downloads, click **Install and Relaunch**. OSMates relaunches as the new version, and running machines keep running.
 
 Click **Skip This Version** to hide that version until a newer one comes out.
 
