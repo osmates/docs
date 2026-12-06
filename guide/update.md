@@ -1,10 +1,28 @@
 # Update OSMates
 
-Get new versions of OSMates, choose whether betas come too, and finish an update while machines run.
+See when a new version of OSMates is out, install it, choose whether betas come too, and finish an update while machines run.
 
-## Check for updates
+## See when an update is out
 
-Choose **OSMates > Check for Updates**. If a newer version is out, OSMates shows its release notes. Click **Install Update** to get it.
+The official app checks for updates once a day from its first launch. The background service checks too, so you hear of a new version while OSMates is closed and your machines run. No update window opens by itself, except for an urgent fix.
+
+| Where | What you see |
+|---|---|
+| Library and welcome window | **Update** in the toolbar |
+| OSMates menu | "1 update" next to Check for Updates |
+| Updates settings | The new version and **Update** |
+| Notifications | "Update available", once per version, while OSMates isn't the active app |
+| Dock | A badge on OSMates until you switch to it |
+| Terminal | A line in `osmates status` |
+
+If OSMates isn't open, it opens in the background to show the notification. The notification and the badge follow your settings for OSMates under **Notifications** in System Settings. AI agents connected to OSMates hear of the new version when their session starts.
+
+## Install an update
+
+1. Click **Update** in the library's toolbar, or choose **OSMates > Check for Updates**.
+2. Read the release notes, then click **Install Update**. OSMates relaunches as the new version, and running machines keep running.
+
+Click **Skip This Version** to hide that version until a newer one comes out.
 
 Only the official app checks for updates. It asks downloads.osmates.com, which sends the check on to GitHub, where every release is. A [build from source](build-from-source.md) never checks.
 
@@ -16,10 +34,10 @@ Choose **OSMates > Settings**, then click **Updates** in the sidebar.
 
 | Switch | Default | When on |
 |---|---|---|
-| Check for updates automatically | On once the welcome window shows Help Improve OSMates or its last page | OSMates checks once a day |
+| Check for updates automatically | On | OSMates checks once a day and shows a new version as above |
 | Download and install updates automatically | Off | OSMates downloads an update and installs it when you quit |
 
-To check now, click **Check Now**. Last checked shows when the last check ran.
+With automatic checks off, nothing says a new version is out until you check yourself. To check now, click **Check Now**. Last checked shows when the last check ran.
 
 ## Choose beta versions
 
@@ -38,7 +56,7 @@ Open the new version to finish the update. With no machine or job running, it fi
 2. Choose **Wait** or **Cancel** for each job.
 3. Click **Finish Update**.
 
-Suspend is the default when a machine supports it and there's room to save its memory. Click **Later** to finish another time from the library or the [menu bar](app.md#use-the-menu-bar).
+Suspend is the default when a machine supports it and there's room to save its memory. Click **Later** to finish another time from **Finish Updating** in the library's toolbar or from the [menu bar](app.md#use-the-menu-bar).
 
 Suspended and shut-down machines start again after the update, with their windows restored. Until the update finishes, `osmates` commands exit with code 75 and say what still runs.
 

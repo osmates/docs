@@ -56,7 +56,7 @@ A machine's own settings are in [Change a machine's settings](settings.md).
 
 ## Manage notifications
 
-OSMates notifies you when a creation finishes, space or memory runs low, or a machine stops responding or doesn't start. Agent questions, workspace diffs, and updates that need you also notify you.
+OSMates notifies you when a creation finishes, space or memory runs low, or a machine stops responding or doesn't start. Agent questions, workspace diffs, a new version of OSMates, and updates that need you also notify you.
 
 Click a notification to open the machine. The same notification appears at most once every 30 minutes. To change how they look, choose **Apple menu > System Settings**, click **Notifications** in the sidebar, then click **OSMates**.
 
