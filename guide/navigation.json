@@ -33,7 +33,7 @@
   },
   {
     "title": "Plans and admin",
-    "pages": ["editions", "account", "organization-policy", "mdm-inventory", "audit-export"]
+    "pages": ["editions", "account", "organization-policy", "mdm-inventory", "audit-export", "team-macs"]
   },
   {
     "title": "Troubleshooting",
