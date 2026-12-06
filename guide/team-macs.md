@@ -2,7 +2,7 @@
 
 See your team's Macs and the machines they run, on your TablePro Account, from a report each approved Mac sends once a day.
 
-Requires [OSMates Team](editions.md#what-team-adds).
+Requires [OSMates Team](editions.md#what-team-adds). Team comes with OSMates 1.0, and the **Macs** page with it.
 
 ## Turn on reports
 
