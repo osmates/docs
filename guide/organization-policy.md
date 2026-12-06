@@ -33,6 +33,7 @@ If your MDM builds custom settings from a JSON schema, import the [schema of the
 | `ImageRepositories` | Repositories, such as `ghcr.io/acme/templates` | Where your team's templates come from |
 | `AllowOtherMachineSources` | `false` | New machines come only from those templates |
 | `ImageSigningKeys` | Public keys from `cosign.pub` | Every template pulled must be signed with one of them |
+| `OrganizationTeam` | A team ID, such as `team_01jbvh7pn9e3sv4bzq4rqk4kzh` | The team this Mac [reports to](team-macs.md), once an admin approves it |
 | `AllowsReports` | `false` | No [crash reports or usage statistics](diagnostics.md#send-crash-reports-and-usage-statistics) |
 
 Rules use the syntax in [Limit what a machine reaches](egress.md). `EgressRules` on its own requires an allowlist.

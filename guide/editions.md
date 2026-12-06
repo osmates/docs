@@ -38,6 +38,7 @@ These are the official app's editions. A [build from source](build-from-source.m
 - Everything in Pro, for each named seat.
 - [Audit export](audit-export.md) to your log collector.
 - [Your team's images](registries.md#make-a-machine-from-your-teams-image) in New Machine.
+- [Your team's Macs](team-macs.md) and their machines on the web, from a report each approved Mac sends once a day.
 
 ## See your edition
 
