@@ -84,7 +84,21 @@ To check now, choose **OSMates > Settings**, click **Account** in the sidebar, t
 | When you sign in | What you type on the page, this Mac's name, and the app and macOS versions |
 | After sign-in, and when one of them changes | The machine ID, this Mac's name, and the app and macOS versions |
 | Once a day | Its sign-in tokens with a signed proof, the ID your account gave this Mac, and the app and macOS versions |
+| Once a day, once your team approved this Mac | A [report of this Mac and its machines](team-macs.md#what-a-report-holds) to the team your organization names |
 
 The proof is signed with a key this Mac made at sign-in, whose private half never leaves the Mac.
 
-Each request carries your IP address, as any connection does. Nothing about your machines or how you use OSMates goes to your account. An activation file needs no network.
+Each request carries your IP address, as any connection does. Apart from a team's report, nothing about your machines or how you use OSMates goes to your account. An activation file needs no network.
+
+To see the report when your organization names a team:
+
+1. Choose **OSMates > Settings**, then click **Account** in the sidebar. The pane names the team, with the day of the last report or that the Mac waits for approval.
+2. Click **Show Report**. It shows the report exactly as it goes.
+
+Signing out stops the reports.
+
+To see the same report in Terminal:
+
+```sh
+osmates account report
+```
