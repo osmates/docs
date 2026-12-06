@@ -6,7 +6,7 @@ Requires [OSMates Team](editions.md#what-team-adds).
 
 ## Turn on reports
 
-1. Sign in at account.tablepro.app as an owner or admin of the team, open the team, then click **Macs**.
+1. Sign in at account.tablepro.app as an admin of the team, open the team, then click **Macs**.
 2. Turn on **Reports**. If you're asked, sign in again to confirm the change.
 3. Click **Copy team ID**.
 4. Add `OrganizationTeam` to your [organization's profile](organization-policy.md#set-the-keys-with-a-profile), with the team ID.
