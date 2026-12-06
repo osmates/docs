@@ -1,7 +1,7 @@
 [
   {
     "title": "Get started",
-    "pages": ["index", "why-osmates", "requirements", "install", "welcome", "create-machine", "import-machine", "app", "update", "beta"]
+    "pages": ["index", "why-osmates", "requirements", "install", "welcome", "create-machine", "import-machine", "app", "update", "uninstall", "beta"]
   },
   {
     "title": "Machines",

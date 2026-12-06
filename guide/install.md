@@ -14,7 +14,7 @@ To install OSMates and its `osmates` command with [Homebrew](https://brew.sh) in
 brew install --cask osmates
 ```
 
-Either way, later versions come in the app, as [Update OSMates](update.md) explains. To build OSMates yourself, see [Build OSMates from source](build-from-source.md).
+Either way, later versions come in the app, as [Update OSMates](update.md) explains. To build OSMates yourself, see [Build OSMates from source](build-from-source.md). To remove it, see [Uninstall OSMates](uninstall.md).
 
 ## Check the download
 
@@ -71,25 +71,6 @@ To install the command for every account on this Mac instead:
 ```sh
 sudo mkdir -p /usr/local/bin && sudo ln -sfn /Applications/OSMates.app/Contents/Helpers/osmates /usr/local/bin/osmates
 ```
-
-## Uninstall OSMates
-
-1. Shut down every machine.
-2. For each AI agent you connected, run `osmates mcp uninstall <client>`, with a name from `osmates mcp clients`.
-3. If you set up ssh by name, run `osmates ssh-config uninstall`.
-4. Choose **OSMates > Settings**, click **Command Line** in the sidebar, then turn off both switches. With Homebrew, there are none.
-5. If you signed in, [sign out](account.md#sign-out) and remove this Mac to free its place.
-6. Click **General** in the sidebar, click **Turn Off**, then click **Turn Off** again to confirm.
-7. Quit OSMates and move it to the Trash. With Homebrew, run `brew uninstall --cask osmates` instead.
-
-Your machines stay in `~/Library/Application Support/OSMates`, and downloaded images in `~/Library/Caches/OSMates` or the folder you chose. To delete both folders, which you can't undo:
-
-```sh
-chflags -R nouchg,nouappnd ~/Library/Application\ Support/OSMates/Audit
-rm -rf ~/Library/Application\ Support/OSMates ~/Library/Caches/OSMates
-```
-
-With Homebrew, `brew uninstall --cask --zap osmates` moves both folders and OSMates' settings to the Trash. Before you empty the Trash, run `chflags -R nouchg,nouappnd ~/.Trash/OSMates*/Audit`.
 
 ## If OSMates says to move it
 
