@@ -109,6 +109,20 @@ Workaround: turn the display off in the desktop.
 - On KDE Plasma, run `kscreen-doctor output.Unknown-1.disable` in a terminal. Plasma keeps this for the current number of displays, so run it again after you change the number.
 - GNOME has no workaround yet.
 
+## Vulkan programs fail on Debian 13
+
+On a Debian 13 machine with [3D acceleration](linux-graphics.md#use-3d-acceleration), installing `mesa-vulkan-drivers` makes Vulkan programs fail with `ERROR_OUT_OF_HOST_MEMORY`. Mesa's Venus driver, which runs Vulkan on your Mac's GPU, works in OSMates only on Linux 7.2 or later. Debian 13 runs Linux 6.12.
+
+Workaround: if a program needs Vulkan, run it on lavapipe, Mesa's Vulkan driver that runs on the machine's processors. Otherwise, don't install `mesa-vulkan-drivers`.
+
+To run the programs you start from a terminal on lavapipe:
+
+```sh
+export VK_DRIVER_FILES=/usr/share/vulkan/icd.d/lvp_icd.json
+```
+
+`VK_ICD_FILENAMES` takes the same path.
+
 ## A camera or microphone doesn't attach
 
 A Linux machine on Apple Virtualization, or a macOS machine, can refuse a USB camera, microphone, headset, or Bluetooth adapter. The attach fails with the reason.
