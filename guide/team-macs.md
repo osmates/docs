@@ -28,7 +28,7 @@ Click a Mac under **Approved** to see its last report and any problems. To save 
 
 | Problem | Why |
 |---|---|
-| No report in 3 days | The Mac was off, offline, or nobody signed in to OSMates on it |
+| No report in 3 days | The Mac was off, offline, or nobody signed in to OSMates on it, or it was removed from its person's account |
 | Managed keys show a problem | A key in your profile has a wrong value. `osmates policy` on the Mac names it |
 | The daily audit export failed or fell behind | See [Export the audit trail](audit-export.md) |
 | The sign-in key isn't in the Secure Enclave | The Mac keeps its sign-in key in software |
@@ -38,6 +38,8 @@ Click a Mac under **Approved** to see its last report and any problems. To save 
 Click the Mac, click **Remove from team**, then click **Remove from team** again. Its last report is deleted. It asks again after its person next signs in, and waits for approval.
 
 To stop every Mac at once, turn off **Reports**. Each Mac's last report is deleted.
+
+A Mac also leaves the page, and its last report is deleted, when its person signs out, loses the seat or leaves the team, or when the team's plan no longer includes Macs. A Mac removed from its person's account stays, with no new report, until you remove it.
 
 ## What a report holds
 
