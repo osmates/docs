@@ -23,6 +23,22 @@ In a macOS 27 machine, iCloud Private Relay is reported to show websites your Ma
 
 No workaround yet.
 
+## Web pages stay blank in macOS 27
+
+In a macOS 27 machine with fewer than 4 CPUs, Safari and apps that show web pages draw nothing. Pages load, but stay white. The cause is a [WebKit bug](https://bugs.webkit.org/show_bug.cgi?id=323881). Apple has fixed it in WebKit, but macOS 27.2.1 doesn't have the fix yet.
+
+Workaround: give the machine 4 CPUs or more, as [Change CPUs and memory](settings.md#change-cpus-and-memory) explains.
+
+```sh
+osmates vm set dev --cpus 4
+```
+
+To keep fewer CPUs, run this in the machine's Terminal, then quit and open the app again:
+
+```sh
+defaults write -g WebKit2GPUProcessForDOMRendering -bool true
+```
+
 ## Windows ISO is refused on macOS 26
 
 On a Mac with macOS 26, OSMates 0.2.0 can't create a Windows machine. After it copies the ISO, creation fails with "`<file>` is not Microsoft's ISO image of Windows: it has no UDF volume." The ISO is fine. The cause is an [OSMates bug](https://github.com/osmates/osmates/issues/417).
