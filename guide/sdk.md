@@ -54,6 +54,27 @@ console.log(result.exitCode, result.stdoutText);
 
 This clones `dev`, runs the command, and deletes the clone, as [`osmates run`](clone.md#run-one-command-in-a-temporary-clone) does. The [Python](https://github.com/osmates/osmates/blob/main/sdk/python/README.md) and [TypeScript](https://github.com/osmates/osmates/blob/main/sdk/typescript/README.md) READMEs list every method.
 
+## Stop a program after a time
+
+To cancel a program that runs too long, give it a timeout. For a running machine, start the program as a background job and pass the timeout to `result`:
+
+```python
+job = client.machine("dev").start_exec(["sleep", "60"])
+result = job.result(timeout=10)
+print(result.timed_out)
+```
+
+`result` cancels the job after 10 seconds and sets `timed_out`.
+
+In TypeScript, pass `timeout` to `exec`:
+
+```ts
+const result = await client.machine('dev').exec(['sleep', '60'], { timeout: 10 });
+console.log(result.timedOut);
+```
+
+`exec` stops the program after 10 seconds and sets `timedOut`.
+
 ## Allow your program
 
 Your program is an AI agent to OSMates. It goes through [`osmates agent`](agent-cli.md), so permissions and access limits apply as for any agent.
