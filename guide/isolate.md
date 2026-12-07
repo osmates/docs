@@ -15,7 +15,7 @@ To see the same in Terminal:
 osmates vm info dev
 ```
 
-An agent sees the same list in `vm_info`, without the other agents.
+An agent sees the same list in `vm_info`, without the agents.
 
 ## Isolate a machine
 
@@ -24,6 +24,8 @@ Isolating turns off shared folders, the clipboard, drag and drop, USB devices, a
 1. Select the machine in the library, or click its window.
 2. Choose **Machine > Isolate**, in the library or in the machine window.
 3. Click **Isolate**. For a machine with allowed destinations, click **Keep Allowed Destinations** to leave its network as it is.
+
+Machine Settings also has **Isolate** under **What It Reaches**.
 
 To isolate in Terminal:
 
@@ -49,4 +51,4 @@ USB devices are forgotten, so attach each one again, as [Use USB devices](usb.md
 
 ## If a part stays on
 
-The result names each part that couldn't be turned off, with the reason. A machine that's starting or stopping can't change its network until it's running or stopped. Try again then.
+The result names each part that couldn't be turned off, with the reason. Fix what it says, then isolate the machine again. It only turns off what's still on.
