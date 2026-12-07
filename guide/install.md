@@ -10,6 +10,18 @@ Download the disk image from [osmates.com/download](https://osmates.com/download
 
 The disk image is named `OSMates-<version>.dmg`. Later versions come in the app, as [Update OSMates](update.md) explains. To build OSMates yourself instead, see [Build OSMates from source](build-from-source.md).
 
+## Check the download
+
+Each file OSMates releases has an attestation: a signed record of the GitHub Actions build that made it.
+
+To check the disk image with the [GitHub CLI](https://cli.github.com), signed in with `gh auth login`:
+
+```sh
+gh attestation verify OSMates-<version>.dmg -R osmates/osmates
+```
+
+`Verification succeeded!` means the file came from the osmates/osmates build and hasn't changed since. Versions up to 0.3.1 have no attestation.
+
 ## Open OSMates the first time
 
 1. Open the disk image. In its window, drag **OSMates** onto **Applications**.
