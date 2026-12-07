@@ -4,7 +4,7 @@ A Windows machine draws Direct3D 11 and Vulkan on your Mac's GPU, unless you tur
 
 ## What runs on the GPU
 
-Every Windows machine with a display has 3D acceleration on, including machines made before it reached Windows. At each start, the guest agent checks the GPU's driver and installs it when it's missing. The driver is Microsoft-signed, so Secure Boot stays on and Windows needs no test mode.
+Every Windows machine with a display has 3D acceleration on, including machines made with an earlier version of OSMates. At each start, the guest agent checks the GPU's driver and installs it when it's missing. The driver is Microsoft-signed, so Secure Boot stays on and Windows needs no test mode.
 
 | Program | With 3D acceleration |
 |---|---|
@@ -23,7 +23,7 @@ Turn it off if Windows shows a black or frozen screen, a program needs Direct3D 
 2. Choose **Machine > Machine Settings**, then click **Display**.
 3. Turn off **3D Acceleration**, then start the machine.
 
-In Terminal, run `osmates vm set win --no-3d`, and `--3d` to turn it on again. With it off, Windows draws in software with WARP. Direct3D 9, 11, and 12 reach feature level 12_1, and OpenGL is 1.1, or 4.6 with Microsoft's compatibility pack.
+In Terminal, run `osmates vm set win --no-3d`, and `--3d` to turn it on again. With it off, Windows runs Direct3D 9, 11, and 12 in software with WARP, up to feature level 12_1. OpenGL is 1.1, or 4.6 with Microsoft's compatibility pack.
 
 At the next start, the guest agent removes the 3D driver. Until it does, the display can show Basic Display for a few seconds.
 
