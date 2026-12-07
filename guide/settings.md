@@ -54,7 +54,7 @@ Linux and Windows widths go in steps of 8. Windows and Linux machines also have 
 osmates vm resize dev 1920x1200 --scale 1
 ```
 
-Windows goes up to 16,777,216 pixels in all, so a 6K display gets 5456 x 3072, scaled to fit. For Linux sizes and Retina, see [Displays and 3D in Linux](linux-graphics.md).
+Windows goes up to 16,777,216 pixels in all, so a 6K display gets 5456 x 3072, scaled to fit. For Linux sizes and Retina, see [Displays and 3D in Linux](linux-graphics.md), and for Windows' 3D, [3D in Windows](windows-graphics.md).
 
 A Linux machine also has **Displays**, up to 4, which a running machine takes at once, as [Use several displays](displays.md) explains.
 

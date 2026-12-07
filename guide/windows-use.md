@@ -36,16 +36,7 @@ Without the guest agent, Windows gets the power button and 30 seconds. While it 
 
 ## Use 3D graphics
 
-Windows draws 3D in software with WARP, not on your Mac's GPU.
-
-| Program | What it gets |
-|---|---|
-| Direct3D 9, 11, and 12 | Software rendering. Direct3D 12 reaches feature level 12_1. |
-| Edge and WebView2 | WebGL in software |
-| WebGPU | No adapter |
-| OpenGL, x64 or Arm64 | OpenGL 1.1, or 4.6 with Microsoft's compatibility pack |
-
-For OpenGL 4.6, install **OpenCL, OpenGL, and Vulkan Compatibility Pack** from the Microsoft Store in Windows.
+Windows draws Direct3D 11 and Vulkan on your Mac's GPU, with 3D acceleration on by default. [3D in Windows](windows-graphics.md) covers what runs on the GPU and how to turn it off.
 
 ## Virtual hardware
 
