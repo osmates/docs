@@ -39,6 +39,10 @@ A profile sets which tools the agent can call. The default is Full. Choose it un
 
 A tool outside the profile is refused, even with your permission. The [MCP reference](https://osmates.com/docs/mcp) lists each tool's profiles. An [access limit](agent-access.md#limit-every-session-of-an-agent) caps a program in every session.
 
+## Get the skill in Claude Code
+
+Claude Code 2.1.331 and later load OSMates' skill from the server as `/osmates:osmates`, in interactive sessions only. It changes with each OSMates update. For `claude -p` and the Agent SDK, [install the plugin](agent-cli.md#set-up-claude-code).
+
 ## Drive another Mac's machines
 
 [Pair your Macs](remote.md#pair-your-macs) first. Then register the other Mac, here named `studio`:
