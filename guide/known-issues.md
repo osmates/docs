@@ -67,7 +67,13 @@ Workaround: follow [Allow the Windows guest agent](windows-guest-agent.md). It a
 
 Windows has OpenGL 1.1 by default, and some programs need more.
 
-Workaround: install Microsoft's compatibility pack for OpenGL 4.6, as [Use 3D graphics](windows-use.md#use-3d-graphics) explains.
+Workaround: [turn 3D acceleration off](windows-graphics.md#turn-3d-acceleration-off), then install Microsoft's compatibility pack for OpenGL 4.6 from the Microsoft Store.
+
+## Windows program needs Direct3D 12 or 9
+
+With 3D acceleration on, Direct3D 12 and Direct3D 9 have no device on your Mac's GPU yet, so programs that need them fail to start.
+
+Workaround: [turn 3D acceleration off](windows-graphics.md#turn-3d-acceleration-off). Windows then runs them in software.
 
 ## Windows stalls around snapshots
 
