@@ -247,7 +247,7 @@
                 "valueName": "scale"
               },
               {
-                "abstract": "Linux with a display: draw with the Mac's GPU, OpenGL ES 3.0. Default: on for ubuntu-26.04-desktop, debian-13-desktop, omarchy and fedora-44-workstation-iso.",
+                "abstract": "Draw the display with the Mac's GPU: OpenGL ES 3.0 and Vulkan on Linux, Direct3D 11 and Vulkan on Windows. Default: on for Windows, ubuntu-26.04-desktop, debian-13-desktop, omarchy and fedora-44-workstation-iso.",
                 "discussion": "A machine with 3D can't be suspended or keep its memory in a snapshot.",
                 "isOptional": true,
                 "isRepeating": false,
@@ -267,7 +267,7 @@
                 "valueName": "3d"
               },
               {
-                "abstract": "Linux with a display: draw with the Mac's GPU, OpenGL ES 3.0. Default: on for ubuntu-26.04-desktop, debian-13-desktop, omarchy and fedora-44-workstation-iso.",
+                "abstract": "Draw the display with the Mac's GPU: OpenGL ES 3.0 and Vulkan on Linux, Direct3D 11 and Vulkan on Windows. Default: on for Windows, ubuntu-26.04-desktop, debian-13-desktop, omarchy and fedora-44-workstation-iso.",
                 "discussion": "A machine with 3D can't be suspended or keep its memory in a snapshot.",
                 "isOptional": true,
                 "isRepeating": false,
@@ -930,7 +930,7 @@
                 "valueName": "without-other-disks"
               },
               {
-                "abstract": "The number of virtual CPUs. Default: its settings, within this Mac's limits.",
+                "abstract": "The number of virtual CPUs. Default: its settings, at least 4 for macOS, within this Mac's limits.",
                 "isOptional": true,
                 "isRepeating": false,
                 "kind": "option",
@@ -1402,6 +1402,26 @@
                 "valueName": "rule"
               },
               {
+                "abstract": "Go ahead while Windows runs on a disk image in many pieces.",
+                "discussion": "Without it, a running Windows machine whose disk image `osmates vm info` says may stall it is refused: the hold can last past Windows' 40 seconds, after which it reports read errors. Shutting it down and running `osmates vm compact` first avoids that.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "flag",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "force"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "force"
+                },
+                "shouldDisplay": true,
+                "valueName": "force"
+              },
+              {
                 "abstract": "Print machine-readable JSON.",
                 "isOptional": true,
                 "isRepeating": false,
@@ -1865,6 +1885,46 @@
                 "valueName": "clipboard"
               },
               {
+                "abstract": "Drag files between this Mac and a Windows or macOS machine's window.",
+                "discussion": "It's on for new machines. --no-drag-and-drop refuses a drop on the window and carries nothing dragged out of it, at once. `osmates vm isolate` turns it off too.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "flag",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "drag-and-drop"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "drag-and-drop"
+                },
+                "shouldDisplay": true,
+                "valueName": "drag-and-drop"
+              },
+              {
+                "abstract": "Drag files between this Mac and a Windows or macOS machine's window.",
+                "discussion": "It's on for new machines. --no-drag-and-drop refuses a drop on the window and carries nothing dragged out of it, at once. `osmates vm isolate` turns it off too.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "flag",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "no-drag-and-drop"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "no-drag-and-drop"
+                },
+                "shouldDisplay": true,
+                "valueName": "no-drag-and-drop"
+              },
+              {
                 "abstract": "How Command reaches a Windows or Linux guest: mac or pc.",
                 "allValues": [
                   "mac",
@@ -2046,7 +2106,7 @@
               },
               {
                 "abstract": "nat, shared:<name> or host-only:<name>.",
-                "discussion": "Machines on a shared network reach each other, this Mac and the internet. On a host-only network, they reach each other and this Mac only. A name is one kind, and a name another machine uses with the other kind is refused. The machine keeps its MAC address. When osmatesd restarts, machines on either kind lose their connection for a few seconds and get new addresses.",
+                "discussion": "Machines on a shared network reach each other, this Mac and the internet. On a host-only network, they reach each other and this Mac only. A name is one kind, and a name another machine uses with the other kind is refused. The machine keeps its MAC address. When osmatesd restarts, machines on either kind lose their connection for a few seconds and get new addresses. When the route this Mac takes to the internet changes, as a VPN turns on or off, machines on a shared network lose their connection for a few seconds and keep their addresses.",
                 "isOptional": true,
                 "isRepeating": false,
                 "kind": "option",
@@ -2083,6 +2143,26 @@
                 },
                 "shouldDisplay": true,
                 "valueName": "address"
+              },
+              {
+                "abstract": "The Mac interface the shared network --network names sends through, such as en0, or auto.",
+                "discussion": "By default a shared network follows the route this Mac takes to the internet, into a VPN when one turns on, and its machines lose their connection for a few seconds each time the route changes. A network that names an interface always sends through it. Name one for a machine that runs a VPN server this Mac connects to, so its traffic doesn't loop back into its own tunnel. auto follows the route again. The setting belongs to the network, so it applies to every machine on it, and it can change only while none of them runs.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "interface"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "interface"
+                },
+                "shouldDisplay": true,
+                "valueName": "interface"
               },
               {
                 "abstract": "The processor name a guest on the OSMates engine sees, from its next start.",
@@ -2448,8 +2528,8 @@
                 "valueName": "no-rosetta"
               },
               {
-                "abstract": "Draw a Linux machine's display with the Mac's GPU, OpenGL ES 3.0, from its next start.",
-                "discussion": "--no-3d goes back to the engine's 2D display. A machine with 3D can't be suspended or keep its memory in a snapshot. ubuntu-26.04-desktop, debian-13-desktop, omarchy and fedora-44-workstation-iso machines have it from their creation.",
+                "abstract": "Draw the machine's display with the Mac's GPU from its next start: OpenGL ES 3.0 and Vulkan on Linux, Direct3D 11 and Vulkan on Windows.",
+                "discussion": "--no-3d goes back to the engine's 2D display. A machine with 3D can't be suspended or keep its memory in a snapshot. Windows machines have it unless it is turned off, and so do ubuntu-26.04-desktop, debian-13-desktop, omarchy and fedora-44-workstation-iso machines from their creation. With it off, Windows draws Direct3D on its processors.",
                 "isOptional": true,
                 "isRepeating": false,
                 "kind": "flag",
@@ -2468,8 +2548,8 @@
                 "valueName": "3d"
               },
               {
-                "abstract": "Draw a Linux machine's display with the Mac's GPU, OpenGL ES 3.0, from its next start.",
-                "discussion": "--no-3d goes back to the engine's 2D display. A machine with 3D can't be suspended or keep its memory in a snapshot. ubuntu-26.04-desktop, debian-13-desktop, omarchy and fedora-44-workstation-iso machines have it from their creation.",
+                "abstract": "Draw the machine's display with the Mac's GPU from its next start: OpenGL ES 3.0 and Vulkan on Linux, Direct3D 11 and Vulkan on Windows.",
+                "discussion": "--no-3d goes back to the engine's 2D display. A machine with 3D can't be suspended or keep its memory in a snapshot. Windows machines have it unless it is turned off, and so do ubuntu-26.04-desktop, debian-13-desktop, omarchy and fedora-44-workstation-iso machines from their creation. With it off, Windows draws Direct3D on its processors.",
                 "isOptional": true,
                 "isRepeating": false,
                 "kind": "flag",
@@ -2688,7 +2768,7 @@
               }
             ],
             "commandName": "set",
-            "discussion": "Most settings change at once, also while the machine runs. --cpus, --memory, --processor-name, --network, --rosetta, --3d, --secure-boot, --security-key, --hdr and --nested-virtualization change only while it's shut down, and so does --displays, except on a Linux machine, which plugs its displays in at once.\n\n--disk grows the disk of a shut-down machine as a job that Control-C cancels. The other options apply once the disk has grown.\n\nA machine from a spec file changes only while it runs. Then only its clipboard, shortcuts, shares, forwards and --keep-awake change, and on the OSMates engine its mute, microphone and camera. A clone made with --preset agent-sandbox takes no clipboard and no share.\n\nEach setting in the app: https://osmates.com/docs/settings\n\nExamples:\n$ osmates vm set dev --cpus 8 --memory 16G\n$ osmates vm set dev --share code=$HOME/src --forward 8080:80\n$ osmates vm set dev --clipboard off",
+            "discussion": "Most settings change at once, also while the machine runs. --cpus, --memory, --processor-name, --network, --rosetta, --3d, --secure-boot, --security-key, --hdr and --nested-virtualization change only while it's shut down, and so does --displays, except on a Linux machine, which plugs its displays in at once.\n\n--disk grows the disk of a shut-down machine as a job that Control-C cancels. The other options apply once the disk has grown.\n\nA machine from a spec file changes only while it runs. Then only its clipboard, drag and drop, shortcuts, shares, forwards and --keep-awake change, and on the OSMates engine its mute, microphone and camera. A clone made with --preset agent-sandbox takes no clipboard and no share.\n\nEach setting in the app: https://osmates.com/docs/settings\n\nExamples:\n$ osmates vm set dev --cpus 8 --memory 16G\n$ osmates vm set dev --share code=$HOME/src --forward 8080:80\n$ osmates vm set dev --clipboard off",
             "shouldDisplay": true,
             "superCommands": [
               "osmates",
@@ -3414,7 +3494,7 @@
               }
             ],
             "commandName": "compact",
-            "discussion": "`vm info` says when a disk is in many pieces. The machine keeps its identity, snapshots and clones, which keep the old blocks until they are deleted. It needs room for the disk's data while it works, and takes minutes for a disk of tens of GB; Control-C cancels it and keeps the disk as it was. The copy takes the pieces the free space comes in: with less than 20 GiB left after it, the disk may stay fragmented, and the command says so before it starts.",
+            "discussion": "`vm info` says when a disk is in many pieces. It waits for a machine that `vm stop` is shutting down, so `osmates vm stop dev && osmates vm compact dev` works. The machine keeps its identity, snapshots and clones, which keep the old blocks until they are deleted. It needs room for the disk's data while it works, and takes minutes for a disk of tens of GB; Control-C cancels it and keeps the disk as it was. The copy takes the pieces the free space comes in: with less than 20 GiB left after it, the disk may stay fragmented, and the command says so before it starts.",
             "shouldDisplay": true,
             "superCommands": [
               "osmates",
@@ -3654,6 +3734,65 @@
             ],
             "commandName": "egress",
             "discussion": "--mode open lets everything out; allowlist only what a rule allows; blocked nothing. A rule is [tcp |udp ]destination[:ports]: a name, *.name for the names under it, an address range, host for this Mac, or preset:packages, preset:github or preset:models. Without ports a name allows TCP 80 and 443, and a range every port. A running Linux or macOS machine on NAT or a shared network takes blocked and open at once; an allowlist turns its network off now and applies when OSMates restarts it, with `osmates vm restart`. Inside a run that started limited, every change applies at once. A stopped machine takes the change at its next start. A clone made with --preset agent-sandbox is never open.",
+            "shouldDisplay": true,
+            "superCommands": [
+              "osmates",
+              "vm"
+            ]
+          },
+          {
+            "abstract": "Cut what a machine reaches past its disks, and say what it still reaches.",
+            "arguments": [
+              {
+                "abstract": "The machine's name, host name or identifier.",
+                "isOptional": false,
+                "isRepeating": false,
+                "kind": "positional",
+                "parsingStrategy": "default",
+                "shouldDisplay": true,
+                "valueName": "machine"
+              },
+              {
+                "abstract": "Keep the machine's allowed destinations rather than blocking its network.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "flag",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "keep-allowlist"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "keep-allowlist"
+                },
+                "shouldDisplay": true,
+                "valueName": "keep-allowlist"
+              },
+              {
+                "abstract": "Print machine-readable JSON.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "flag",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "json"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "json"
+                },
+                "shouldDisplay": true,
+                "valueName": "json"
+              }
+            ],
+            "commandName": "isolate",
+            "discussion": "Turns off the machine's shared folders, clipboard, drag and drop, USB devices and port forwards, and blocks its network, or with --keep-allowlist keeps the allowed destinations it has. Each part goes at once, also while the machine runs; one that can't go now is named with why, and one that needs a restart says so. Credentials stay granted, and agents keep their permissions. Turn each part back on yourself with `osmates vm set`, `osmates vm egress` and `osmates vm usb`.\n\nExamples:\n$ osmates vm isolate dev\n$ osmates vm isolate dev --keep-allowlist",
             "shouldDisplay": true,
             "superCommands": [
               "osmates",
@@ -4317,7 +4456,7 @@
               }
             ],
             "commandName": "elements",
-            "discussion": "Each line is an element, indented by depth: its role, name, value, ref, box [x0, y0, x1, y1], states and actions. Refs are new at every read; act on them with `osmates vm act`. --mode interactive lists what takes an action, --mode skeleton 3 levels with each element's count of children, whose refs read further with --ref, and --since a read id lists only what changed since that read: + added, ~ changed, - removed. The guest's text is printed with its control characters escaped. Windows reads them through UI Automation, macOS through AX once a person at the machine allows OSMates Agent in its Privacy & Security settings, which clones of the machine keep, and a Linux desktop through AT-SPI, without boxes on Wayland.",
+            "discussion": "Each line is an element, indented by depth: its role, name, value, ref, box [x0, y0, x1, y1], states and actions. Refs are new at every read; act on them with `osmates vm act`. --mode interactive lists what takes an action, --mode skeleton 3 levels with each element's count of children, whose refs read further with --ref, and --since a read id lists only what changed since that read: + added, ~ changed, - removed. The guest's text is printed with its control characters escaped. Windows reads them through UI Automation, macOS through AX once a person at the machine allows OSMates Agent in its Privacy & Security settings, which clones of the machine keep, and a Linux desktop through AT-SPI, without boxes in GTK 4 apps or on a Wayland desktop other than Hyprland, KDE Plasma 6 or the GNOME of image ubuntu-26.04-desktop.",
             "shouldDisplay": true,
             "superCommands": [
               "osmates",
@@ -5637,6 +5776,26 @@
                 "valueName": "memory"
               },
               {
+                "abstract": "Go ahead while Windows runs on a disk image in many pieces.",
+                "discussion": "Without it, a running Windows machine whose disk image `osmates vm info` says may stall it is refused: the hold can last past Windows' 40 seconds, after which it reports read errors. Shutting it down and running `osmates vm compact` first avoids that.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "flag",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "force"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "force"
+                },
+                "shouldDisplay": true,
+                "valueName": "force"
+              },
+              {
                 "abstract": "Print machine-readable JSON.",
                 "isOptional": true,
                 "isRepeating": false,
@@ -5754,6 +5913,26 @@
                 "parsingStrategy": "default",
                 "shouldDisplay": true,
                 "valueName": "snapshot"
+              },
+              {
+                "abstract": "Go ahead while Windows runs on a disk image in many pieces.",
+                "discussion": "Without it, a running Windows machine whose disk image `osmates vm info` says may stall it is refused: the hold can last past Windows' 40 seconds, after which it reports read errors. Shutting it down and running `osmates vm compact` first avoids that.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "flag",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "force"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "force"
+                },
+                "shouldDisplay": true,
+                "valueName": "force"
               }
             ],
             "commandName": "delete",
@@ -12507,7 +12686,7 @@
               }
             ],
             "commandName": "set",
-            "discussion": "`set local on` listens on 127.0.0.1:7330 alone, out of reach of machines and other computers. `set network on` listens on port 7331 of every interface for your paired Macs alone, and announces this Mac as _osmates._tcp. Machines are shut out before any TLS.\n\n`set tailnet on` serves HTTPS on port 7332 of this Mac's tailnet addresses, with a certificate Tailscale issues; the tailnet must issue HTTPS certificates. `set cloud-clients on` needs the tailnet browser and Funnel in the tailnet's policy. It adds a funnel from port 8443 to 127.0.0.1:7333, unless that port serves something else.\n\noff closes the part and ends its sessions. `set tailnet off` also signs every browser out and turns Cloud Clients off.\n\nRemote access: https://osmates.com/docs/remote\n\nExamples:\n$ osmates remote set local on\n$ osmates remote set tailnet off",
+            "discussion": "`set local on` listens on port 7330 of 127.0.0.1 and ::1 alone, out of reach of machines and other computers. `set network on` listens on port 7331 of every interface for your paired Macs alone, and announces this Mac as _osmates._tcp. Machines are shut out before any TLS.\n\n`set tailnet on` serves HTTPS on port 7332 of this Mac's tailnet addresses, with a certificate Tailscale issues; the tailnet must issue HTTPS certificates. `set cloud-clients on` needs the tailnet browser and Funnel in the tailnet's policy. It adds a funnel from port 8443 to 127.0.0.1:7333, unless that port serves something else.\n\noff closes the part and ends its sessions. `set tailnet off` also signs every browser out and turns Cloud Clients off.\n\nRemote access: https://osmates.com/docs/remote\n\nExamples:\n$ osmates remote set local on\n$ osmates remote set tailnet off",
             "shouldDisplay": true,
             "superCommands": [
               "osmates",
@@ -13505,7 +13684,7 @@
                 "valueName": "always"
               },
               {
-                "abstract": "Clones of the machine keep the grant, whoever makes them; an agent sandbox never does.",
+                "abstract": "Clones of the machine keep the grant, whoever makes them; an agent sandbox or an Open clone on Apple Virtualization never does.",
                 "isOptional": true,
                 "isRepeating": false,
                 "kind": "flag",
@@ -13544,7 +13723,7 @@
               }
             ],
             "commandName": "grant",
-            "discussion": "The machine's network access must allow each of the credential's hosts, and a machine on Apple Virtualization needs Allowed Destinations Only. A grant lasts 24 hours unless --for, --until-stop or --always says otherwise; granting again renews it with the same placeholder. Programs OSMates starts in the machine find the placeholder in the credential's variable, and Node the authority's file in NODE_EXTRA_CA_CERTS.",
+            "discussion": "The machine's network access must allow each of the credential's hosts, and a machine on Apple Virtualization needs Allowed Destinations Only and can't go Open until the grant is revoked. A grant lasts 24 hours unless --for, --until-stop or --always says otherwise; granting again renews it with the same placeholder. Programs OSMates starts in the machine find the placeholder in the credential's variable, and Node the authority's file in NODE_EXTRA_CA_CERTS.",
             "shouldDisplay": true,
             "superCommands": [
               "osmates",

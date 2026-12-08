@@ -647,6 +647,12 @@
         "output": "schemas/0/cli/vm/info.json"
       },
       {
+        "command": "vm isolate",
+        "exitStatuses": [],
+        "form": "value",
+        "output": "schemas/0/cli/vm/isolate.json"
+      },
+      {
         "command": "vm list",
         "exitStatuses": [],
         "form": "value",
@@ -903,6 +909,7 @@
     "firmwareUpdate",
     "fixedAddressRefused",
     "forwardUnavailable",
+    "fragmentedDiskWhileRunning",
     "frameOutdated",
     "gitUnavailable",
     "guestAccessibilityNotAllowed",
@@ -944,6 +951,7 @@
     "invalidSpecification",
     "jobCancelled",
     "launchFailed",
+    "loginScreenKeptKeys",
     "macOSMachineLimit",
     "macOSUpdate",
     "machineBeingDeleted",
@@ -987,6 +995,7 @@
     "notThisSessionsProcess",
     "notTypeable",
     "nothingToStartFrom",
+    "openAccessWithCredentials",
     "otherBuild",
     "previousWorkerRunning",
     "recoveryRefused",
