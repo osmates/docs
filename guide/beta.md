@@ -26,7 +26,9 @@ A [build from source](build-from-source.md) has no sign-in. It runs everything b
 
 ## Talk to the team
 
-Join the OSMates [Discord server](https://osmates.com/discord). Each new version is announced in `#osmates-releases`, and `#osmates-feedback` takes questions and ideas. For a bug anyone can follow, open an [issue on GitHub](https://github.com/osmates/osmates/issues/new/choose). [Report a problem](report-a-problem.md) covers both, and email.
+Join the OSMates [Discord server](https://osmates.com/discord). Each new version is announced in `#osmates-releases`, and `#osmates-feedback` takes ideas and problems you can't pin down. For a bug anyone can follow, open an [issue on GitHub](https://github.com/osmates/osmates/issues/new/choose). [Report a problem](report-a-problem.md) covers both, and email.
+
+To ask how to do something, use [Q&A](https://github.com/osmates/osmates/discussions/categories/q-a) on GitHub Discussions.
 
 ## If you have OSMates 0.1.0
 

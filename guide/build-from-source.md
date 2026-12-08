@@ -54,4 +54,4 @@ The MIT License covers the code, not the OSMates name or icon. A build you give 
 
 [Troubleshoot a development build](https://github.com/osmates/osmates/blob/main/docs/development/troubleshooting.md) covers a rebuilt app that doesn't match the background service already running, and Keychain asking for the device key after each build.
 
-If `make check` or `make build` fails on a fresh clone of `main`, open an [issue](https://github.com/osmates/osmates/issues/new/choose). For a question about your setup, ask in `#osmates-feedback` on [Discord](https://osmates.com/discord). Include the command and the last lines it printed.
+If `make check` or `make build` fails on a fresh clone of `main`, open an [issue](https://github.com/osmates/osmates/issues/new/choose). For a question about your setup, ask in [Q&A](https://github.com/osmates/osmates/discussions/categories/q-a) on GitHub Discussions. Include the command and the last lines it printed.
