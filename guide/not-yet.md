@@ -34,7 +34,6 @@ A problem with a workaround is in [Fix a known problem](known-issues.md). What d
 
 - iCloud depends on the original macOS installation and the Mac it runs on. See [Use iCloud](macos.md#use-icloud).
 - You can't choose a macOS machine's serial number.
-- macOS 26 and 27 machines are reported to get no push notifications (APNs). An MDM profile installs, but nothing else arrives, and iMessage and Platform SSO don't work.
 - Only two macOS machines run at once. A third [waits for one to stop](macos.md#run-two-macos-machines-at-once).
 - A Linux disk image must start from `\EFI\BOOT\BOOTAA64.EFI`. OSMates refuses an image without it.
 - Linux kernels built for 64 KiB pages don't run on Apple silicon.

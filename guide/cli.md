@@ -74,7 +74,7 @@ The frame stops a click from landing after the display changed or the machine re
 
 On a machine with [more than one display](displays.md), give the display, counted from 0, to the screenshot and the click: `osmates vm click dev 250 150 --display 1`. A frame holds the click to its screenshot's display. `vm drag` ends on another display with `--to-display`.
 
-To act on a control by its reference instead, read the controls first. Wayland desktops return controls without positions.
+To act on a control by its reference instead, read the controls first. Some Linux controls come without a position, as [Linux controls have no position](known-issues.md#linux-controls-have-no-position) explains.
 
 ```sh
 osmates vm elements dev --mode interactive

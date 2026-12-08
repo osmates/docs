@@ -12,6 +12,8 @@ osmates vm sign-in win
 
 If the sign-in keyboard can't type your password, see [Type with another keyboard layout](keyboard.md#type-with-another-keyboard-layout).
 
+At the lock screen, text from `osmates vm type` or an AI agent goes into whichever text box has the keyboard, user name or password. Only `osmates vm sign-in` waits for the password box. While another control has the keyboard, as OK does after a wrong password, nothing is typed and the request fails after 60 seconds.
+
 ## Run programs
 
 Programs run as LocalSystem, the system account:

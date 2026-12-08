@@ -14,7 +14,7 @@ The Mac with the machines is the host. The other Mac reaches it on the same netw
 6. On the host, type the six-digit code that the other Mac shows, then click **Pair**.
 7. On the other Mac, click **It Did** if the host names it as paired.
 
-Allow local network access on both Macs, or nearby Macs don't appear, as [Mac isn't found when pairing](known-issues.md#mac-isnt-found-when-pairing) explains. On a host without a screen, run `osmates remote set network on`, then `osmates remote pair`.
+Both Macs need local network access to find each other. Without it, **Connect to a Mac** and **Remote** settings say so and name the setting that turns it on. A Mac you reach only through a VPN isn't listed, as [Mac isn't found when pairing](known-issues.md#mac-isnt-found-when-pairing) explains. On a host without a screen, run `osmates remote set network on`, then `osmates remote pair`.
 
 To unpair, click **Unpair** beside the Mac in **Remote** settings. The host ends that Mac's sessions and revokes what its agents were allowed.
 
@@ -53,7 +53,7 @@ With FileVault on, unlock the host over ssh after a restart, then log in once th
 
 If the keychain needs your permission for the pairing key, **Remote** settings say why. Click **Allow** there, then **Always Allow** in the Keychain dialog. Your Macs stay paired.
 
-If the key is missing, click **New Device Key**, then pair every Mac again. See also [Keychain asks for the pairing key again](known-issues.md#keychain-asks-for-the-pairing-key-again).
+If the key is missing, click **New Device Key**, then pair every Mac again.
 
 ## Limits
 

@@ -9,7 +9,7 @@ Connect a script, test harness, or agent to OSMates over HTTP instead of startin
 
 In Terminal, run `osmates remote set local on`.
 
-OSMates serves MCP at `http://127.0.0.1:7330/mcp`. Only programs on this Mac with a token can connect, not other computers or your machines. To stop serving and end every session, turn the switch off or run `osmates remote set local off`.
+OSMates serves MCP at `http://127.0.0.1:7330/mcp`, and at `http://[::1]:7330/mcp` for clients that reach `localhost` over IPv6. Only programs on this Mac with a token can connect, not other computers or your machines. To stop serving and end every session, turn the switch off or run `osmates remote set local off`.
 
 ## Make a token
 
@@ -58,7 +58,3 @@ osmates remote token revoke ci
 
 - A client can't open files on your Mac. Create or import machines from installation files in the app or with `osmates mcp`.
 - To reach this Mac from a cloud MCP client, see [Connect cloud MCP clients](cloud-clients.md).
-
-## If it doesn't work
-
-- [MCP client can't connect to localhost](known-issues.md#mcp-client-cant-connect-to-localhost)
