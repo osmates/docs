@@ -23,7 +23,7 @@ Apple Virtualization is the other choice under **Engine**, for Rosetta to run x8
 
 A desktop keeps its engine. One made on Apple Virtualization starts on the software display on macOS 26. For 3D there, create a new desktop and copy your files over a [shared folder](files.md). [What each system supports](engines.md) compares the engines.
 
-Debian 13 Desktop gets OpenGL on the GPU, but not Vulkan. If you install `mesa-vulkan-drivers` there, see [Vulkan programs fail on Debian 13](known-issues.md#vulkan-programs-fail-on-debian-13).
+Debian 13 Desktop gets OpenGL on the GPU. With `mesa-vulkan-drivers` installed, it also gets Vulkan on the GPU on the OSMates engine, but Vulkan windows draw in software. See [Vulkan programs fail on Debian 13](known-issues.md#vulkan-programs-fail-on-debian-13).
 
 ## Create the desktop
 
@@ -83,4 +83,4 @@ Run desktop programs with `osmates vm exec desk --desktop`. Omarchy ignores the 
 
 ## Let an AI agent use the desktop
 
-AI agents read and press controls with the `screen_elements` and `element_action` tools. In Terminal, use `osmates vm elements desk` and `osmates vm act`. Some controls aren't exposed yet, as [Linux controls have no position](known-issues.md#linux-controls-have-no-position) explains.
+AI agents read and press controls with the `screen_elements` and `element_action` tools. In Terminal, use `osmates vm elements desk` and `osmates vm act`. Some controls come without a position, as [Linux controls have no position](known-issues.md#linux-controls-have-no-position) explains.

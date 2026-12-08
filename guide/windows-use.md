@@ -10,7 +10,7 @@ The first start signs in by itself. At the lock screen, this types the machine's
 osmates vm sign-in win
 ```
 
-If the sign-in keyboard can't type your password, see [Type with another keyboard layout](keyboard.md#type-with-another-keyboard-layout).
+Text you type at the lock screen with `osmates vm type`, or that an AI agent types there, also waits for the password box. If the sign-in keyboard can't type your password, see [Type with another keyboard layout](keyboard.md#type-with-another-keyboard-layout).
 
 ## Run programs
 

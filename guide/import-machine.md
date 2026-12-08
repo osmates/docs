@@ -20,7 +20,9 @@ Bring a Windows, Linux, or macOS machine over from another app, which keeps the 
 2. Review what comes across and what stays behind.
 3. Click **Import**, then start the machine.
 
-The disk keeps its size, and CPUs and memory stay as they were, within what your Mac has. To check a source without importing it, then import it:
+The disk keeps its size, and CPUs and memory stay as they were, within what your Mac has. A macOS machine with fewer than 4 CPUs gets 4, since [web pages stay blank](known-issues.md#web-pages-stay-blank-in-macos-27) in macOS 27 with fewer. To keep fewer, set them in the import form or with `--cpus`.
+
+To check a source without importing it, then import it:
 
 ```sh
 osmates vm import --check ~/Machines/Windows-11
@@ -89,7 +91,7 @@ osmates vm start debian --wait agent
 
 SATA, SCSI, and IDE disks become virtio disks, and NVMe stays NVMe. The MAC address stays unless another machine uses it or you add `--new-identity`. Other disks come along, unless you add `--without-other-disks`.
 
-If the machine has no network, see [Imported Linux machine has no network](known-issues.md#imported-linux-machine-has-no-network). For a fresh machine with cloud-init, click **Use as Disk Image** in the import form.
+If the machine gets no network address, `osmates vm info` says so and links the commands in [Imported Linux machine has no network](known-issues.md#imported-linux-machine-has-no-network). For a fresh machine with cloud-init, click **Use as Disk Image** in the import form.
 
 ## Move macOS from another app
 

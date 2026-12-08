@@ -78,4 +78,4 @@ osmates vm events dev
 osmates vm logs dev --source console
 ```
 
-Library images log kernel messages from their second boot. If the log has none, see [Linux console log has no kernel messages](known-issues.md#linux-console-log-has-no-kernel-messages).
+On Apple Virtualization, disk images log kernel messages from their second start. On the OSMates engine, machines log them from their first. If the log has none, see [Linux console log has no kernel messages](known-issues.md#linux-console-log-has-no-kernel-messages).

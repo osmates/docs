@@ -23,7 +23,9 @@ At scale 2, the height must be even. Widths go in steps of 8, up to 4088 by 4095
 
 ## Use 3D acceleration
 
-With 3D acceleration, programs draw on your Mac's GPU through Mesa's virgl driver. They get OpenGL ES 3.0 and desktop OpenGL 2.1. Linux 7.2 with Mesa 26.2.4 or later also gets Vulkan 1.4, through Mesa's Venus driver. Debian 13 has neither and stays on OpenGL, and its Vulkan drivers [make Vulkan programs fail](known-issues.md#vulkan-programs-fail-on-debian-13).
+With 3D acceleration, programs draw on your Mac's GPU through Mesa's virgl driver. They get OpenGL ES 3.0 and desktop OpenGL 2.1. With Mesa's Venus driver installed, they get Vulkan too.
+
+On Apple Virtualization, Venus needs Linux 7.2 and Mesa 26.2.4 or later. On the OSMates engine, it works with any kernel. With an older kernel, the first start shows **Vulkan Off Until Restart** in the machine's window, and Venus works from the next start. Debian 13 draws Vulkan windows in software, as [Vulkan programs fail on Debian 13](known-issues.md#vulkan-programs-fail-on-debian-13) explains.
 
 | Engine | 3D acceleration |
 |---|---|

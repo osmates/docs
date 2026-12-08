@@ -30,7 +30,7 @@ On Windows, macOS, and a Linux desktop, the agent reads window controls with `sc
 | `mode: "skeleton"` | The first levels, with a count of their children |
 | `since` with a `readId` | Only what changed since that read |
 
-A full read of a large window stops at 32 KiB and has no `readId`. Wayland gives controls no position boxes. On macOS, [allow OSMates Agent](macos.md#let-agents-read-the-controls) once first.
+A full read of a large window stops at 32 KiB and has no `readId`. On Linux, GTK 4 apps and some Wayland desktops give controls no position boxes, as [Linux controls have no position](known-issues.md#linux-controls-have-no-position) explains. On macOS, [allow OSMates Agent](macos.md#let-agents-read-the-controls) once first.
 
 ## Text and keys
 

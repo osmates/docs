@@ -36,11 +36,11 @@ A grant lasts 24 hours by default. To grant for 8 hours in Terminal:
 osmates credential grant gh dev --for 8h
 ```
 
-The machine's [network access](egress.md#limit-what-a-machine-reaches) must allow each of the credential's hosts. On Apple Virtualization, the machine also needs **Allowed Destinations Only**, then a [restart](egress.md#apply-a-network-change) if it started **Open**.
+The machine's [network access](egress.md#limit-what-a-machine-reaches) must allow each of the credential's hosts. On Apple Virtualization, the machine also needs **Allowed Destinations Only**, then a [restart](egress.md#apply-a-network-change) if it started **Open**. While a credential is granted there, the machine can't change to **Open**. [Revoke](#revoke-and-remove-a-credential) the credential first.
 
-With **Open** access, a program using HTTP/3 or its own DNS over HTTPS [bypasses OSMates](known-issues.md#credential-is-refused-on-a-machine-with-open-access).
+On the OSMates engine with **Open** access, a program using its own DNS over HTTPS, or a VPN in the machine, [bypasses OSMates](known-issues.md#credential-is-refused-on-a-machine-with-open-access). HTTP/3 to a granted host is refused, so programs fall back to HTTPS.
 
-A clone keeps a grant only with **Clones Keep It**. Agent sandboxes never get one.
+A clone keeps a grant only with **Clones Keep It**, and never as an **Open** clone of a machine on Apple Virtualization. Agent sandboxes never get one.
 
 ## Use a credential in the machine
 

@@ -48,14 +48,20 @@ osmates vm set dev --network host-only:lab --address 10.77.0.10
 
 The first fixed address sets the network's subnet, here 10.77.0.0/24. Use a private range that your Mac doesn't already reach through Wi-Fi or a VPN. To remove the address, set `--network` again without `--address`.
 
-## Reach names your Mac's VPN knows
+## Use a VPN on your Mac
 
-A machine follows your Mac's VPN within 30 seconds. A Linux machine on a NAT or shared network resolves names through your Mac. Names your VPN's DNS knows then work in it.
+When a VPN on your Mac turns on or off, a machine's connections follow it within 30 seconds. Machines on a shared network lose their connection for a few seconds and keep their addresses.
 
-This needs systemd-resolved in the guest, as Debian, Ubuntu, and Fedora have. To check a name:
+A Linux machine on a NAT or shared network resolves names through your Mac, so names your VPN's DNS knows work in it. This needs systemd-resolved in the guest, as Debian, Ubuntu, and Fedora have. To check a name:
 
 ```sh
 osmates vm exec dev -- getent hosts intranet.corp.example
+```
+
+To keep a shared network on one of your Mac's interfaces, as for a machine that runs a VPN server your Mac connects to, name the interface. Shut down every machine on the network first. `--interface auto` follows your Mac's route again.
+
+```sh
+osmates vm set dev --network shared:lab --interface en0
 ```
 
 ## Start a machine whose network doesn't start
@@ -71,4 +77,3 @@ To restore sharing, see [Machine has no network after macOS stops sharing it](kn
 ## If it doesn't work
 
 - [Connections stall when your Mac's MTU is below 1500](known-issues.md#connections-stall-when-your-macs-mtu-is-below-1500)
-- [Shared network has no connection after a VPN turns on or off](known-issues.md#shared-network-has-no-connection-after-a-vpn-turns-on-or-off)
