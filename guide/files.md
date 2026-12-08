@@ -4,7 +4,7 @@ Move files between your Mac and a machine by copying them, sharing a folder, or 
 
 ## Copy files
 
-In a Windows or macOS machine, drag files between Finder and the machine window. This works while you're signed in at the machine and its screen is unlocked.
+In a Windows or macOS machine, drag files between Finder and the machine window. This works while you're signed in at the machine and its screen is unlocked. To turn it off for one machine, turn off **Drag and Drop** in its **Sharing** settings.
 
 To copy in Terminal, put the machine's host name before the guest's full path:
 

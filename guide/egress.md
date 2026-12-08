@@ -4,7 +4,7 @@ Choose the destinations a machine can connect to, and see what it tried to reach
 
 ## Limit what a machine reaches
 
-New machines are **Open**. Agents can narrow a machine's access, and only you can widen it.
+New machines are **Open**. Agents can narrow a machine's access, and only you can widen it. An agent that needs a refused destination asks you, and **Allow** adds that one destination: see [Allow an agent](agent-access.md#allow-an-agent).
 
 1. Choose **Machine > Machine Settings**, then click **Network**. In a machine window, choose **I/O > Network Access** instead.
 2. Under **Network Access**, choose **Open**, **Allowed Destinations Only**, or **Blocked**.
@@ -69,4 +69,4 @@ Logs are in `~/Library/Application Support/OSMates/Egress`, and are deleted afte
 - A machine on Apple Virtualization that started **Open** is the exception. Its packets to `127.0.0.0/8` are dropped, but services on `::1` can get its datagrams.
 - On Apple Virtualization, limited access slows transfers to about a sixth of normal speed.
 
-`osmates vm info dev` says what a machine reaches. [What each system supports](engines.md) compares the engines.
+To see everything a machine reaches, or turn it off at once, see [Isolate a machine](isolate.md). [What each system supports](engines.md) compares the engines.

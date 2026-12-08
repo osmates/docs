@@ -13,7 +13,7 @@
   },
   {
     "title": "Files and network",
-    "pages": ["files", "network", "ssh", "egress", "credentials"]
+    "pages": ["files", "network", "ssh", "egress", "isolate", "credentials"]
   },
   {
     "title": "Snapshots and templates",

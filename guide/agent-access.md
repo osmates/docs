@@ -22,6 +22,7 @@ These actions need your answer every time:
 - An installation file or disk image from an agent
 - A machine folder or disk that `vm_import` reads
 - A new forwarded port on your Mac
+- A destination a machine's network access refuses, which the agent asks you to allow
 - Deleting a machine the agent didn't create
 
 An agent run with `claude -p` or `codex exec` can't show the question, so the call fails. When a saved permission would fix it, the error gives the `osmates agents allow` command.
