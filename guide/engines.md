@@ -36,7 +36,7 @@ On macOS 26, a Linux machine gets Rosetta or 3D acceleration, not both, and Appl
 | TPM 2.0 | Yes | No | No | No | No |
 | Rosetta for x86_64 programs | Not applicable | No | Yes, a setting | Not applicable | No |
 | 3D acceleration | Yes, on by default: Direct3D 11 and Vulkan | Yes, with a display | Yes, with a display, macOS 27 | Metal | No |
-| Keys at the boot menu with 3D on | Not applicable | Yes | No | Not applicable | Not applicable |
+| Keys at the boot menu with 3D on | Yes | Yes | No | Not applicable | Not applicable |
 | Suspend, and memory in snapshots | Yes, with 3D off | Yes, with 3D off | Yes, with 3D off | Yes | Yes |
 | [Displays](displays.md) | 1 | Up to 4 | Up to 4 with 3D acceleration, macOS 27; 1 without | 1 | 1 |
 | Nested virtualization, M3 or later | Yes | Yes | Yes | No | No |
