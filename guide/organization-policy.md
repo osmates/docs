@@ -38,7 +38,7 @@ If your MDM builds custom settings from a JSON schema, import the [schema of the
 
 Rules use the syntax in [Limit what a machine reaches](egress.md). `EgressRules` on its own requires an allowlist.
 
-For the Windows guest agent under Smart App Control or Intune, see [Allow the Windows guest agent](windows-guest-agent.md).
+For the Windows guest agent under Smart App Control or Intune, see [Allow the Windows guest agent](windows-guest-agent.md). For Claude Code and Codex under your organization's MCP limits, see [Allow OSMates in your organization's agent policies](agent-policies.md).
 
 ## Require your team's templates
 
