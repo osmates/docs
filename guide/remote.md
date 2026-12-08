@@ -35,6 +35,17 @@ While an agent drives the machine, click **Take Control**, as in [Take control f
 
 Clones keep this permission. If the machine shows the request again, allow it on the host.
 
+### Let a Wayland desktop send its screen
+
+On Apple Virtualization, GNOME, KDE Plasma, and other Wayland desktops send their screen once you allow it in the machine. The request shows only on the machine's own screen, so allow it on the host the first time.
+
+1. On the host, open the machine's window.
+2. On the other Mac or in a browser, open the machine. The view waits, and the machine shows a screen sharing request from OSMates Agent.
+3. In the machine's window, choose the screen if asked, and leave the option to remember it on.
+4. Click **Share**.
+
+Later views, restarts, and clones don't ask again. If you decline, or stop sharing from the desktop's indicator, the view stops until you open it again. To be asked again, delete `~/.local/state/osmates/screencast-token` in the machine.
+
 ## Keep a host reachable
 
 The host must be awake and logged in. To keep it awake while a machine runs, turn on [Keep This Mac Awake While It Runs](power.md#keep-a-machine-running-while-youre-away). If it sleeps anyway, see [Paired Mac is unreachable while asleep](known-issues.md#paired-mac-is-unreachable-while-asleep).
@@ -58,5 +69,6 @@ If the key is missing, click **New Device Key**, then pair every Mac again.
 ## Limits
 
 - A macOS machine at its login window sends no picture. Click **Sign In**.
-- A Wayland desktop, such as GNOME or KDE, can't be viewed, except on the OSMates engine. Use Xfce, or open the machine on the host.
+- A Wayland desktop on Apple Virtualization sends one display, the one you chose when you allowed it.
+- A Wayland desktop on Apple Virtualization needs xdg-desktop-portal 1.12 or later with its desktop's back end, such as `xdg-desktop-portal-kde`, and glibc 2.34 or later. Without the portal, the view says what to install.
 - A machine can be viewed from 2 places at a time, paired Macs and browsers together.

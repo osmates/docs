@@ -42,7 +42,7 @@ On macOS 26, a Linux machine gets Rosetta or 3D acceleration, not both, and Appl
 | Nested virtualization, M3 or later | Yes | Yes | Yes | No | No |
 | Network activity with Open access | Shown | Shown | Not shown | Not shown | Shown |
 | [Credentials](credentials.md) with Open access | Yes | Yes | No | No | No credentials |
-| Viewed from another Mac or a browser | Yes | Yes, Wayland too | Yes, except Wayland | Yes | Yes |
+| Viewed from another Mac or a browser | Yes | Yes, Wayland too | Yes, Wayland once you [allow it](remote.md#let-a-wayland-desktop-send-its-screen) | Yes | Yes |
 | Clipboard with your Mac | Text, images, and files | Plain text | Plain text | Text, images, and files | No |
 | Files dragged to or from the window | Yes | No | No | Yes | No |
 | Shared folders | Yes | Yes | Yes | Yes | No |
