@@ -14,7 +14,7 @@ Crash reports reach the team without an issue once you turn on [Send crash repor
 
 ## Post in Discord
 
-For a question, an idea, or a problem you can't pin down, post in `#osmates-feedback` on Discord.
+For an idea, or a problem you can't pin down, post in `#osmates-feedback` on Discord. To ask how to do something, use [Q&A](https://github.com/osmates/osmates/discussions/categories/q-a) on GitHub Discussions instead.
 
 1. Join the OSMates server from [osmates.com/discord](https://osmates.com/discord).
 2. Open `#osmates-feedback` and start a post, one per problem.

@@ -2,6 +2,10 @@
 
 Short answers to what people ask before they buy or install OSMates, each with the page that has the details.
 
+## How is OSMates different from other apps?
+
+[Why OSMates](why-osmates.md) lists what it's built on, what's free, and where AI agents can act, with a link to check each fact.
+
 ## Does it run on Linux or on an Intel Mac?
 
 No. OSMates needs macOS 26.4 or later on a Mac with Apple silicon, as [Requirements](requirements.md) lists.
@@ -61,3 +65,7 @@ Yes. [Another Mac](remote.md) opens them in its own windows, and a [phone or bro
 ## What does OSMates collect?
 
 Update checks send your IP address and app version to downloads.osmates.com and GitHub. A [signed-in Mac](account.md#what-a-signed-in-mac-sends) checks its account once a day. A Mac your organization's team approved also sends the team a [daily report](team-macs.md#what-a-report-holds), never with a machine's name. Crash reports and usage statistics stay off until you [turn them on](diagnostics.md#send-crash-reports-and-usage-statistics).
+
+## Where do I ask something that isn't here?
+
+In [Q&A](https://github.com/osmates/osmates/discussions/categories/q-a) on GitHub Discussions. In the app, choose **Help > Ask a Question**.

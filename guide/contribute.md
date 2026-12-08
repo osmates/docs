@@ -7,7 +7,8 @@ Report a bug, fix a page of this guide, or change the app's code, and what each 
 | You have | Take it to |
 |---|---|
 | A bug or a feature request | An [issue in osmates/osmates](https://github.com/osmates/osmates/issues/new/choose), with its form |
-| A question or an idea | `#osmates-feedback` on [Discord](https://osmates.com/discord) |
+| A question | [Q&A](https://github.com/osmates/osmates/discussions/categories/q-a) on GitHub Discussions |
+| An idea or feedback | `#osmates-feedback` on [Discord](https://osmates.com/discord) |
 | A mistake in this guide | **Edit on GitHub** at the end of the page |
 | A change to the app | An issue first, then a pull request |
 | A vulnerability | A private report, as [Report a security issue](report-a-problem.md#report-a-security-issue) says |
