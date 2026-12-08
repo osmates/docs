@@ -15,7 +15,7 @@ To see the same in Terminal:
 osmates vm info dev
 ```
 
-An agent sees the same list in `vm_info`, without the agents.
+An agent sees the same list in `vm_info`, without the access you gave other agents. Its own access shows there as what it may do.
 
 ## Isolate a machine
 
