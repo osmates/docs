@@ -10,7 +10,9 @@ The first start signs in by itself. At the lock screen, this types the machine's
 osmates vm sign-in win
 ```
 
-Text you type at the lock screen with `osmates vm type`, or that an AI agent types there, also waits for the password box. If the sign-in keyboard can't type your password, see [Type with another keyboard layout](keyboard.md#type-with-another-keyboard-layout).
+If the sign-in keyboard can't type your password, see [Type with another keyboard layout](keyboard.md#type-with-another-keyboard-layout).
+
+At the lock screen, text from `osmates vm type` or an AI agent goes into whichever text box has the keyboard, user name or password. Only `osmates vm sign-in` waits for the password box. While another control has the keyboard, as OK does after a wrong password, nothing is typed and the request fails after 60 seconds.
 
 ## Run programs
 
