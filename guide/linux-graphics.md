@@ -38,7 +38,7 @@ Ubuntu 26.04 LTS Desktop, Debian 13 Desktop, Omarchy, and Fedora Workstation sta
 2. Choose **Machine > Machine Settings**, then click **Display**.
 3. Turn on **3D Acceleration**, then start the machine. In the guest, `eglinfo -B` names `virgl` as the renderer.
 
-In Terminal, run `osmates vm set dev --3d`. `--no-3d` returns to the software display at the next start, as the machine does if the GPU can't start. To create a server with 3D on the OSMates engine:
+In Terminal, run `osmates vm set dev --3d` while the machine is shut down. `--no-3d` turns it off and returns to the software display, as the machine does if the GPU can't start. To create a server with 3D on the OSMates engine:
 
 ```sh
 osmates vm create box --display 1600x900 --3d --engine hypervisor
