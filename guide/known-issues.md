@@ -136,6 +136,18 @@ export VK_DRIVER_FILES=/usr/share/vulkan/icd.d/lvp_icd.json
 
 `VK_ICD_FILENAMES` takes the same path.
 
+## Linux machine panics at start
+
+A Linux machine on the OSMates engine can stop with a kernel panic in its first second. It happens when its memory is over 4 GB and not a multiple of 4 GB, such as 5, 6, 7, or 10 GB. OSMates marks the start as failed and turns the machine off, and `osmates vm logs dev --source console` shows `Unable to handle kernel paging request` in `free_initmem`.
+
+The cause is a Linux bug that takes the wrong memory out of use when the boot display sits above 4 GB. It hits only when the kernel loads over that memory, which changes at each start.
+
+Workaround: start the machine again, or give it 4, 8, 12, or 16 GB of memory.
+
+```sh
+osmates vm set dev --memory 8G
+```
+
 ## A camera or microphone doesn't attach
 
 A Linux machine on Apple Virtualization, or a macOS machine, can refuse a USB camera, microphone, headset, or Bluetooth adapter. The attach fails with the reason.
