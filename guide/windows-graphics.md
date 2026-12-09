@@ -17,7 +17,7 @@ Device Manager lists the GPU as **Red Hat VirtIO GPU 3D controller**.
 
 ## Turn 3D acceleration off
 
-Turn it off if Windows shows a black or frozen screen, a program needs Direct3D 12 or 9, or you need to suspend.
+Turn it off if Windows shows a black or frozen screen, or a program needs Direct3D 12 or 9.
 
 1. Shut the machine down.
 2. Choose **Machine > Machine Settings**, then click **Display**.
@@ -29,8 +29,15 @@ At the next start, the guest agent removes the 3D driver. Until it does, the dis
 
 To create a machine with it off, add `--no-3d` to `osmates vm create`.
 
+## Suspend with 3D on
+
+A suspend, or a snapshot with memory, stops the GPU in Windows first. The guest agent does it, then starts the GPU again once the machine runs. Programs that draw with Direct3D or Vulkan lose their GPU, as after a driver update, and many quit. Start and Search restart by themselves.
+
+After a resume, the desktop stays black until Windows draws on the GPU again, usually for under 20 seconds and at most about a minute and a half. Automatic snapshots save the disks only, so your programs keep their GPU.
+
 ## Limits
 
-- A machine with 3D acceleration on can't suspend or keep its memory in a snapshot. Automatic snapshots save its disks only.
+- A suspend or a snapshot with memory needs the guest agent. Without it, `osmates vm suspend` refuses and says why.
+- A paused machine can't suspend or keep its memory in a snapshot. Resume it first.
 - If the GPU stops answering for 2 seconds, Windows resets it, and the program sees its device removed. If it stays stuck, Windows stops with bugcheck `0x116` and restarts.
 - Without the guest agent, the driver isn't installed, and Windows draws in software as with 3D off.

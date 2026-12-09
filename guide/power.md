@@ -40,7 +40,7 @@ osmates vm suspend dev
 osmates vm start dev
 ```
 
-Suspend needs free space equal to the machine's memory plus 1 GiB. A machine with a [USB device](usb.md) attached can't suspend, nor can Linux or [Windows](windows-graphics.md) with 3D on, and `vm suspend` says why. To discard saved memory and start from disk, run `osmates vm stop dev --discard`.
+Suspend needs free space equal to the machine's memory plus 1 GiB. A machine with a [USB device](usb.md) attached can't suspend, nor can Linux with [3D on](linux-graphics.md#limits), and `vm suspend` says why. Windows with 3D on [restarts its GPU](windows-graphics.md#suspend-with-3d-on). To discard saved memory and start from disk, run `osmates vm stop dev --discard`.
 
 When your Mac sleeps, running machines pause. They continue when it wakes, with their clocks reset.
 

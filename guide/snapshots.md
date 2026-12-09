@@ -82,6 +82,6 @@ The command exits with 0 when done, 1 when refused, and 3 if the machine was rev
 - A snapshot needs 6 GiB of free space on the machine's volume. Temporary machines can't take one.
 - A running machine pauses for a moment, and about half a second more per GiB of memory saved.
 - A Windows snapshot with memory needs free space for the machine's memory plus 1 GiB.
-- Memory isn't saved while a [USB device](usb.md) is attached, or in Linux or [Windows](windows-graphics.md) with 3D acceleration on.
+- Memory isn't saved while a [USB device](usb.md) is attached, or in Linux with 3D acceleration on. Windows with 3D on [restarts its GPU](windows-graphics.md#suspend-with-3d-on) for it.
 - A Linux machine with a display on Apple Virtualization saves memory only with its USB controller driver. See [Linux machine can't suspend or keep memory in a snapshot](known-issues.md#linux-machine-cant-suspend-or-keep-memory-in-a-snapshot).
 - A running Windows machine with a fragmented disk can stall during the pause. See [Windows stalls around snapshots](known-issues.md#windows-stalls-around-snapshots).
