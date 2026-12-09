@@ -24,10 +24,6 @@ osmates vm exec win -- cmd.exe /c ver
 
 Add `--arch x64` to run a program's x64 code. For files, see [Copy files and share folders](files.md).
 
-## Use apps in their own windows
-
-To show each Windows app in its own Mac windows, with its own Dock icon, choose **View > Show Apps Only**. [Use Windows apps in their own windows](apps-only.md) covers it.
-
 ## Stop Windows
 
 To shut Windows down:
