@@ -9,7 +9,7 @@
   },
   {
     "title": "Systems",
-    "pages": ["windows", "windows-use", "windows-graphics", "windows-guest-agent", "linux", "linux-desktop", "linux-iso", "linux-use", "linux-graphics", "freebsd", "macos", "macos-xcode"]
+    "pages": ["windows", "windows-use", "apps-only", "windows-graphics", "windows-guest-agent", "linux", "linux-desktop", "linux-iso", "linux-use", "linux-graphics", "freebsd", "macos", "macos-xcode"]
   },
   {
     "title": "Files and network",
