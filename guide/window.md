@@ -12,7 +12,7 @@ A paused or stopped window says why. Once the cause is gone, click **Resume** or
 
 ## Use the toolbar
 
-To add **Force Stop**, **Restart**, **Capture Keyboard**, a Linux machine's **All Displays**, or a Windows machine's **Apps Only**, choose **View > Customize Toolbar**.
+To add **Force Stop**, **Restart**, **Capture Keyboard**, or a Linux machine's **All Displays**, choose **View > Customize Toolbar**.
 
 Actions not in the toolbar are in the Machine and I/O menus. To change the hardware, see [Change a machine's settings](settings.md).
 
