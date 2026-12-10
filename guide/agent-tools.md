@@ -50,6 +50,7 @@ A failure explains itself in `error.message`. Its `actions` list calls that reco
 
 - `vm_create` takes an arm64 Linux disk image as an HTTPS URL with a `checksum`, or as a local file. `user_data` takes cloud-init user-data.
 - For a Linux desktop, an agent uses `ubuntu-26.04-desktop`, `debian-13-desktop`, or `omarchy` with a `password`. Each signs in by itself at every start and [locks only when you lock it](linux-desktop.md#lock-the-screen). Machines an agent creates use the US keyboard.
+- `vm_apps_only` shows a Windows machine's apps in their own windows on your Mac, or its whole desktop again, as [Use Windows apps in their own windows](apps-only.md) explains.
 - `vm_rename` gives a machine a new name, which you and other agents then see. Only you change a [host name](rename.md#change-the-host-name).
 - `vm_import` brings in another app's machine. It needs the Full profile, and you approve the path each time. With `check`, it creates nothing.
 - `vm_egress` can only narrow network access, and only you can widen it or add a rule. A clone keeps the original's access, or narrower with `egress_mode`.
