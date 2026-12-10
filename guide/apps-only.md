@@ -49,9 +49,9 @@ The lock screen, the sign-in screen, and an administrator prompt show the whole 
 - Apps Only uses one screen of your Mac, the one with the machine window.
 - The Windows taskbar, notification area, and system tray don't show.
 - Control Panel windows show under File Explorer's Dock icon, as they're File Explorer windows.
-- An app that runs as administrator shows, but OSMates can't move it, order it, or bring it forward from your Mac. Click into it instead.
+- An app that runs as administrator shows, and Command-Tab brings it forward, but OSMates can't move or resize it from your Mac. Use its Windows title bar and edges.
 - Windows draws each app's pixels, so a window can look like anything, a Mac dialog included. Check the app's name in the menu bar.
 
 ## If a key beeps
 
-Windows didn't let the app take the keyboard. This happens when you switch to an app with Command-Tab or the Dock while another Windows app had the keyboard. Click inside the app's window, then type again.
+Windows didn't give the app the keyboard within a second, as when the app is busy. Click inside the app's window, then type again.
