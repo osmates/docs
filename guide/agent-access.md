@@ -25,8 +25,6 @@ These actions need your answer every time:
 - A destination a machine's network access refuses, which the agent asks you to allow
 - Deleting a machine the agent didn't create
 
-An agent run with `claude -p` or `codex exec` can't show the question, so the call fails. When a saved permission would fix it, the error gives the `osmates agents allow` command.
-
 ## Give access before the agent asks
 
 1. Select **Permissions** in the library, then click **Allow an Agent**.
@@ -42,6 +40,18 @@ osmates agents allow ~/.local/bin/claude --vm dev --scope observe,input --for 24
 ```
 
 A program signed by Apple or a developer team can have permanent access. Any other program gets at most 24 hours. A program OSMates can't identify gets access for its current session only.
+
+## Run an agent that can't show questions
+
+`claude -p` and `codex exec` can't show the question window, so a call that needs your answer fails. Give the agent access first, as in [Give access before the agent asks](#give-access-before-the-agent-asks). When a saved permission would fix a failed call, the error gives the `osmates agents allow` command.
+
+`codex exec` also cancels a call that Codex itself asks about, such as `vm_stop`, `vm_exec`, or `input_actions`, before it reaches OSMates. To send those calls on to OSMates, which then checks the agent's access, add this line under `[mcp_servers.osmates]` in `~/.codex/config.toml`:
+
+```toml
+default_tools_approval_mode = "approve"
+```
+
+Codex then stops asking you about OSMates' tools in its other sessions too.
 
 ## Change or revoke access
 
