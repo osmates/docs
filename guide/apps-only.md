@@ -18,7 +18,7 @@ The guest's desktop takes the size of your Mac's screen, without the menu bar an
 
 Each app in the Windows Start menu gets an app on your Mac, in `~/Applications/OSMates/<machine>`, where `<machine>` is the machine's name. Open it from Spotlight, the Apps view, or Finder. Drag it to the Dock to keep it there.
 
-Opening one starts the machine if it's off, shows apps only, and opens the Windows app. Its icon has the OSMates icon in the corner.
+Opening one starts the machine if it's off, shows apps only, and opens the Windows app. If nobody is signed in to Windows yet, the sign-in screen shows first, where the desktop goes; sign in there and the app opens. Its icon has the OSMates icon in the corner.
 
 To open an app without its own Mac app, Control-click the machine's Dock icon and choose **Open App**. Windows of such apps stay under the machine's Dock icon.
 
@@ -48,9 +48,10 @@ The lock screen, the sign-in screen, and an administrator prompt show the whole 
 
 - Apps Only uses one screen of your Mac, the one with the machine window.
 - The Windows taskbar, notification area, and system tray don't show.
+- Control Panel windows show under File Explorer's Dock icon, as they're File Explorer windows.
 - An app that runs as administrator shows, but OSMates can't move it, order it, or bring it forward from your Mac. Click into it instead.
 - Windows draws each app's pixels, so a window can look like anything, a Mac dialog included. Check the app's name in the menu bar.
 
 ## If a key beeps
 
-Windows didn't let the app take the keyboard. Click inside the app's window, then type again.
+Windows didn't let the app take the keyboard. This happens when you switch to an app with Command-Tab or the Dock while another Windows app had the keyboard. Click inside the app's window, then type again.
