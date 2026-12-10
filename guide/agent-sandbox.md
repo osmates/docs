@@ -23,9 +23,9 @@ A sandbox differs from an ordinary clone:
 - It has no shared folders and no shared clipboard.
 - Its network access is never Open.
 - It records AI agent sessions.
-- Windows and macOS sandboxes are muted, and keep the screen on and unlocked while idle.
+- Windows and macOS sandboxes are muted, have drag and drop off, and keep the screen on and unlocked while idle.
 
-Nobody, including you, can later share a folder or the clipboard with it, or set its network access to Open. An AI agent can only narrow that access.
+Nobody, including you, can later share a folder or the clipboard with it, turn drag and drop on, or set its network access to Open. An AI agent can only narrow that access.
 
 ## Network access
 
