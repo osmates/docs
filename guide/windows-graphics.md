@@ -31,9 +31,13 @@ To create a machine with it off, add `--no-3d` to `osmates vm create`.
 
 ## Suspend with 3D on
 
-A suspend, or a snapshot with memory, stops the GPU in Windows first. The guest agent does it, then starts the GPU again once the machine runs. Programs that draw with Direct3D or Vulkan lose their GPU, as after a driver update, and many quit. Start and Search restart by themselves.
+A suspend, or a snapshot with memory, stops the GPU in Windows first. The guest agent does it, then starts the GPU again once the machine runs. Every program that draws with Direct3D or Vulkan loses its GPU, as after a driver update, and that's most open apps, since Windows' own apps draw with Direct3D too. Notepad, Paint, Settings, Terminal and File Explorer windows quit, so save your work first. Windows starts its taskbar, Start and Search again by itself.
 
-After a resume, the desktop stays black until Windows draws on the GPU again, usually for under 20 seconds and at most about a minute and a half. Automatic snapshots save the disks only, so your programs keep their GPU.
+Edge keeps running, but it draws with Windows' software renderer until you quit and reopen it. A page that used WebGL loses it until you reload the page.
+
+After a resume, the desktop stays black while Windows starts its shell again, usually for 5 to 15 seconds. Now and then it takes up to a minute and a half, while Explorer waits to set up its taskbar. It ends by itself, and pressing keys doesn't speed it up.
+
+Automatic snapshots save the disks only, so your programs keep their GPU.
 
 ## Limits
 
