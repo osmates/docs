@@ -21,7 +21,7 @@
   },
   {
     "title": "Agents",
-    "pages": ["agents", "agent-access", "agent-control", "agent-history", "agent-window", "code", "agent-sandbox", "mcp-sandbox", "agent-cli", "hermes"]
+    "pages": ["agents", "other-clients", "agent-access", "agent-control", "agent-history", "agent-window", "code", "agent-sandbox", "mcp-sandbox", "agent-cli", "hermes"]
   },
   {
     "title": "Remote access",

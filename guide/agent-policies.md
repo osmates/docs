@@ -2,7 +2,7 @@
 
 Keep the `osmates` MCP server running in Claude Code and Codex on Macs where your organization limits MCP servers.
 
-When a person [connects an AI agent](agents.md), OSMates adds a local MCP server named `osmates` to it. The server is the `osmates` command inside the app, `/Applications/OSMates.app/Contents/Helpers/osmates` when OSMates is in Applications. Its arguments are `mcp`, then `--profile` with the [profile](agents.md#pick-a-profile) unless it's Full. To see the entry on a Mac, run `osmates mcp install claude-code --dry-run` there.
+When a person [connects an AI agent](agents.md), OSMates adds a local MCP server named `osmates` to it, with the command and arguments that [Connect another MCP client](other-clients.md) shows. To see the entry on a Mac, run `osmates mcp install claude-code --dry-run` there.
 
 ## Allow OSMates in Claude Code
 

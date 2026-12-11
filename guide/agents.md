@@ -69,11 +69,9 @@ Agents can't open files on the other Mac, so create or import machines there. If
 
 ## If OSMates can't find your client
 
-A client that isn't installed shows under Not Found, and one with unreadable settings under Settings Can't Be Read.
+Agents settings lists only the clients OSMates knows. For any other MCP client, [add the server by hand](other-clients.md). A known client that isn't installed shows under Not Found, and one with unreadable settings under Settings Can't Be Read.
 
-Claude Code is registered through its `claude` command, without a backup file. OSMates looks for `claude` on your PATH, then in `~/.local/bin`, `/opt/homebrew/bin`, and `/usr/local/bin`.
-
-If `claude` is elsewhere, copy the command from the sheet and run it in Terminal. Do the same if you moved settings with `CLAUDE_CONFIG_DIR` or `CODEX_HOME`.
+OSMates registers Claude Code through its `claude` command, without a backup file. It looks for `claude` on your PATH, then in `~/.local/bin`, `/opt/homebrew/bin`, and `/usr/local/bin`. If `claude` is elsewhere, or you moved settings with `CLAUDE_CONFIG_DIR` or `CODEX_HOME`, copy the command from the sheet and run it in Terminal.
 
 Hermes Agent uses the profile that `hermes profile use` selected. To connect another Hermes profile, replace `<name>` with its name:
 
