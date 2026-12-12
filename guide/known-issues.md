@@ -75,6 +75,12 @@ With 3D acceleration on, Direct3D 12 and Direct3D 9 have no device on your Mac's
 
 Workaround: [turn 3D acceleration off](windows-graphics.md#turn-3d-acceleration-off). Windows then runs them in software.
 
+## Notepad drops letters when you type fast
+
+With 3D acceleration on, Notepad in a large window can lose a letter when you type quickly, mostly right after a space. Windows gets every key, but Notepad throws one away when two keys arrive while it redraws. Text boxes in other apps keep every key.
+
+Workaround: make Notepad's window smaller, or [turn 3D acceleration off](windows-graphics.md#turn-3d-acceleration-off).
+
 ## Windows stalls around snapshots
 
 A snapshot, a clone, `osmates run`, or a snapshot's deletion can stall a busy Windows machine with a fragmented disk. After about 40 seconds, reads fail and programs can end. If a critical program ends, Windows stops with bugcheck `0xEF`.
