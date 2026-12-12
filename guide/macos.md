@@ -8,7 +8,7 @@ With macOS 27 or later on your Mac and in the machine, OSMates sets up the accou
 
 1. Choose **File > New Machine**.
 2. Select **macOS from Apple**, then click **Continue**.
-3. Enter a name, then a **Password** and **Verify** for the account.
+3. Enter a name, then a **Password** and **Verify** for the account. The password follows your Mac's password rules, which your organization can make stricter. If it doesn't meet them, New Machine says what's missing before anything downloads.
 4. Check **Language & Region**, which starts with your Mac's settings, and **Resources**. Then click **Create**.
 
 Creation starts the machine once to set up the account and the guest agent, then starts it again with its window open. The account signs in by itself. If the machine shows a locked screen, which macOS doesn't report, run `osmates vm sign-in mac --locked`.
