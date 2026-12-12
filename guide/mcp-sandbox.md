@@ -4,7 +4,7 @@ Keep an MCP server away from your files by running it in a Linux sandbox.
 
 ## Make the sandbox
 
-An MCP server your client starts on your Mac runs as you. It can read your SSH keys and tokens. Claude Code runs these servers [outside its sandbox, with your full access](https://code.claude.com/docs/en/sandboxing#what-runs-outside-the-sandbox).
+An MCP server your client starts on your Mac runs as you. It can read your SSH keys and tokens. Claude Code runs these servers [outside its sandbox, with your full access](https://code.claude.com/docs/en/sandboxing#tools-and-programs-that-run-outside-the-sandbox).
 
 1. Make a Linux machine for the server and open a shell in it:
 
