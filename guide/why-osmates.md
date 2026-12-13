@@ -12,7 +12,7 @@ Free is for anyone, at work too, in an organization of any size and on as many M
 
 Windows runs on [the OSMates engine](architecture.md#the-osmates-engine), and like the rest of OSMates' own code, the engine calls only public, documented Apple APIs. OSMates never turns off or works around System Integrity Protection, Gatekeeper, or privacy permissions, as [ADR-0002](https://github.com/osmates/osmates/blob/main/docs/adr/0002-public-apis-only.md) requires.
 
-One library is the exception. DXMT, which draws Direct3D 11 for Windows on your Mac's GPU, calls a few Metal functions that aren't in Apple's SDK. [ADR-0087](https://github.com/osmates/osmates/blob/main/docs/adr/0087-open-source-notices-and-sbom.md) names each one.
+One library is the exception. DXMT, which draws Direct3D 11 and 12 for Windows on your Mac's GPU, calls a few Metal functions that aren't in Apple's SDK. [ADR-0087](https://github.com/osmates/osmates/blob/main/docs/adr/0087-open-source-notices-and-sbom.md) names each one.
 
 ## Window controls on three systems
 

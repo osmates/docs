@@ -65,15 +65,11 @@ Workaround: follow [Allow the Windows guest agent](windows-guest-agent.md). It a
 
 ## Windows program needs a newer OpenGL
 
-Windows has OpenGL 1.1 by default, and some programs need more.
+Windows has OpenGL 1.1 in software, and some programs need more. OSMates doesn't install Microsoft's OpenCL, OpenGL, and Vulkan Compatibility Pack, which adds a newer OpenGL.
 
-Workaround: [turn 3D acceleration off](windows-graphics.md#turn-3d-acceleration-off), then install Microsoft's compatibility pack for OpenGL 4.6 from the Microsoft Store.
+With 3D acceleration on, the pack runs OpenGL 4.2 on your Mac's GPU. It also adds a Vulkan driver that comes before the GPU's own. A Vulkan program that takes the first GPU, such as vkcube, can then crash.
 
-## Windows program needs Direct3D 12 or 9
-
-With 3D acceleration on, Direct3D 12 and Direct3D 9 have no device on your Mac's GPU yet, so programs that need them fail to start.
-
-Workaround: [turn 3D acceleration off](windows-graphics.md#turn-3d-acceleration-off). Windows then runs them in software.
+Workaround: install the compatibility pack from the Microsoft Store. If a Vulkan program then crashes, remove the pack in **Settings > Apps > Installed apps**.
 
 ## Notepad drops letters when you type fast
 

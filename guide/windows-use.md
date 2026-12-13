@@ -40,7 +40,7 @@ Without the guest agent, Windows gets the power button and 30 seconds. While it 
 
 ## Use 3D graphics
 
-Windows draws Direct3D 11 and Vulkan on your Mac's GPU, with 3D acceleration on by default. [3D in Windows](windows-graphics.md) covers what runs on the GPU and how to turn it off.
+Windows draws Direct3D and Vulkan on your Mac's GPU, with 3D acceleration on by default. [3D in Windows](windows-graphics.md) covers what runs on the GPU and how to turn it off.
 
 ## Virtual hardware
 
