@@ -1,6 +1,6 @@
 # 3D in Windows
 
-A Windows machine draws Direct3D 11 and Vulkan on your Mac's GPU, unless you turn 3D acceleration off.
+A Windows machine draws Direct3D and Vulkan on your Mac's GPU, unless you turn 3D acceleration off.
 
 ## What runs on the GPU
 
@@ -8,16 +8,18 @@ Every Windows machine with a display has 3D acceleration on, including machines 
 
 | Program | With 3D acceleration |
 |---|---|
-| Direct3D 11, Arm64, x64, or x86 | Your Mac's GPU, up to feature level 11_1 |
+| Direct3D 12 | Your Mac's GPU, up to feature level 11_1 and shader model 6.0 |
+| Direct3D 11 | Your Mac's GPU, up to feature level 11_1 |
+| Direct3D 9, 8, and 7, and DirectDraw | Your Mac's GPU, through Windows' D3D9On12 |
 | Vulkan | Your Mac's GPU, Vulkan 1.4 |
 | Edge and WebView2 | WebGL on your Mac's GPU |
-| Direct3D 12 and Direct3D 9 | No device yet, so programs that need them fail to start |
+| OpenGL | Version 1.1 in software. See [Windows program needs a newer OpenGL](known-issues.md#windows-program-needs-a-newer-opengl) |
 
-Device Manager lists the GPU as **Red Hat VirtIO GPU 3D controller**.
+Direct3D programs for Arm64, x64, and x86 all run on the GPU. Device Manager lists it as **Red Hat VirtIO GPU 3D controller**.
 
 ## Turn 3D acceleration off
 
-Turn it off if Windows shows a black or frozen screen, or a program needs Direct3D 12 or 9.
+Turn it off if Windows shows a black or frozen screen, or a program needs Direct3D feature level 12_0 or later.
 
 1. Shut the machine down.
 2. Choose **Machine > Machine Settings**, then click **Display**.

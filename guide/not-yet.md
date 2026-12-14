@@ -6,7 +6,6 @@ A problem with a workaround is in [Fix a known problem](known-issues.md). What d
 
 ## Graphics and displays
 
-- Windows has no Direct3D 12 or Direct3D 9 on your Mac's GPU yet. See [3D in Windows](windows-graphics.md).
 - A Windows machine has one display, with 3D acceleration on or off. Neither of its display drivers draws more.
 - A macOS machine has one display, and so does Linux on Apple Virtualization without 3D acceleration. Apple Virtualization gives them no more.
 - Remote views and recordings show only Display 1 of a machine with [several displays](displays.md), and one display can't show on two screens at once.

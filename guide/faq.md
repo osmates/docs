@@ -24,7 +24,7 @@ No. Machines run on the OSMates engine or on Apple Virtualization, and neither r
 
 ## Does Windows get 3D?
 
-Yes. Direct3D 11 and Vulkan run on your Mac's GPU, as [3D in Windows](windows-graphics.md) explains. Direct3D 12 and 9 don't yet.
+Yes. Direct3D 12, 11, 9, 8, and 7, DirectDraw, and Vulkan run on your Mac's GPU, as [3D in Windows](windows-graphics.md) explains. OpenGL is 1.1 in software, as [a known issue](known-issues.md#windows-program-needs-a-newer-opengl) says.
 
 ## Do I need a Windows license?
 
