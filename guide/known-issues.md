@@ -71,6 +71,12 @@ With 3D acceleration on, the pack runs OpenGL 4.2 on your Mac's GPU. It also add
 
 Workaround: install the compatibility pack from the Microsoft Store. If a Vulkan program then crashes, remove the pack in **Settings > Apps > Installed apps**.
 
+## Direct3D 12 or OpenGL runs below 60 fps with vsync on
+
+With 3D acceleration on, a Direct3D 12 or OpenGL program that waits for vsync with two buffers runs at about 47 fps. Direct3D 11 and Direct3D 9 run at 60.
+
+Workaround: turn vsync off in the program. A Direct3D 12 program that offers triple buffering reaches 60 fps with it on.
+
 ## Notepad drops letters when you type fast
 
 With 3D acceleration on, Notepad in a large window can lose a letter when you type quickly, mostly right after a space. Windows gets every key, but Notepad throws one away when two keys arrive while it redraws. Text boxes in other apps keep every key.
