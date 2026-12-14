@@ -73,7 +73,7 @@ Workaround: install the compatibility pack from the Microsoft Store. If a Vulkan
 
 ## Direct3D 12 or OpenGL runs below 60 fps with vsync on
 
-With 3D acceleration on, a Direct3D 12 or OpenGL program that waits for vsync with two buffers runs at about 47 fps. Direct3D 11 and Direct3D 9 run at 60.
+With 3D acceleration on, a Direct3D 12 or OpenGL program that waits for vsync with two buffers runs at about 54 fps. Direct3D 11 and Direct3D 9 run at 60.
 
 Workaround: turn vsync off in the program. A Direct3D 12 program that offers triple buffering reaches 60 fps with it on.
 
