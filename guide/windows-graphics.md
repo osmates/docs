@@ -8,7 +8,7 @@ Every Windows machine with a display has 3D acceleration on, including machines 
 
 | Program | With 3D acceleration |
 |---|---|
-| Direct3D 12 | Your Mac's GPU, up to feature level 11_1 and shader model 6.0 |
+| Direct3D 12 | Your Mac's GPU, up to feature level 11_1 and shader model 6.2, with wave operations |
 | Direct3D 11 | Your Mac's GPU, up to feature level 11_1 |
 | Direct3D 9, 8, and 7, and DirectDraw | Your Mac's GPU, through Windows' D3D9On12 |
 | Vulkan | Your Mac's GPU, Vulkan 1.4 |
