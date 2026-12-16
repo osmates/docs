@@ -27,7 +27,7 @@ Click **Skip This Version** to hide that version until a newer one comes out.
 
 Only the official app checks for updates. It asks downloads.osmates.com, which sends the check on to GitHub, where every release is. A [build from source](build-from-source.md) never checks.
 
-A Mac with Pro gets only the releases its year of updates covers. With early access, that's every beta until OSMates 1.0, then a year. See [Pro's year of updates](editions.md#pros-year-of-updates).
+A Mac with Pro gets only the releases its year of updates covers. With Pro bought before OSMates 1.0, that's every beta until 1.0, then a year. See [Pro's year of updates](editions.md#pros-year-of-updates).
 
 ## Change automatic updates
 

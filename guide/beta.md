@@ -20,7 +20,7 @@ After an update from OSMates 0.2.0 or earlier, the [welcome window](welcome.md#o
 
 ## Editions during the beta
 
-The official app runs Free until you [sign in](account.md). Pro is on sale as early access at [osmates.com/pricing](https://osmates.com/pricing). Early access runs as Pro on every beta until 1.0, and its [year of updates](editions.md#pros-year-of-updates) starts when 1.0 comes out. Team comes with 1.0.
+The official app runs Free until you [sign in](account.md) with Pro, which is on sale at [osmates.com/pricing](https://osmates.com/pricing). Every beta until 1.0 runs as Pro, and your [year of updates](editions.md#pros-year-of-updates) starts when 1.0 comes out. Team comes with 1.0.
 
 A [build from source](build-from-source.md) has no sign-in. It runs everything before OSMates 1.0, and runs as Free from 1.0.
 

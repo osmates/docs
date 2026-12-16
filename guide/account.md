@@ -14,7 +14,7 @@ After you buy Pro, sign in with the account you bought it on. The welcome window
 2. Click **Sign In**.
 3. Sign in on the page that opens.
 
-With Pro early access, Pro updates reads "A year from OSMates 1.0" until 1.0 comes out, when your [year of updates](editions.md#pros-year-of-updates) starts.
+With Pro bought before OSMates 1.0, Pro updates reads "A year from OSMates 1.0" until 1.0 comes out. That's when your [year of updates](editions.md#pros-year-of-updates) starts.
 
 To sign in from Terminal:
 
