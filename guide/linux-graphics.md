@@ -23,7 +23,7 @@ At scale 2, the height must be even. Widths go in steps of 8, up to 4088 by 4095
 
 ## Use 3D acceleration
 
-With 3D acceleration, programs draw on your Mac's GPU through Mesa's virgl driver. They get OpenGL ES 3.0 and desktop OpenGL 2.1. With Mesa's Venus driver installed, they get Vulkan too.
+With 3D acceleration, programs draw on your Mac's GPU through Mesa's virgl driver. They get OpenGL ES 3.0 and desktop OpenGL 2.1, with S3TC compressed textures. With Mesa's Venus driver installed, they get Vulkan too.
 
 On Apple Virtualization, Venus needs Linux 7.2 and Mesa 26.2.4 or later. On the OSMates engine, it works with any kernel. With an older kernel, the first start shows **Vulkan Off Until Restart** in the machine's window, and Venus works from the next start. Debian 13 draws Vulkan windows in software, as [Vulkan programs fail on Debian 13](known-issues.md#vulkan-programs-fail-on-debian-13) explains.
 
@@ -78,5 +78,6 @@ On screens of different scales, each desktop scales its displays as follows:
 - Memory saved while 3D was off resumes on the software display until the next restart.
 - Desktop OpenGL stops at 2.1. For a program that needs more, set `LIBGL_ALWAYS_SOFTWARE=1`.
 - All Vulkan programs of a machine share a memory limit: half of your Mac's memory, or more if the machine's own memory leaves more free. Past it, the program that holds the most loses its GPU.
-- A Vulkan program that saves its pipeline cache starts with an empty one each time, so it compiles its shaders again.
+- Your Mac keeps the compiled Vulkan shaders of the 16 machines whose 3D ran last. Deleting a machine or reverting it to a snapshot clears them, so a program compiles its shaders again at its next start.
+- A machine's compiled Vulkan shaders take 4 GiB at most. When its programs write more, they lose their GPU and the shaders start again empty.
 - To use the boot menu on Apple Virtualization, turn 3D acceleration off first.

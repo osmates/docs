@@ -87,7 +87,7 @@ Workaround: start your programs again after the restart. If it comes back, [turn
 
 With 3D acceleration on, a Vulkan game in Windows can show a black window for about 20 seconds at its first start. Your Mac compiles the game's shaders in that time. On an M4 Pro, vkQuake took 25 seconds to its first picture, and 2 at its second start.
 
-Workaround: wait. Later starts are faster.
+Workaround: wait. Later starts are faster, until you revert the machine to a snapshot, which clears its compiled shaders.
 
 ## Notepad drops letters when you type fast
 
