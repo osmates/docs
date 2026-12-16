@@ -53,9 +53,9 @@ Workaround: create the machine from a macOS beta restore image from [Apple's dev
 
 ## Push notifications don't reach macOS machines
 
-macOS 26 and 27 machines are reported to get no push notifications (APNs). An MDM profile installs, but nothing else arrives, and iMessage and Platform SSO don't work. It's [reported fixed](https://developer.apple.com/forums/thread/840500) in macOS 27.3 beta, where MDM enrollment works. Platform SSO and iMessage aren't confirmed yet.
+macOS 26 and 27.2 machines are reported to get no push notifications (APNs). An MDM profile installs, but nothing else arrives, and iMessage and Platform SSO don't work. People on [Apple's forum](https://developer.apple.com/forums/thread/840500) report that macOS 27.3 fixes it: MDM enrollment works in a 27.3 machine, and so does iMessage. Platform SSO isn't confirmed yet.
 
-Workaround: for MDM, create the machine from a macOS 27.3 beta restore image from [Apple's developer site](https://developer.apple.com/download/).
+Workaround: update the machine to macOS 27.3 in Software Update, or create it from the macOS 27.3 restore image.
 
 ## Smart App Control blocks the Windows guest agent
 
