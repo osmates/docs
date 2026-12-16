@@ -26,7 +26,7 @@ These are the official app's editions. A [build from source](build-from-source.m
 
 ## What Pro adds
 
-- [Credentials](credentials.md) that stay out of your machines.
+- [Granting credentials](credentials.md#grant-a-credential-to-a-machine) to machines, which hold only a placeholder. Adding a credential is in Free.
 - [Recording export](agent-history.md#export-a-recording) and [agent trajectories](trajectories.md).
 - A [test matrix](matrix.md).
 - [Pushing templates](registries.md) to a registry. Pulling one is in Free.
