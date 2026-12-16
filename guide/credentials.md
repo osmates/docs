@@ -4,8 +4,6 @@ Give a machine an API token or password that stays in your Mac's Keychain.
 
 ## Add a credential
 
-Requires [OSMates Pro](editions.md#what-pro-adds).
-
 The machine holds a placeholder, such as `osm_k3x9...`. OSMates swaps it for the value only on HTTPS requests to the hosts you choose.
 
 1. In the library sidebar, select **Credentials**.

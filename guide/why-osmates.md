@@ -22,7 +22,7 @@ In Windows, macOS, and a Linux desktop, an AI agent reads each window's controls
 
 None of the [MCP tools](https://osmates.com/docs/mcp) runs a program on your Mac: [`vm_exec`](https://osmates.com/docs/mcp/vm_exec) and [`vm_run`](https://osmates.com/docs/mcp/vm_run) run it in a machine. You allow each agent before it first uses a machine. You also answer every copy between your Mac and a machine, unless you allowed that folder. See [Control what an agent can do](agent-access.md).
 
-[`vm_sign_in`](https://osmates.com/docs/mcp/vm_sign_in) types a password from your Keychain that never appears in a result. With Pro, a [credential](credentials.md) stays in your Keychain too, and the machine holds a placeholder. No MCP tool adds, grants, or reads a credential.
+[`vm_sign_in`](https://osmates.com/docs/mcp/vm_sign_in) types a password from your Keychain that never appears in a result. With Pro, you [grant a credential](credentials.md#grant-a-credential-to-a-machine) to a machine, which holds only a placeholder while the value stays in your Keychain. No MCP tool adds, grants, or reads a credential.
 
 The agent's own app runs on your Mac with whatever access that app gives it. To keep it off your Mac too, [run it in a machine](code.md).
 
