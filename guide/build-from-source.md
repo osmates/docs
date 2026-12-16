@@ -57,7 +57,7 @@ macOS runs a machine only for a program whose signature has the virtualization o
    open .build/xcode/Build/Products/Debug/OSMates.app
    ```
 
-   If you had the official app, switch the background service to your build first, as [The daemon runs another copy](https://github.com/osmates/osmates/blob/main/docs/development/troubleshooting.md#the-daemon-runs-another-copy) shows. The same lines with the official app's path switch back.
+   If you had the official app, switch the background service to your build first, as the [development troubleshooting page](https://github.com/osmates/osmates/blob/main/docs/development/troubleshooting.md#the-daemon-runs-another-copy) shows. The same lines with the official app's path switch back.
 
 To run lint and the unit tests, use `make check`. [Building](https://github.com/osmates/osmates/blob/main/docs/development/building.md) lists the other make targets.
 
