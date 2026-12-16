@@ -58,8 +58,8 @@ The guest agent doesn't run in macOS Recovery, so AI agents use only the screen 
 ## Let agents read the controls
 
 1. In the machine, choose **Apple menu > System Settings**, then click **Privacy & Security** in the sidebar.
-2. Click **Device Control and Data Access**, or **Accessibility** before macOS 27.
-3. Turn on **OSMates Agent**.
+2. Click **System & App Protection Override**. In macOS 27 to 27.2 it's **Device Control and Data Access**, and before macOS 27 it's **Accessibility**.
+3. Turn on **OSMates Agent**. If it isn't listed, click **+** and choose it in `/Library/Application Support/OSMates`.
 
 Clones keep this permission, and AI agents can't turn it on for you.
 

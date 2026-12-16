@@ -36,7 +36,9 @@ Your Mac keeps Command-Space, Mission Control, and Command-Tab in a window. To s
 
 1. Choose **I/O > Keyboard Shortcuts > Allow System Shortcuts**, then click **Continue**.
 2. Choose **Apple menu > System Settings**, then click **Privacy & Security** in the sidebar.
-3. Click **Device Control and Data Access**, turn on **OSMates**, then click the machine's window.
+3. Click **System & App Protection Override**. In macOS 27 to 27.2 it's **Device Control and Data Access**, and before macOS 27 it's **Accessibility**.
+4. Turn on **OSMates**. If it isn't listed, click **+** and choose it.
+5. Click the machine's window.
 
 Like any app allowed there, OSMates can then press buttons and type in other apps.
 
