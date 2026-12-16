@@ -50,4 +50,5 @@ Automatic snapshots save the disks only, so your programs keep their GPU.
 - If the GPU stops answering for 2 seconds, Windows resets it, and the program sees its device removed. If it stays stuck, Windows stops with bugcheck `0x116` and restarts.
 - Without the guest agent, the driver isn't installed, and Windows draws in software as with 3D off.
 - All Direct3D and Vulkan programs of a machine share a memory limit: half of your Mac's memory, or more if the machine's own memory leaves more free. Past it, the program that holds the most loses its GPU.
-- A Vulkan program that saves its pipeline cache starts with an empty one each time, so it compiles its shaders again.
+- Your Mac keeps the compiled shaders of the 16 machines whose 3D ran last. Deleting a machine or reverting it to a snapshot clears them, so a program compiles its shaders again at its next start.
+- A machine's compiled shaders take 4 GiB at most. When its programs write more, they lose their GPU and the shaders start again empty.
