@@ -45,6 +45,6 @@
   },
   {
     "title": "Reference",
-    "pages": ["engines", "api", "agent-tools"]
+    "pages": ["engines", "performance", "api", "agent-tools"]
   }
 ]
