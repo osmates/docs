@@ -77,4 +77,6 @@ On screens of different scales, each desktop scales its displays as follows:
 - A machine with 3D on can't suspend or keep its memory in a snapshot. Automatic snapshots save its disks only.
 - Memory saved while 3D was off resumes on the software display until the next restart.
 - Desktop OpenGL stops at 2.1. For a program that needs more, set `LIBGL_ALWAYS_SOFTWARE=1`.
+- All Vulkan programs of a machine share a memory limit: half of your Mac's memory, or more if the machine's own memory leaves more free. Past it, the program that holds the most loses its GPU.
+- A Vulkan program that saves its pipeline cache starts with an empty one each time, so it compiles its shaders again.
 - To use the boot menu on Apple Virtualization, turn 3D acceleration off first.

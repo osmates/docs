@@ -47,3 +47,5 @@ Automatic snapshots save the disks only, so your programs keep their GPU.
 - A paused machine can't suspend or keep its memory in a snapshot. Resume it first.
 - If the GPU stops answering for 2 seconds, Windows resets it, and the program sees its device removed. If it stays stuck, Windows stops with bugcheck `0x116` and restarts.
 - Without the guest agent, the driver isn't installed, and Windows draws in software as with 3D off.
+- All Direct3D and Vulkan programs of a machine share a memory limit: half of your Mac's memory, or more if the machine's own memory leaves more free. Past it, the program that holds the most loses its GPU.
+- A Vulkan program that saves its pipeline cache starts with an empty one each time, so it compiles its shaders again.

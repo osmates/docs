@@ -16,7 +16,7 @@ A problem with a workaround is in [Fix a known problem](known-issues.md). What d
 ## Windows
 
 - Windows logs TPM-WMI events 1040 and 1041 at every start. Its virtual TPM has no endorsement key certificate Microsoft trusts, so features that need TPM attestation don't work.
-- Games with kernel anti-cheat that refuses to run in a machine don't run.
+- Games whose anti-cheat refuses a machine or an Arm processor don't start. Ragnarok Online's international version is one: its Easy Anti-Cheat says it doesn't support an ARM64 processor.
 
 ## Linux
 

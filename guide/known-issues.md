@@ -77,6 +77,12 @@ With 3D acceleration on, a Direct3D 12 or OpenGL program that waits for vsync wi
 
 Workaround: turn vsync off in the program. A Direct3D 12 program that offers triple buffering reaches 60 fps with it on.
 
+## Vulkan game stays black at its first start
+
+With 3D acceleration on, a Vulkan game in Windows can show a black window for about 20 seconds at its first start. Your Mac compiles the game's shaders in that time. On an M4 Pro, vkQuake took 25 seconds to its first picture, and 2 at its second start.
+
+Workaround: wait. Later starts are faster.
+
 ## Notepad drops letters when you type fast
 
 With 3D acceleration on, Notepad in a large window can lose a letter when you type quickly, mostly right after a space. Windows gets every key, but Notepad throws one away when two keys arrive while it redraws. Text boxes in other apps keep every key.
