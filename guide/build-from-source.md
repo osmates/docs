@@ -1,8 +1,8 @@
 # Build OSMates from source
 
-Clone the OSMates repository, build its programs, and run the checks that CI runs.
+Clone the OSMates repository, sign the build with your own Apple Account, and run machines with it.
 
-To use OSMates, [download the official app](https://osmates.com/download). A build of your own compiles and passes the checks, but it can't run machines yet.
+Most people should [download the official app](https://osmates.com/download). Build it yourself to read the code, try a change, or check that the app does what it says.
 
 ## Get the tools
 
@@ -15,30 +15,53 @@ brew install autoconf automake libtool meson ninja cmake pkgconf python@3.14 llv
 xcodebuild -downloadComponent MetalToolchain
 ```
 
-## Build and check
+## Sign with your own team
 
-1. Clone the repository:
+macOS runs a machine only for a program whose signature has the virtualization or hypervisor entitlement, so the build needs your signing certificate.
+
+1. In Xcode, choose **Xcode > Settings > Accounts** and add your Apple Account. Select your team, click **Manage Certificates**, and add an **Apple Development** certificate.
+2. Clone the repository:
 
    ```sh
    git clone https://github.com/osmates/osmates.git
    cd osmates
    ```
 
-2. Run lint and the unit tests:
+3. Read your team's identifier, ten letters and digits, from the certificate:
 
    ```sh
-   make check
+   security find-certificate -c "Apple Development" -p | openssl x509 -noout -subject -nameopt multiline | grep organizationalUnitName
    ```
 
-   The first run also builds libtpms and the renderer for accelerated Linux guests. The renderer fetches and builds ANGLE, the longest step, and later runs reuse both.
+4. Create `Configs/Local.xcconfig` with your identifier in place of `ABCDE12345`. Git ignores this file.
 
-3. Build every program without signing, as CI does:
+   ```
+   DEVELOPMENT_TEAM = ABCDE12345
+   OSMATES_WORKER_ENTITLEMENTS = OSMatesWorker/OSMatesWorkerWithoutUSB.entitlements
+   ```
+
+## Build and run
+
+1. Quit the official app if you have it. Your build uses the same background service and the same machines.
+2. Build the app:
 
    ```sh
-   make build XCODEBUILD_FLAGS=CODE_SIGNING_ALLOWED=NO
+   make build
    ```
 
-The app is then in `.build/xcode/Build/Products/Debug/OSMates.app`. [Building](https://github.com/osmates/osmates/blob/main/docs/development/building.md) lists the other make targets.
+   The first build also makes libtpms and the 3D renderers. It fetches and builds ANGLE, the longest step, and later builds reuse all of them.
+
+3. Open it:
+
+   ```sh
+   open .build/xcode/Build/Products/Debug/OSMates.app
+   ```
+
+   If you had the official app, switch the background service to your build first, as the [development troubleshooting page](https://github.com/osmates/osmates/blob/main/docs/development/troubleshooting.md#the-daemon-runs-another-copy) shows. The same lines with the official app's path switch back.
+
+To run lint and the unit tests, use `make check`. [Building](https://github.com/osmates/osmates/blob/main/docs/development/building.md) lists the other make targets.
+
+Without a certificate, `make build XCODEBUILD_FLAGS=CODE_SIGNING_ALLOWED=NO` builds every program, as CI does, but that build can't run machines.
 
 ## Share a build
 
@@ -46,8 +69,8 @@ The MIT License covers the code, not the OSMates name or icon. A build you give 
 
 ## Limits
 
-- A build of your own can't run machines. Its programs lack the virtualization and hypervisor entitlements, and only the OSMates team can sign the worker for now. [Signing](https://github.com/osmates/osmates/blob/main/docs/development/setup.md#signing) says what's missing.
-- A build from source has no account sign-in, and never checks for updates.
+- A build of your own can't pass your Mac's USB devices to a machine. Apple ties that entitlement to a provisioning profile, and only the OSMates team can make one for the app's identifier.
+- It has no account sign-in, and never checks for updates.
 - The account sign-in is a private package that only the official app carries. Without it, a build runs everything before OSMates 1.0, and runs as Free from 1.0.
 
 ## If a build fails
