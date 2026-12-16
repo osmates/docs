@@ -8,7 +8,7 @@ Every Windows machine with a display has 3D acceleration on, including machines 
 
 | Program | With 3D acceleration |
 |---|---|
-| Direct3D 12 | Your Mac's GPU, up to feature level 11_1 and shader model 6.2, with wave operations |
+| Direct3D 12 | Your Mac's GPU, at feature level 12_1 and up to shader model 6.2, with wave operations |
 | Direct3D 11 | Your Mac's GPU, up to feature level 11_1 |
 | Direct3D 9, 8, and 7, and DirectDraw | Your Mac's GPU, through Windows' D3D9On12 |
 | Vulkan | Your Mac's GPU, Vulkan 1.4 |
@@ -19,7 +19,7 @@ Direct3D programs for Arm64, x64, and x86 all run on the GPU. Device Manager lis
 
 ## Turn 3D acceleration off
 
-Turn it off if Windows shows a black or frozen screen, or a program needs Direct3D feature level 12_0 or later.
+Turn it off if Windows shows a black or frozen screen, or a program doesn't start with it on.
 
 1. Shut the machine down.
 2. Choose **Machine > Machine Settings**, then click **Display**.
@@ -43,6 +43,8 @@ Automatic snapshots save the disks only, so your programs keep their GPU.
 
 ## Limits
 
+- Direct3D 12 has no ray tracing, mesh shaders, or 64-bit atomics. A program that turns on conservative rasterization fails, though feature level 12_1 includes it.
+- Tiled resources in Direct3D 12 take all their memory at once.
 - A suspend or a snapshot with memory needs the guest agent. Without it, `osmates vm suspend` refuses and says why.
 - A paused machine can't suspend or keep its memory in a snapshot. Resume it first.
 - If the GPU stops answering for 2 seconds, Windows resets it, and the program sees its device removed. If it stays stuck, Windows stops with bugcheck `0x116` and restarts.

@@ -77,6 +77,12 @@ With 3D acceleration on, a Direct3D 12 or OpenGL program that waits for vsync wi
 
 Workaround: turn vsync off in the program. A Direct3D 12 program that offers triple buffering reaches 60 fps with it on.
 
+## Windows stops with bugcheck 0xD1
+
+With 3D acceleration on, Windows can stop with bugcheck `0xD1` in `viogpu3d.sys` and restart. The cause is a bug in the signed 3D driver, and no signed release fixes it yet. It's rare: the one report came after 11 days of use.
+
+Workaround: start your programs again after the restart. If it comes back, [turn 3D acceleration off](windows-graphics.md#turn-3d-acceleration-off).
+
 ## Vulkan game stays black at its first start
 
 With 3D acceleration on, a Vulkan game in Windows can show a black window for about 20 seconds at its first start. Your Mac compiles the game's shaders in that time. On an M4 Pro, vkQuake took 25 seconds to its first picture, and 2 at its second start.
