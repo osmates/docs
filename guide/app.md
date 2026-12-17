@@ -16,22 +16,24 @@ To start a machine or open its window, double-click it. A running machine withou
 
 Select a machine, then open the **Machine** menu. Actions the machine's state doesn't allow are dimmed. Control-click a machine to see only the ones that apply now.
 
-The toolbar has New Machine, Start or Shut Down, Show Window, and Machine Settings.
+The toolbar has New Machine, a switch between Overview and Snapshots, Machine Settings, Inspector, and the search field.
 
 To delete a machine with its disk and snapshots, which you can't undo, choose **Machine > Delete Machine**.
 
 ## Read a machine's Overview
 
-Select a machine, then click **Overview** in the toolbar. The Overview shows the machine's state and any problem, its addresses, an ssh command, and disk and memory use. See [Manage disk space](storage.md#see-what-machines-take).
+Select a machine, then click **Overview** in the toolbar. The page starts with the machine's last screen, then its name, system, and state.
 
-To see the system, CPUs, memory, keyboards, and account the machine has, choose **View > Show Inspector**. A clone or an import also shows its source and what didn't come across.
+Click the button beside the name for the next step: **Start**, **Resume**, or **Open** for the machine's window. A machine without a display has Open in Terminal instead. Below it are any problems that need you, each with its button. Then come the agent that uses the machine, and an ssh command and addresses under **Connect**.
+
+To see usage, storage, the disc drive, and the system, CPUs, memory, keyboards, and account, click **Inspector** in the toolbar. A clone or an import also shows its source and what stays behind there. See [Manage disk space](storage.md#see-what-machines-take).
 
 ## Use the menu bar
 
 1. Choose **OSMates > Settings**, then click **General** in the sidebar.
 2. Turn on **Show OSMates in the menu bar**.
 
-The menu bar item lists running machines with their actions, and Start for stopped ones. Questions from agents wait at its top. With the item on, closing the library keeps OSMates open in the Dock.
+The menu bar item lists running machines with their actions, and a Start menu of the machines that are off. Questions from agents wait at its top. With the item on, closing the library keeps OSMates open in the Dock.
 
 ## Change OSMates settings
 

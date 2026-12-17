@@ -15,7 +15,7 @@ To log in with ssh, see [Connect with ssh and forward ports](ssh.md#reach-a-mach
 
 ## Add a display
 
-The `debian-13`, `ubuntu-26.04`, and `fedora-44` images make servers with a console only, which the library marks Headless. For a screen, keyboard, and pointer, add a display when you create the machine:
+The `debian-13`, `ubuntu-26.04`, and `fedora-44` images make servers with a console only, whose Display in the inspector reads None (headless). For a screen, keyboard, and pointer, add a display when you create the machine:
 
 ```sh
 osmates vm create desk --display 1600x900
