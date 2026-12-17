@@ -7,12 +7,17 @@ Answer an AI agent's questions, give it access ahead of time, and change or revo
 When an agent first asks to use a machine, a question window opens in OSMates. If you're in another app, the OSMates icon bounces once in the Dock.
 
 1. Switch to OSMates. The question window is in front of its other windows.
-2. Read the program's name and what it wants to do.
-3. Click **Allow** or **Don't Allow**.
+2. Check the program's icon, its name in the title, and who signed it.
+3. Check the switches under It asks to, which start on. Turn off what the agent shouldn't do.
+4. To give it more at once, click **Allow more**, then turn on what it may also do.
+5. Next to **For**, choose **This session**, **24 hours**, or **Always**.
+6. Click **Allow** or **Don't Allow**.
 
 ![The question window for Codex, which asks to use the windows-11 machine and lists what it may do](../images/agent-access-question.png)
 
-Escape refuses, and Return does neither. With notifications for OSMates turned on, clicking the notification also shows the question. To answer later, select **Permissions** in the library, select the question under **Waiting for You**, then click **Answer**.
+Escape refuses, and Return does nothing.
+
+With notifications for OSMates turned on, clicking the notification also shows the question. To answer later, select **Permissions** in the library, then click **Answer** beside the question under **Waiting for You**.
 
 Some agents' apps show a link to the question. Open it on the Mac where the agent runs to bring the question forward.
 
@@ -27,10 +32,11 @@ These actions need your answer every time:
 
 ## Give access before the agent asks
 
-1. Select **Permissions** in the library, then click **Allow an Agent**.
+1. Select **Permissions** in the library, then click **Allow an Agent** in the toolbar.
 2. Choose a program next to **Agent**. For one that hasn't asked before, choose **Choose Program** and select it.
-3. Choose a machine, what the agent may do, and for how long.
-4. Click **Allow**.
+3. Choose a machine next to **Machine**, or **New Machines** to let the agent create machines.
+4. Turn on what the agent may do, then choose how long next to **For**.
+5. Click **Allow**.
 
 To do the same in Terminal, with the program's executable path:
 
@@ -55,10 +61,11 @@ Codex then stops asking you about OSMates' tools in its other sessions too.
 
 ## Change or revoke access
 
-1. Select **Permissions** in the library, then find the program's row for the machine.
-2. Click **Edit** to change access, or **Revoke** to remove it.
+1. Select **Permissions** in the library. Each program's name heads a list of its machines.
+2. Select the machine under the program.
+3. Click **Edit** in the toolbar to change access, or **Revoke** to remove it. Double-clicking the row edits it too.
 
-To revoke everything a program has, Control-click its row and choose **Revoke Everything for** the program. **Allow on Another Machine** in the same menu copies access to a second machine.
+To revoke everything a program has, select one of its rows, then choose **Agent > Revoke Everything for** the program in the toolbar. **Allow on Another Machine** in the same menu copies access to a second machine. Control-click a row for the same choices.
 
 To replace a program's access to a machine, or revoke it, in Terminal:
 

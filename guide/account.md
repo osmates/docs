@@ -12,7 +12,9 @@ After you buy Pro, sign in with the account you bought it on. The welcome window
 
 1. Choose **OSMates > Settings**, then click **Account** in the sidebar.
 2. Click **Sign In**.
-3. Sign in on the page that opens.
+3. Sign in on the page that opens. The pane then leads with your account's email address and your edition.
+
+To open your account's page in the browser, click **Manage** beside the address.
 
 With Pro bought before OSMates 1.0, Pro updates reads "A year from OSMates 1.0" until 1.0 comes out. That's when your [year of updates](editions.md#pros-year-of-updates) starts.
 
@@ -30,7 +32,7 @@ Over SSH, the login keychain must be unlocked. If nobody is logged in at the Mac
 
 Pro runs on 3 Macs for each person, and Team on 3 Macs for each seat. Two users of one Mac on the same account share a place. When all 3 are taken, another Mac runs Free.
 
-1. Choose **OSMates > Settings**, then click **Account** in the sidebar.
+1. Choose **OSMates > Settings**, then click **Account** in the sidebar. The Macs row says how many places are in use.
 2. Click **Macs**.
 3. Click **Remove** next to the Mac you no longer use, then click **Remove** again.
 
@@ -61,7 +63,7 @@ In Terminal, `osmates account machine-id` prints the ID and `osmates account imp
 1. Choose **OSMates > Settings**, then click **Account** in the sidebar.
 2. Click **Sign Out**.
 3. To free this Mac's place too, turn on **Also remove this Mac from the account**.
-4. Click **Sign Out**.
+4. Click **Sign Out**. Return doesn't sign out.
 
 This Mac runs Free until you sign in again, unless an activation file holds its plan. While a file holds it, the switch in step 3 is dimmed.
 
@@ -73,7 +75,7 @@ osmates account sign-out --remove-this-mac
 
 ## If the Mac is offline
 
-A signed-in Mac checks your account once a day. Offline, it keeps its plan until the date next to Confirmed through, at most 14 days after the last check.
+A signed-in Mac checks your account once a day. Offline, it keeps its plan for at most 14 days after the last check. Account settings give the day, below Last confirmed.
 
 To check now, choose **OSMates > Settings**, click **Account** in the sidebar, then click **Check Now**. In Terminal, run `osmates account refresh`.
 
