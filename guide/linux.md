@@ -5,12 +5,11 @@ A Debian, Ubuntu, or Fedora server starts from its vendor's cloud image and has 
 ## Create a server
 
 1. Choose **File > New Machine**.
-2. Select **Debian 13 (trixie)**, **Ubuntu 26.04 LTS**, or **Fedora 44 Cloud**, then click **Continue**.
-3. Enter a name. Your public keys from `~/.ssh` are already selected under **Public Keys**.
-4. Under **Account**, enter a password twice, or leave it empty.
-5. Click **Create**. The server starts once it's made.
+2. Select **Debian**, **Ubuntu**, or **Fedora**, then set **Edition** to **Server**. The form's title names the release, such as Debian 13 (trixie).
+3. Enter a **Name**.
+4. Click **Create**. The server starts once it's made.
 
-The first machine from an image downloads it. The account has your Mac's user name, your SSH keys, sudo without a password, and the [password](#give-the-account-a-password) you gave, if any.
+The first machine from an image downloads it. The account has your Mac's user name, your SSH keys, sudo without a password, and the [password](#give-the-account-a-password) you gave, if any. Your public keys from `~/.ssh` are already on under **Public Keys** in **Customize**.
 
 To list the images, then create and start a server in Terminal:
 
@@ -25,6 +24,8 @@ Add `--user` for another account name. Connect with `osmates ssh dev`, or [find 
 ## Give the account a password
 
 A password signs you in at the console and answers admin prompts. SSH takes your keys only, with or without a password, and sudo asks for no password. OSMates sends the guest a hash of the password and keeps neither.
+
+To give one in New Machine, click **Customize**, then enter it in **Password** and **Verify** under **Account**. Click **Done**, then **Create**.
 
 To create a server with a password in Terminal, pipe it in:
 
@@ -44,7 +45,7 @@ A clone of a machine created without a password locks a password set this way. R
 
 ## Set the language and keyboard
 
-A server starts with your Mac's language, region, time zone, and keyboard layouts. Change them under **Language & Region**, or in Terminal:
+A server starts with your Mac's language, region, time zone, and keyboard layouts. To change them, click **Customize** in New Machine and look under **Language & Region**. In Terminal:
 
 ```sh
 osmates vm create dev --language de --region DE --time-zone Europe/Berlin --keyboard de
@@ -60,8 +61,9 @@ osmates vm create dev --language de --region DE --time-zone Europe/Berlin --keyb
 
 A server runs on Apple Virtualization unless you choose the OSMates engine at creation. The engine can't change later.
 
-1. In the form, set **Engine** to **OSMates**.
-2. Click **Create**.
+1. In New Machine, click **Customize**.
+2. Set **Engine** to **OSMates**, then click **Done**.
+3. Click **Create**.
 
 To do the same in Terminal:
 
@@ -73,10 +75,10 @@ There, a server has sound, your Mac's battery, and back and forward mouse button
 
 ## Make one from any disk image
 
-In New Machine, select **Linux from a Disk Image**, click **Continue**, then choose an arm64 disk image. For an image on the web:
+1. In New Machine, select **Disk Image or ISO**, then set **From** to **Disk Image**.
+2. Click **Choose** beside **Disk Image**, and select an arm64 disk image.
 
-1. Under **Disk Image**, set **Source** to **URL**, then enter the URL.
-2. Enter the checksum, or click **Use Checksum File** if you see it. Check that the file is the vendor's.
+For an image on the web, set **Source** to **URL** in step 2, then enter the URL. Enter the checksum, or click **Use Checksum File** if you see it, and check that the file is the vendor's.
 
 To create one in Terminal from a file, or from a URL and its checksum:
 
@@ -99,8 +101,9 @@ x86_64 images, images the firmware can't start, and [kernels built for 64 KiB pa
 
 ## Add your own user-data
 
-1. In New Machine, select a Linux system, then click **Continue**.
+1. In New Machine, select a Linux system, then click **Customize**.
 2. Under **Advanced**, click **Choose** beside **User Data**, and select your file.
+3. Click **Done**, then **Create**.
 
 To do the same in Terminal:
 

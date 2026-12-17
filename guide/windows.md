@@ -5,10 +5,10 @@ Windows 11 for Arm installs from Microsoft's ISO, and each machine needs a Windo
 ## Create a Windows machine
 
 1. Choose **File > New Machine**.
-2. Select **Windows 11 for Arm from an ISO File**, then click **Continue**.
+2. Select **Windows 11**.
 3. Click **Download from Microsoft**, and download the multi-edition ISO for Arm64.
 4. Drag the ISO to **Installation File**, or click **Choose**.
-5. Enter a name, then a **Password** and **Verify** for the Windows account.
+5. Enter a **Name**, then a **Password** and **Verify** for the Windows account. User Name starts at your Mac's user name.
 6. Click **Create**. Windows Setup runs for about 20 minutes, with no key presses, and then the machine starts.
 
 Setup installs the [guest agent](windows-guest-agent.md) and a local account with your Mac's user name. The first start signs in to it.
@@ -23,7 +23,7 @@ Add `--user` for another account name. To bring a Windows machine over from anot
 
 ## Choose the edition and language
 
-The ISO decides the editions and the display language. Change the choices under **Windows** in the form.
+The ISO decides the editions and the display language. To change the choices, click **Customize** in New Machine and look under **Windows**.
 
 | Setting | Default |
 |---|---|

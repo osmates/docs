@@ -49,7 +49,7 @@ Workaround: shut the machine down and start it again, instead of suspending it.
 
 In a macOS 27.2.1 machine, Software Update is reported to offer no beta updates. Signing in with the Apple Account and developer account of your Mac doesn't help.
 
-Workaround: create the machine from a macOS beta restore image from [Apple's developer site](https://developer.apple.com/download/). Choose **macOS from an IPSW File** in New Machine, or add `--ipsw` to `osmates vm create`.
+Workaround: create the machine from a macOS beta restore image from [Apple's developer site](https://developer.apple.com/download/). Select **IPSW File** in New Machine, or add `--ipsw` to `osmates vm create`.
 
 ## Push notifications don't reach macOS machines
 
@@ -101,7 +101,7 @@ A snapshot, a clone, `osmates run`, or a snapshot's deletion can stall a busy Wi
 
 When the running machine's disk is in 300,000 pieces or more, a snapshot, a clone, or a snapshot's deletion in the app shows **Shut Down and Compact** first. `osmates snapshot create`, `osmates snapshot delete`, and `osmates vm clone` refuse such a machine unless you add `--force`. `osmates run` goes ahead.
 
-Workaround: click **Shut Down and Compact** if you see it. Otherwise, shut the machine down before you snapshot it, clone it, or delete a snapshot, and compact its disk while it's stopped.
+Workaround: click **Shut Down and Compact** if you see it. Otherwise, shut the machine down before you snapshot it, clone it, or delete a snapshot, and compact its disk while it's off.
 
 1. Run `osmates vm info dev` and look for a disk in many pieces.
 2. Run `osmates vm stop dev`, then `osmates vm compact dev`, which waits for the shutdown.

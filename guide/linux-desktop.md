@@ -4,7 +4,7 @@ Ubuntu, Debian, Omarchy, and Fedora Workstation run a Linux desktop in the machi
 
 ## Choose a desktop
 
-| New Machine | Desktop | `--image` | Download |
+| System | Desktop | `--image` | Download |
 |---|---|---|---|
 | Ubuntu 26.04 LTS Desktop | GNOME on Wayland, with Firefox | `ubuntu-26.04-desktop` | 928 MB, then 1.7 GB of packages |
 | Debian 13 Desktop | Xfce on X11, with Firefox ESR | `debian-13-desktop` | 303 MB, then 331 MB of packages |
@@ -19,7 +19,7 @@ OSMates checks each download against the vendor's checksum, and later machines r
 
 A desktop runs on the OSMates engine, which draws it on your Mac's GPU on macOS 26 and macOS 27. It also gets sound, a camera, a security key, up to 4 [displays](displays.md), and keys at the boot menu. It has no Rosetta or Secure Boot.
 
-Apple Virtualization is the other choice under **Engine**, for Rosetta to run x86_64 programs, or Secure Boot on macOS 27. On macOS 27, it also draws on your Mac's GPU, with up to 4 displays. On macOS 26, it draws the desktop in software, on one display.
+Apple Virtualization is the other choice under **Engine** in **Customize**, for Rosetta to run x86_64 programs, or Secure Boot on macOS 27. On macOS 27, it also draws on your Mac's GPU, with up to 4 displays. On macOS 26, it draws the desktop in software, on one display.
 
 A desktop keeps its engine. One made on Apple Virtualization starts on the software display on macOS 26. For 3D there, create a new desktop and copy your files over a [shared folder](files.md). [What each system supports](engines.md) compares the engines.
 
@@ -27,10 +27,10 @@ Debian 13 Desktop gets OpenGL on the GPU. With `mesa-vulkan-drivers` installed, 
 
 ## Create the desktop
 
-1. Choose **File > New Machine**.
-2. Select **Ubuntu 26.04 LTS Desktop**, **Debian 13 Desktop**, **Omarchy**, or **Fedora Workstation 44 (ISO)**, then click **Continue**.
-3. Enter a name. Under **Account**, enter the password twice.
-4. To run it on Apple Virtualization, set **Engine** to **Apple Virtualization**.
+1. Choose **File > New Machine**. It opens on Ubuntu 26.04 LTS Desktop.
+2. For another desktop, select **Debian** or **Fedora** and set **Edition** to **Desktop**, or select **Omarchy**.
+3. Enter a **Name**, then the password in **Password** and **Verify**. User Name starts at your Mac's user name.
+4. To run it on Apple Virtualization, click **Customize**, set **Engine** to **Apple Virtualization**, then click **Done**.
 5. Click **Create**. The desktop starts with its window open once it's made.
 
 To create an Ubuntu desktop in Terminal and start it once it's made, pipe the password in:

@@ -11,7 +11,7 @@ OSMates has two engines. The OSMates engine is OSMates' own virtual machine moni
 - Linux desktops and Linux from an ISO run on the OSMates engine. The desktops are Ubuntu 26.04 LTS Desktop, Debian 13 Desktop, Omarchy, and Fedora Workstation.
 - Linux servers run on Apple Virtualization: Debian, Ubuntu, and Fedora from the library, the server ISOs, the image for agents, disk images, and imported machines.
 
-A desktop, Linux from an ISO, or a server from the library can run on the other engine. Choose it under **Engine** when you [create the machine](create-machine.md#in-the-app), or with `--engine` in Terminal. You can't change a machine's engine later.
+A desktop, Linux from an ISO, or a server from the library can run on the other engine. Choose it under **Engine** in **Customize** when you [create the machine](create-machine.md#in-the-app), or with `--engine` in Terminal. You can't change a machine's engine later.
 
 ## Choose an engine for Linux
 

@@ -7,7 +7,7 @@ You need macOS 26.4 or later on a Mac with Apple silicon, plus memory and disk s
 1. Choose **Apple menu > About This Mac** and check that it shows macOS 26.4 or later.
 2. Check the free space on the volume that holds your home folder.
 
-New Machine shows the space a machine needs before you create it. The free-space limits are in [Manage disk space](storage.md#keep-room-on-your-mac).
+New Machine says before you create a machine if there isn't room for it, and its Customize sheet shows the space it needs. The free-space limits are in [Manage disk space](storage.md#keep-room-on-your-mac).
 
 ## What needs macOS 27
 

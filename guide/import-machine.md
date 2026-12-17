@@ -20,7 +20,7 @@ Bring a Windows, Linux, or macOS machine over from another app, which keeps the 
 2. Review what comes across and what stays behind.
 3. Click **Import**, then start the machine.
 
-The disk keeps its size, and CPUs and memory stay as they were, within what your Mac has. A macOS machine with fewer than 4 CPUs gets 4, since [web pages stay blank](known-issues.md#web-pages-stay-blank-in-macos-27) in macOS 27 with fewer. To keep fewer, set them in the import form or with `--cpus`.
+The disk keeps its size, and CPUs and memory stay as they were, within what your Mac has. A macOS machine with fewer than 4 CPUs gets 4, since [web pages stay blank](known-issues.md#web-pages-stay-blank-in-macos-27) in macOS 27 with fewer. To keep fewer, set them under **Customize** in the import form, or with `--cpus`.
 
 To check a source without importing it, then import it:
 
@@ -46,7 +46,7 @@ Preparation installs the guest agent, turns hibernation off, and suspends BitLoc
 
 ### Import Windows
 
-[Import the machine](#import-a-machine). For a `.hdd` folder, paste the system UUID. To have OSMates sign in for you, enter the account password before you click **Import**, or pipe it in:
+[Import the machine](#import-a-machine). For a `.hdd` folder, click **Customize** and paste the system UUID under **Identity**. To have OSMates sign in for you, enter the account password under **Account** there before you click **Import**, or pipe it in:
 
 ```sh
 printf '%s\n' "$PASSWORD" | osmates vm import ~/Machines/Windows-11 --password-stdin
