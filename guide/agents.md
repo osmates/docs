@@ -4,19 +4,20 @@ Register OSMates with an AI agent so it can run programs and use a machine's des
 
 ## Register OSMates with your agent
 
-The welcome window's Connect Your AI Agents page lists the clients found on this Mac. Connect there opens the sheet that steps 3 to 5 describe. To connect a client later:
+The welcome window's Connect Your AI Agents page lists the clients found on this Mac. Connect there opens the sheet that steps 3 to 6 describe. To connect a client later:
 
 1. Choose **OSMates > Settings**, then click **Agents** in the sidebar.
-2. Under **On This Mac**, click **Connect** next to your client.
-3. Choose the agent's tools next to **Tools**. See [Pick a profile](#pick-a-profile).
-4. Check the **Adds** and **Removes** lines for each settings file, then click **Connect**.
-5. Restart the client, or start a new session, as the sheet says.
+2. Under **On This Mac**, click **Connect** next to your client. The sheet says what connecting does to the client's settings.
+3. Choose the agent's tools under **Tools**. See [Pick a profile](#pick-a-profile).
+4. To check the exact change, open the disclosure under the tools. It lists the lines added and removed in each settings file, or the commands OSMates runs.
+5. Click **Connect**.
+6. Restart the client, or start a new session, as the sheet says.
 
 ![Settings with Agents selected in the sidebar, showing Claude Code and Codex connected and Cursor not connected](../images/agents-settings.png)
 
 OSMates looks for clients on this Mac. It knows these clients: Claude Code, Claude Desktop, Codex, Gemini CLI, Antigravity, Grok Build, Cursor, VS Code, Devin, Cline, Zed, OpenCode, Xcode and Hermes Agent.
 
-To change a connection, click **Change**. To remove one, Control-click the client and choose **Disconnect**. Each file is copied to `<file>.osmates-backup` before it changes.
+To change a connection's tools, click **Change**, choose them, then click **Save**. To remove a connection, Control-click the client, choose **Disconnect**, then click **Disconnect** in the sheet. Each file is copied to `<file>.osmates-backup` before it changes.
 
 To do the same in Terminal, with `--dry-run` to preview a change:
 

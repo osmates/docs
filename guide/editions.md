@@ -42,7 +42,7 @@ These are the official app's editions. A [build from source](build-from-source.m
 
 ## See your edition
 
-Choose **OSMates > Settings**, then click **Account** in the sidebar. The pane shows your edition, why this Mac runs it, and what Pro and Team add.
+Choose **OSMates > Settings**, then click **Account** in the sidebar. Signed in, the pane leads with your account and its edition. Signed out, it shows the edition this Mac runs and why. Below, What Pro and Team Add lists what each edition adds.
 
 To see the same in Terminal:
 
@@ -72,6 +72,6 @@ Pro comes with a year of updates. If you buy before OSMates 1.0, your year start
 
 OSMates doesn't install a release that would run as Free. To install it anyway, choose **OSMates > Settings**, click **Updates** in the sidebar, then click **Install Anyway**.
 
-To renew, choose **OSMates > Settings**, click **Account** in the sidebar, then click **Manage Account**. Renew before your year ends, and the next year starts where it ends. Renew later, and it starts on the day you pay. Renewals open once 1.0 is out.
+To renew, choose **OSMates > Settings**, click **Account** in the sidebar, then click **Manage** beside your account. Renew before your year ends, and the next year starts where it ends. Renew later, and it starts on the day you pay. Renewals open once 1.0 is out.
 
 Team has no year of updates. A seat covers every release while you hold it.

@@ -84,6 +84,10 @@ In this table, ⌘ is Command, ⌥ is Option, ⌃ is Control, ⇧ is Shift, and 
 | ⌘F | Settings and Machine Settings | Search settings |
 | ⌘1 | Library | Overview |
 | ⌘2 | Library | Snapshots |
+| Return | Snapshots view | Rename the selected snapshot |
+| Space | Snapshots view | Show the selected snapshot's screen in Quick Look |
+| ⌫ | Snapshots view | Delete the selected snapshot, after asking |
+| ⌘C | Snapshots view | Copy the selected snapshot's name |
 | ⌃⌘I | Library | Show or hide the inspector |
 | ⌘0 | Library | Show the library window |
 | ⌘, | Library | OSMates Settings |
@@ -94,6 +98,7 @@ In this table, ⌘ is Command, ⌥ is Option, ⌃ is Control, ⇧ is Shift, and 
 | ⌥⌘R | Library and machine window | Start with Basic Display |
 | ⇧⌘R | Library and machine window | Shut Down |
 | ⌘⌫ | Library | Delete Machine |
+| Return | Machine window, machine off or suspended | Start or Resume |
 | ⌃⌥ | Machine window | Release the keyboard and the pointer |
 | ⌃⌘P | Machine window | Capture or release the pointer |
 | ⌃⌘F | Machine window | Enter or exit full screen |

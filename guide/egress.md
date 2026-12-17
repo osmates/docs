@@ -37,7 +37,7 @@ An unlisted name looks as if it doesn't exist. An allowed name that resolves to 
 
 ## Apply a network change
 
-A stopped machine uses the new mode at its next start. A machine on the OSMates engine, or one that started with limited access, changes at once.
+A machine that's off uses the new mode at its next start. A machine on the OSMates engine, or one that started with limited access, changes at once.
 
 A machine on Apple Virtualization that started **Open** works differently:
 
@@ -48,10 +48,10 @@ A restart from inside the guest doesn't apply the change.
 
 ## Review network activity
 
-1. In the machine window, choose **I/O > Network Access > Show Network Activity**.
+1. In the machine window, choose **I/O > Network Access > Show Network Activity**. Each row is a destination the machine tried to reach, newest first, with the result and the reason.
 2. Set **Show** to **Refused**.
-3. Control-click a row and choose **Allow**.
-4. Check the proposed rule, then click **Allow**.
+3. Click **Allow** beside a refused destination.
+4. Check the rule the sheet names, then click **Allow**. Return doesn't add it.
 
 ![Network activity showing refused connections with their time, destination, port, and reason](../images/egress-network-activity.png)
 

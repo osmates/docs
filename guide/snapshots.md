@@ -5,10 +5,10 @@ Take a snapshot before you change a machine, and revert to it if the change goes
 ## Take and revert snapshots
 
 1. Select the machine and choose **Machine > Take Snapshot**.
-2. Enter a name. To save the running state too, select **Include Memory**.
+2. Enter a name. To save the running state too, select **Include memory**.
 3. Click **Take Snapshot**.
 
-To revert, choose **View > Snapshots**, select the snapshot, and click **Revert**. In Terminal:
+To revert, choose **View > Snapshots** and select the snapshot. Click **Revert** on its row or in the inspector, then click **Revert** again to confirm. In Terminal:
 
 ```sh
 osmates snapshot create dev --name clean --memory
@@ -19,19 +19,23 @@ Reverting discards everything since the snapshot. A running machine is turned of
 
 ## Keep, rename, and delete snapshots
 
-Choose **View > Snapshots**, then select a snapshot.
+Choose **View > Snapshots**. Each row shows a snapshot's screen and name, when it was taken, what it holds besides the disk, and what took it. A pin marks a snapshot you keep. To change the order, choose from **Sort** in the toolbar.
 
 ![The Snapshots view, listing each snapshot's name, date, contents, origin, size, and Keep checkbox](../images/snapshots-list.png)
 
-- To keep a snapshot from automatic deletion, select **Keep**.
-- To rename it, press Return.
-- To delete it, press Delete and confirm.
+Select a snapshot, then:
 
-The listed size includes blocks shared with the machine's disk, so deleting frees less. The confirmation and `osmates snapshot list dev` show what it frees.
+- To keep it from automatic deletion, Control-click it and choose **Keep**, or turn on **Keep** in the inspector.
+- To rename it, press Return.
+- To see its screen in Quick Look, press Space.
+- To delete it, press Delete and confirm.
+- To copy its name, press Command-C.
+
+The size on each row includes blocks shared with the machine's disk, so deleting frees less. Deleting It Frees in the inspector, the confirmation, and `osmates snapshot list dev` show what it frees.
 
 ## Schedule automatic snapshots
 
-1. Choose **Machine > Machine Settings**, then click **Snapshots**.
+1. In the Snapshots view, click **Automatic Snapshots**. Machine Settings opens at **Snapshots**.
 2. Set **While Running** to **Every Hour** or **Every Day**.
 3. Choose whether to **Include Memory**, and how many to **Keep**.
 

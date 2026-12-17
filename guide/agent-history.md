@@ -4,11 +4,13 @@ See each action an AI agent took, check that the record is intact, and replay re
 
 ## See what agents did
 
-1. Select **Activity** in the library.
+1. Select **Activity** in the library. Each row gives the action, who it was from, the machine, the outcome, and the time.
 2. Narrow the list with **Range**, **Machine**, **From**, **Problems Only**, or the search field.
-3. Select a record to see its details.
+3. Select a record. Its details are in the inspector, which **Inspector** in the toolbar shows and hides.
 
-In the details, click **Show This Session** or **Show in Recording**. For one machine, choose **Machine > Show Agent Activity**. For a deleted machine, choose **Other Machine** from **Machine** in the toolbar.
+The list starts at today's records. If the range has none, click **Show Everything**. Click a column's heading to sort by it.
+
+In the details, click **Show This Session** or **Show in Recording**. To see every session again, click **All Sessions** in the toolbar. For one machine, choose **Machine > Show Agent Activity**. For a deleted machine, choose **Other Machine** from **Machine** in the toolbar.
 
 To read the trail in Terminal, oldest first:
 
@@ -56,17 +58,18 @@ A recording covers one agent session on one machine. It keeps the agent's screen
 
 ## Watch a recording
 
-1. Select **Recordings** in the library, then double-click the session.
-2. Select a step.
-3. Click **Tree** for the accessibility tree the agent read, or **Details** for the call and its outcome.
+1. Select **Recordings** in the library. Each session shows its last screen, with the machine, the agent, how long it ran, and the day.
+2. Click a session. To find one, use **Machine** and **Sort** in the toolbar.
+3. Select a step in the list beside the screen, or click **Previous Step** and **Next Step** under it. The slider moves through the steps too.
+4. Click **Tree** for the accessibility tree the agent read, or **Details** for the call and its outcome. The other choices show the step's screen, video, or output.
 
-To delete a recording, choose **Show in Finder** and move it to the Trash. In Terminal, `osmates recordings list dev` lists a machine's recordings.
+To see the machine, agent, session, and span, click **Info** in the toolbar. To delete a recording, Control-click it in Recordings, choose **Show in Finder**, and move it to the Trash. In Terminal, `osmates recordings list dev` lists a machine's recordings.
 
 ## Export a recording
 
 Requires [OSMates Pro](editions.md#what-pro-adds).
 
-In the recording's window, click **Export**. To export in Terminal, with an identifier from `recordings list`:
+In a recording, click **Export** in the toolbar, or Control-click the recording in Recordings and choose **Export**. To export in Terminal, with an identifier from `recordings list`:
 
 ```sh
 osmates recordings export rec-0123456789ab --to ~/Desktop/dev-session

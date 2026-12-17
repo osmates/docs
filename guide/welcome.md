@@ -35,7 +35,9 @@ The download starts on this page, and you answer the pages after it meanwhile. A
 
 For Machines for my AI agents, the page has nothing to enter. Click **Create Machine**.
 
-To choose another system, or change CPUs, memory, and disk, click **Other Systems** or **Customize**. [New Machine](create-machine.md) opens, and what it creates becomes your first machine. To go on without one, click **Create Later**.
+To change the CPUs, memory, disk, or another setting, click **Customize**, then click **Done**. The sheet also has the account's user name and Start when ready. When a setting there keeps Create Machine dimmed, the page says why.
+
+To choose another system, click **Other Systems**. [New Machine](create-machine.md) opens, and what it creates becomes your first machine. To go on without one, click **Create Later**.
 
 ## Sign in, choose reports, and connect agents
 

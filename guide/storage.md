@@ -19,11 +19,11 @@ Storage settings and `osmates vm info` show a growth that waits, and why. If it 
 
 ## See what machines take
 
-Select a machine, click **Overview**, and look at **Storage**. **Total on This Mac** counts the whole machine, with snapshots, saved memory, and firmware. **Snapshots** shows their share.
+Select a machine, click **Inspector** in the toolbar, and look under **Storage**. Total on This Mac counts the whole machine, with snapshots, saved memory, and firmware. Snapshots shows their share.
 
 The figures count blocks that files share, as Finder and `du` do.
 
-Usage in the Overview shows CPU, power, and memory while the machine runs. A machine over its memory budget for about a minute sends a notification. `osmates vm info` shows the same figures.
+While the machine runs, Usage in the inspector shows the guest's CPU, your Mac's CPU, power, and memory. A machine over its memory budget says so on its Overview, and after about a minute sends a notification. `osmates vm info` shows the same figures.
 
 ## Keep room on your Mac
 
@@ -45,8 +45,10 @@ To free space on your startup disk, [move machines to another drive](volumes.md#
 Snapshots and clones pause a running machine while its disk is copied. A fragmented disk makes that pause longer, up to about 20 seconds for a Windows disk used for months. A busy Windows machine [can still stall](known-issues.md#windows-stalls-around-snapshots).
 
 1. Shut down the machine.
-2. Choose **Machine > Compact Disk**, or click **Compact Disk** in the Overview's Storage section.
+2. Choose **Machine > Compact Disk**.
 3. Follow the progress in the Overview. Click **Cancel** to stop.
+
+When a disk is in many pieces, the machine's Overview says so, with **Compact Disk** once the machine is off.
 
 ```sh
 osmates vm compact dev

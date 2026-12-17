@@ -5,15 +5,16 @@ Ubuntu Server, Fedora Server, CentOS Stream, and openSUSE Leap install from thei
 ## Install a server from its ISO
 
 1. Choose **File > New Machine**.
-2. Select a system from the table, then click **Continue**.
-3. Enter a name, and a password under **Account** if you want one. Click **Create**. The installer runs without questions, and the machine stops when it's done.
+2. Select a system from the table. For Ubuntu or Fedora, set **Edition** to **Server ISO**.
+3. Enter a **Name**. For a password, click **Customize**, enter it in **Password** and **Verify** under **Account**, then click **Done**.
+4. Click **Create**. The installer runs without questions, and the machine is off when it's done.
 
-| New Machine | `--image` | Download | Packages from |
-|---|---|---|---|
-| Ubuntu Server 26.04 LTS (ISO) | `ubuntu-26.04-server-iso` | 3.1 GB | The ISO, with security updates from Ubuntu's mirror when online |
-| Fedora Server 44 (ISO) | `fedora-44-server-iso` | 3.7 GB | The ISO, offline |
-| CentOS Stream 10 (ISO) | `centos-stream-10-iso` | 1 GB | CentOS's mirrors, online only |
-| openSUSE Leap 16.0 (ISO) | `opensuse-leap-16.0-iso` | 4.6 GB | The ISO, offline |
+| New Machine | System | `--image` | Download | Packages from |
+|---|---|---|---|---|
+| Ubuntu, edition **Server ISO** | Ubuntu Server 26.04 LTS | `ubuntu-26.04-server-iso` | 3.1 GB | The ISO, with security updates from Ubuntu's mirror when online |
+| Fedora, edition **Server ISO** | Fedora Server 44 | `fedora-44-server-iso` | 3.7 GB | The ISO, offline |
+| CentOS Stream | CentOS Stream 10 | `centos-stream-10-iso` | 1 GB | CentOS's mirrors, online only |
+| openSUSE Leap | openSUSE Leap 16.0 | `opensuse-leap-16.0-iso` | 4.6 GB | The ISO, offline |
 
 To install Ubuntu Server in Terminal:
 
@@ -35,8 +36,8 @@ Each one installs a server without a display on the whole disk. Its account is a
 For a system New Machine doesn't list, such as Ubuntu Desktop, Kali, or Pop!_OS:
 
 1. Download the system's ISO for arm64, also called aarch64.
-2. Choose **File > New Machine**, select **Linux from an ISO File**, then click **Continue**.
-3. Choose the ISO, then click **Create**. The machine starts from the ISO once it's made.
+2. Choose **File > New Machine**, then select **Disk Image or ISO**. **From** starts at **ISO File**.
+3. Click **Choose** beside **Installation File**, select the ISO, then click **Create**. The machine starts from the ISO once it's made.
 4. Install the system in the machine's window. Set the language and your account in its installer.
 5. When the installer asks you to remove the medium, choose **I/O > Disc > Eject** in the window.
 6. [Install the guest agent by hand](#install-the-guest-agent-by-hand).
@@ -47,11 +48,11 @@ To create the machine in Terminal and start it once it's made:
 osmates vm create mine --image linux-iso --iso ~/Downloads/distro-arm64.iso --start
 ```
 
-The machine runs on the OSMates engine, whose window takes keys at the installer's boot menu. To run it on Apple Virtualization for Rosetta, set **Engine** in the form, or add `--engine virtualization`.
+The machine runs on the OSMates engine, whose window takes keys at the installer's boot menu. To run it on Apple Virtualization for Rosetta, set **Engine** under **Customize**, or add `--engine virtualization`.
 
 On the OSMates engine, the machine reads the ISO where it is, also on an external drive. Leave it there until you eject it.
 
-On Apple Virtualization, an ISO on another drive than the machine is copied into the machine when you create it. The form says so under the file, and **Needed** counts its size. Ejecting the disc deletes the copy.
+On Apple Virtualization, an ISO on another drive than the machine is copied into the machine when you create it. The form says so under the file, and **Needed** under **Customize** counts its size. Ejecting the disc deletes the copy.
 
 An ISO for x86_64 PCs is refused.
 

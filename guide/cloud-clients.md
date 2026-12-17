@@ -38,7 +38,7 @@ In Terminal, run `osmates remote set cloud-clients on`. The URL looks like `http
 2. Click the client's **Connect**. It opens this Mac's tailnet page.
 3. Sign in with your passkey.
 4. Check the client's name and where its codes go. Choose a **Profile**, then click **Continue**.
-5. On this Mac, check the same request and click **Allow**.
+5. On this Mac, check the client's name, where its codes go, and its tools, then click **Allow**. Escape refuses, and Return does nothing.
 
 To check, ask the client to list your machines. You answer on this Mac before it uses a machine, as for any agent. [Pick a profile](agents.md#pick-a-profile) lists the tools each profile gets.
 

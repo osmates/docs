@@ -6,9 +6,10 @@ Put machines on another drive, back them up with Time Machine, or export a disk 
 
 The drive must be APFS and attached to your Mac. Reformatting a drive as APFS in Disk Utility erases it.
 
-1. Choose **File > New Machine** and select a system.
-2. Under **Volume**, choose the drive.
-3. Compare **Needed** and **Available**, then click **Create**.
+1. Choose **File > New Machine**, select a system, then click **Customize**.
+2. Under **Storage**, choose the drive in **Volume**.
+3. Compare **Needed** and **Available**, then click **Done**. Uses on the form names the drive.
+4. Click **Create**.
 
 `osmates vm volumes` lists the volumes and why OSMates can't use one. In Terminal, name the drive, or give its UUID when two drives share a name:
 
@@ -21,7 +22,7 @@ Machines on your startup disk live in `~/Library/Application Support/OSMates/Mac
 ## Move a machine
 
 1. Shut down the machine.
-2. Select it, choose **Machine > Move to**, then choose a drive and click **Move**.
+2. Select it, choose **Machine > Move to**, choose a drive in **To**, then click **Move**.
 3. Follow the progress in the Overview. Click **Cancel** to stop.
 
 ```sh

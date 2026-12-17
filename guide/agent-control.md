@@ -10,7 +10,7 @@ Choose **Machine > Take Control**, or click, scroll, or type in the machine's wi
 
 To give control back, choose **Machine > Resume Agent**. To end the session, choose **Machine > End Agent Session**. After that, every agent needs your answer again before it uses the machine.
 
-The same actions are in the machine's window, the machine's **Overview**, and the [menu bar](app.md#use-the-menu-bar) menu. The library toolbar has **Take Control** and **Resume Agent**.
+The same actions are in the machine's window and the [menu bar](app.md#use-the-menu-bar) menu. On the machine's Overview, the Agent section has **Take Control** or **Resume Agent**, and its **More** menu has **End Agent Session**.
 
 To take control, give it back, and end the session in Terminal:
 
@@ -28,7 +28,7 @@ An agent's first change takes a snapshot of the machine's disks, marked Agent. U
 
 To undo the session, which also loses your own changes since it began:
 
-1. Choose **Machine > Undo Agent Session**, or click it in **Overview**.
+1. Choose **Machine > Undo Agent Session**, or choose it from **More** in the Overview's Agent section.
 2. Click **Undo Session**.
 
 To undo it in Terminal:

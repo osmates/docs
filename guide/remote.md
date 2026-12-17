@@ -16,14 +16,16 @@ The Mac with the machines is the host. The other Mac reaches it on the same netw
 
 Both Macs need local network access to find each other. Without it, **Connect to a Mac** and **Remote** settings say so and name the setting that turns it on. A Mac you reach only through a VPN isn't listed, as [Mac isn't found when pairing](known-issues.md#mac-isnt-found-when-pairing) explains. On a host without a screen, run `osmates remote set network on`, then `osmates remote pair`.
 
-To unpair, click **Unpair** beside the Mac in **Remote** settings. The host ends that Mac's sessions and revokes what its agents were allowed.
+To unpair, click **Unpair** beside the Mac in **Remote** settings, then click **Unpair** again. The host ends that Mac's sessions and revokes what its agents were allowed.
 
 ## Use a paired Mac
 
-Select the host under **Remote Macs** in the library sidebar. Questions from the host's agents appear on every paired Mac. To drive the host's machines from an agent, see [Drive another Mac's machines](agents.md#drive-another-macs-machines).
+Questions from the host's agents appear on every paired Mac. To drive the host's machines from an agent, see [Drive another Mac's machines](agents.md#drive-another-macs-machines).
 
-1. Under **Remote Macs**, double-click a machine. For one that's off, click **Start** in its window.
-2. Click in the window to type in the machine. Press Control-Option to release the keyboard.
+1. Select the host under **Remote Macs** in the library sidebar. Its machines are listed with their system and state.
+2. Click **Open** beside a machine, or double-click it. The machine opens in a window on this Mac.
+3. For a machine that's off, click **Start** in its window, or **Resume** for a suspended one.
+4. Click in the window to type in the machine. Press Control-Option to release the keyboard.
 
 While an agent drives the machine, click **Take Control**, as in [Take control from an agent](agent-control.md). The host records each action under this Mac's name.
 

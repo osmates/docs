@@ -4,11 +4,11 @@ A running machine with a display opens in its own window, with a toolbar, full s
 
 ## Open a machine's window
 
-Select the machine in the library, then click **Show Window**. Starting a machine opens it too.
+Select the running machine in the library, then click **Open** on its Overview, or choose **Machine > Open**. Starting a machine opens it too.
 
 Click inside the display to type in the guest, as [Use the keyboard and shortcuts](keyboard.md) explains.
 
-A paused or stopped window says why. Once the cause is gone, click **Resume** or **Start**, or press Return.
+The window of a machine that's off, suspended, or paused shows its last screen, blurred, behind its name and state. Click **Start** or **Resume**, or press Return. A failed machine's window says what went wrong. Click **Show in Library** for the ways to fix it. When your Mac pauses the machine, the window says what it waits for, with **Open Storage Settings** when the disk is full.
 
 ## Use the toolbar
 
@@ -49,12 +49,12 @@ Control-Command-P releases only the pointer. Switching to another app releases i
 
 ## Insert a disc
 
-Every machine has a DVD drive. A running machine gets the disc at once, and a stopped one at its next start.
+Every machine has a DVD drive. A running machine gets the disc at once, and one that's off at its next start.
 
 1. In the machine window, choose **I/O > Disc > Insert Disc**.
 2. Select an ISO or CDR file, not a symbolic link or Finder alias.
 
-To swap or remove the disc, choose **Change Disc** or **Eject**, in the same menu or the library's **Machine** menu.
+To swap or remove the disc, choose **Change Disc** or **Eject** in the same menu. In the library, use the **Machine** menu or the **Disc** section of the inspector. Dragging an ISO file to that section inserts it.
 
 | System | The disc appears | Before you click Eject |
 |---|---|---|

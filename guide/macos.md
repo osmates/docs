@@ -7,9 +7,10 @@ macOS installs in a machine from Apple's newest restore image for your Mac, or f
 With macOS 27 or later on your Mac and in the machine, OSMates sets up the account and the guest agent for you.
 
 1. Choose **File > New Machine**.
-2. Select **macOS from Apple**, then click **Continue**.
-3. Enter a name, then a **Password** and **Verify** for the account. The password follows your Mac's password rules, which your organization can make stricter. If it doesn't meet them, New Machine says what's missing before anything downloads.
-4. Check **Language & Region**, which starts with your Mac's settings, and **Resources**. Then click **Create**.
+2. Select **macOS**. The form names the newest version for your Mac.
+3. Enter a **Name**, then a **Password** and **Verify** for the account. The password follows your Mac's password rules, which your organization can make stricter. If it doesn't meet them, New Machine says what's missing before anything downloads.
+4. Click **Customize** to check **Language & Region**, which starts with your Mac's settings, and **Resources**. Then click **Done**.
+5. Click **Create**.
 
 Creation starts the machine once to set up the account and the guest agent, then starts it again with its window open. The account signs in by itself. If the machine shows a locked screen, which macOS doesn't report, run `osmates vm sign-in mac --locked`.
 
@@ -26,8 +27,8 @@ Add `--ipsw` with the path of a restore image you have, and `--remote-login` to 
 
 When your Mac or the restore image is older than macOS 27, you finish Setup Assistant and install the guest agent yourself. New Machine then asks for no password.
 
-1. Choose **File > New Machine**, select **macOS from Apple** or **macOS from an IPSW File**, then click **Continue**.
-2. For an IPSW file, choose the restore image. Then click **Create**.
+1. Choose **File > New Machine**, then select **macOS**, or **IPSW File** for a restore image you have.
+2. For an IPSW file, click **Choose** beside **Installation File** and select it. Then click **Create**.
 3. Once the machine starts, finish Setup Assistant in its window.
 4. In the guest, open `/Volumes/My Shared Files` and install `OSMates Agent.pkg`.
 
@@ -37,7 +38,7 @@ A macOS 27 machine needs macOS 26.6 or later on your Mac. On macOS 26.4 or 26.5,
 
 ## Run two macOS machines at once
 
-Apple allows two running macOS machines, counting every app on your Mac. A stopped machine with an open window doesn't count. A third start [waits or is refused](power.md#start-a-machine).
+Apple allows two running macOS machines, counting every app on your Mac. A machine that's off with its window open doesn't count. A third start [waits or is refused](power.md#start-a-machine).
 
 ## Start in macOS Recovery
 

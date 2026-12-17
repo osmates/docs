@@ -8,12 +8,12 @@ The machine holds a placeholder, such as `osm_k3x9...`. OSMates swaps it for the
 
 1. In the library sidebar, select **Credentials**.
 2. Click **Add Credential** in the toolbar.
-3. Enter a **Name**, such as `gh`.
-4. Enter the **Host**, such as `api.github.com`, and choose how it's **Sent As**.
-5. Enter a **Variable**, such as `GH_TOKEN`.
-6. Type the token in **Value**, then click **Add**.
+3. Enter a **Name**, such as `gh`, and a **Variable**, such as `GH_TOKEN`.
+4. Type the token in **Value**.
+5. Under Hosts, enter the **Host**, such as `api.github.com`, and choose how it's **Sent As**.
+6. Click **Add**.
 
-A host is an exact name, without wildcards. To change a credential later, double-click it. To add one in Terminal, pipe the value in:
+A host is an exact name, without wildcards. For another host, click **Add Host**. To change a credential later, double-click it. To add one in Terminal, pipe the value in:
 
 ```sh
 printf %s "$GITHUB_TOKEN" | osmates credential add gh --header Authorization --prefix "Bearer " --host api.github.com --variable GH_TOKEN
@@ -23,8 +23,8 @@ printf %s "$GITHUB_TOKEN" | osmates credential add gh --header Authorization --p
 
 Requires [OSMates Pro](editions.md#what-pro-adds).
 
-1. In **Credentials**, select the credential and click **Grant**.
-2. Choose the **Machine** and how long it **Lasts**, then click **Grant**.
+1. In **Credentials**, select the credential and click **Grant** in the toolbar. A credential no machine holds has **Grant** in its row too.
+2. Choose the **Machine** and how long it **Lasts**, then click **Grant**. The credential's row lists each machine that holds it, and until when.
 
 ![Credentials listing gh with its hosts and placeholder variable, granted to two machines until a date or until the machine stops](../images/credentials-granted.png)
 
@@ -38,7 +38,7 @@ The machine's [network access](egress.md#limit-what-a-machine-reaches) must allo
 
 On the OSMates engine with **Open** access, a program using its own DNS over HTTPS, or a VPN in the machine, [bypasses OSMates](known-issues.md#credential-is-refused-on-a-machine-with-open-access). HTTP/3 to a granted host is refused, so programs fall back to HTTPS.
 
-A clone keeps a grant only with **Clones Keep It**, and never as an **Open** clone of a machine on Apple Virtualization. Agent sandboxes never get one.
+A clone keeps a grant only with **Clones keep it**, and never as an **Open** clone of a machine on Apple Virtualization. Agent sandboxes never get one.
 
 ## Use a credential in the machine
 
@@ -48,7 +48,7 @@ Programs started with `osmates vm exec`, `osmates run`, `vm_exec`, or `vm_run` g
 osmates vm exec dev -- sh -c 'curl -s -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/user'
 ```
 
-For a program you start yourself, Control-click the machine under the credential and choose **Copy Placeholder**.
+For a program you start yourself, Control-click the credential, open the submenu named for the machine, then choose **Copy Placeholder**.
 
 OSMates swaps the placeholder only in the header, Basic password, or query parameter the credential uses. Anywhere else, such as a request body, it goes through unchanged. Responses from a granted host arrive uncompressed. Programs that pin a certificate or need HTTP/2 or HTTP/3 fail on that host.
 
@@ -74,8 +74,10 @@ Programs with their own trust list need the authority's file:
 
 Removing a credential revokes every grant, then deletes its value from your Keychain, which you can't undo.
 
-1. In **Credentials**, select the machine under the credential and click **Revoke**.
-2. To remove the credential, select it and choose **Credential > Remove** in the toolbar.
+1. In **Credentials**, select the credential and click **Revoke** in the toolbar. For a credential on several machines, choose the machine from the menu.
+2. To remove the credential, choose **Credential > Remove** in the toolbar, then click **Remove**.
+
+To revoke it on every machine at once, choose **Credential > Revoke on Every Machine**.
 
 To revoke and remove in Terminal:
 

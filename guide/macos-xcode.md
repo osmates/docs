@@ -39,7 +39,7 @@ Xcode knows a Mac by its provisioning UDID. A clone gets a new one, so an app si
 osmates vm clone xcode xcode-2 --keep-identifier
 ```
 
-In New Machine, select the template, then choose **Keep Its Identifier** under **Identity** before you click **Create**.
+In New Machine, select the template, then click **Customize**. Under **Identity**, choose **Keep Its Identifier**, then click **Done** and **Create**.
 
 ![New Machine from the template xcode, with Keep Its Identifier selected under Identity](../images/macos-xcode-keep-identifier.png)
 

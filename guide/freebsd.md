@@ -5,9 +5,11 @@ FreeBSD 15.1 runs without a guest agent, so you reach it with ssh and its window
 ## Create the machine
 
 1. Choose **File > New Machine**.
-2. Select **FreeBSD 15.1**, then click **Continue**.
-3. Enter a name. Your public keys from `~/.ssh` are already selected under **Public Keys**.
+2. Select **FreeBSD**. The form names FreeBSD 15.1.
+3. Enter a **Name**.
 4. Click **Create**. The machine starts once it's made.
+
+Your public keys from `~/.ssh` are already on under **Public Keys** in **Customize**.
 
 To create it in Terminal and start it once it's made:
 

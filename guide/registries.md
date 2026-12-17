@@ -48,8 +48,8 @@ Requires [OSMates Team](editions.md#what-team-adds).
 Your organization lists its images for you, or you name the repositories your team uses.
 
 1. Choose **File > New Machine**.
-2. Under **Organization Images**, choose an image and click **Continue**.
-3. Enter a name and click **Create**.
+2. Under **Organization Images**, select an image.
+3. Enter a **Name** and click **Create**.
 
 The image is downloaded and checked against its digest before the machine appears. In Terminal, list the images with their tags, digests, and publishers:
 

@@ -4,7 +4,7 @@ Start and stop machines, and choose what they do when you quit, sleep, log out, 
 
 ## Start a machine
 
-Select the machine in the library, then click **Start**.
+Select the machine in the library, then click **Start** beside its name.
 
 ```sh
 osmates vm start dev
@@ -33,7 +33,7 @@ When you log out or restart your Mac, machines that can suspend do, and the rest
 A paused machine stops its clock and takes no input, commands, or files. Suspend saves the memory to disk and turns the machine off. It resumes where it was, even after your Mac restarts.
 
 1. Choose **Machine > Pause** or **Machine > Suspend**.
-2. To continue, click **Resume**.
+2. To continue, click **Resume** beside the machine's name or in its window.
 
 ```sh
 osmates vm suspend dev
@@ -61,6 +61,6 @@ At login, machines start one at a time, in name order. OSMates skips one that wo
 
 With FileVault on, your Mac waits at the login screen after a restart. Without it, automatic login and `sudo pmset -a autorestart 1` bring machines back after a power cut.
 
-After 3 restarts in an hour, a machine that doesn't respond stays stopped. `osmates vm events` lists each restart.
+After 3 restarts in an hour, a machine that doesn't respond stays off. `osmates vm events` lists each restart.
 
 Clones keep only Keep This Mac Awake. Temporary machines can't use the other two, and agents can't change them.
