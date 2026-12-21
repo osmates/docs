@@ -44,7 +44,7 @@ Windows draws Direct3D and Vulkan on your Mac's GPU, with 3D acceleration on by 
 
 ## Virtual hardware
 
-Windows runs on the OSMates engine, with Secure Boot and a TPM 2.0 that the machine keeps. `osmates vm info win` shows the hardware.
+Windows runs on the OSMates engine, with Secure Boot and a TPM 2.0. The machine keeps its TPM [sealed](windows-tpm.md), so only this Mac and your recovery key open it. `osmates vm info win` shows the hardware.
 
 ### Rename the processor
 
@@ -88,4 +88,4 @@ manage-bde -protectors -get C:
 
 If the display driver stops, the window shows Basic Display at 1024 x 768. Input and `vm exec` still work. Revert to the snapshot from before a driver update. To start once without the virtual GPU, hold Option and choose **Machine > Start with Basic Display**, or run `vm start --basic-display`.
 
-The machine pauses when it can't save its TPM state, and won't start if that state changed outside OSMates. `osmates vm info win` says how to recover.
+The machine pauses when it can't save its TPM state, and won't start if that state changed outside OSMates. If it came from another Mac, or its TPM state is missing, see [Recover a Windows machine's TPM](windows-tpm.md). `osmates vm info win` says how to recover.

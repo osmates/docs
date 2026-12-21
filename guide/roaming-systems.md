@@ -27,7 +27,7 @@ osmates vm sign-in win
 
 ## Windows
 
-The TPM moves with the machine, encrypted, so Windows sees the same TPM on each Mac. A forced move or a revert brings back the TPM as it was with those disks.
+The TPM moves with the machine, [sealed](windows-tpm.md) with a key each Mac of the store opens, so Windows sees the same TPM on each Mac. A forced move or a revert brings back the TPM as it was with those disks.
 
 These aren't measured yet, so OSMates doesn't promise them:
 

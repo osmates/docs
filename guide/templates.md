@@ -10,7 +10,9 @@ Make new machines that all start from one machine you set up once.
 
 In Terminal, run `osmates template make base`.
 
-The machine moves to **Templates** in the sidebar. A template never starts, and its settings, snapshots, and disk don't change. A suspended or temporary machine can't become one.
+The machine moves to **Templates** in the sidebar. A template never starts, and its settings, snapshots, and disk don't change. A suspended, temporary, or [roaming](roaming.md) machine can't become one.
+
+A Windows template keeps no TPM: making it deletes the TPM of the machine and of its snapshots. Each machine made from it gets a new TPM at its first start, and so does the template turned back into a machine. BitLocker, where it's on, then asks for its recovery key, and Windows Hello is set up again.
 
 ## Make a machine from a template
 

@@ -69,7 +69,7 @@ Checkpoints from then on open with the new key alone. The old one still opens ol
 
 ## Use the store's recovery key on this Mac
 
-A recovery key lets another Mac start this Mac's Windows machines, as after a restore from a backup. If this Mac has no key of its own, its Windows machines that don't roam can use the store's.
+A [recovery key](recovery-key.md) lets another Mac start this Mac's Windows machines, as after a restore from a backup. If this Mac has no key of its own, its Windows machines that don't roam can use the store's.
 
 A key you typed to make or join the store is used at once. One that another Mac of the store chose is offered: click **Use Store’s Key**, or **Create My Own** to make one for this Mac alone. In Terminal:
 

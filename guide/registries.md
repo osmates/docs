@@ -20,7 +20,7 @@ osmates template push base ghcr.io/acme/base:1.0
 
 The command prints the image's digest when it's done. If the push stops, run the same command again, and it sends only what's missing. To name your team beside the image, add `--publisher "Platform team"`.
 
-The image holds the guest's disks as they are, with their accounts, keys, and files. The template's password, shared folders, credentials, and snapshots stay on your Mac.
+The image holds the guest's disks as they are, with their accounts, keys, and files. The template's password, shared folders, credentials, and snapshots stay on your Mac. A Windows template has no TPM to send. An image of one pushed before OSMates 0.9.0 still holds its TPM in the registry, and a pull leaves it out.
 
 ## Pull a template
 

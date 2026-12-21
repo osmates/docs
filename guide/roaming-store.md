@@ -87,7 +87,7 @@ Turn on **Path-Style Addresses** for a bucket name with a dot, or an endpoint th
 osmates roam store add home --endpoint https://s3.eu-west-3.amazonaws.com --region eu-west-3 --bucket osmates-roaming --access-key-id <id>
 ```
 
-The recovery key is 56 letters and digits, shown once and kept on no Mac. With it, any Mac joins the store without another Mac's approval and opens every machine in it. If every Mac of the store is lost, it's the only way back to the machines. To use a key you already have, choose **A Key I Have**, or add `--recovery-key`.
+The recovery key is 56 letters and digits, shown once and kept on no Mac. With it, any Mac joins the store without another Mac's approval and opens every machine in it. If every Mac of the store is lost, it's the only way back to the machines. To use a key you already have, such as this Mac's [own recovery key](recovery-key.md), choose **A Key I Have**, or add `--recovery-key`.
 
 Next, [add your other Macs](roaming-macs.md#add-another-mac-to-a-store).
 

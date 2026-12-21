@@ -70,6 +70,8 @@ osmates backups include
 
 The setting covers every machine, also one excluded with `tmutil addexclusion` or on another drive. Time Machine still backs up an external drive only if its own settings include it. Snapshots stay on this Mac and don't replace a backup.
 
+A Windows machine restored on another Mac starts there with the [recovery key](recovery-key.md) of the Mac it came from. A [roaming](roaming.md) machine's copy restored on another Mac is parked there, until that Mac joins the store and moves the machine.
+
 ## Export a disk
 
 1. Shut down the machine.

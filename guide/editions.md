@@ -22,6 +22,7 @@ These are the official app's editions. A [build from source](build-from-source.m
 - [Making templates](templates.md), the [template for Xcode](macos-xcode.md), and machines from a template.
 - [CI runners](ci-runners.md) for GitHub Actions and GitLab.
 - [Start at Login](power.md#keep-a-machine-running-while-youre-away), which also starts machines again after a power failure, and Keep This Mac Awake While It Runs.
+- A [recovery key](recovery-key.md) for the sealed TPM of your Windows machines.
 - [Organization policy](organization-policy.md) from your MDM.
 
 ## What Pro adds
