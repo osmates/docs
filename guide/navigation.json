@@ -20,6 +20,10 @@
     "pages": ["snapshots", "clone", "templates", "registries"]
   },
   {
+    "title": "Roaming",
+    "pages": ["roaming", "roaming-store", "roaming-macs", "roaming-systems", "roaming-status", "roaming-security"]
+  },
+  {
     "title": "Agents",
     "pages": ["agents", "other-clients", "agent-access", "agent-control", "agent-history", "agent-window", "code", "agent-sandbox", "mcp-sandbox", "agent-cli", "hermes"]
   },

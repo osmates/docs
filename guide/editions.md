@@ -30,6 +30,7 @@ These are the official app's editions. A [build from source](build-from-source.m
 - [Recording export](agent-history.md#export-a-recording) and [agent trajectories](trajectories.md).
 - A [test matrix](matrix.md).
 - [Pushing templates](registries.md) to a registry. Pulling one is in Free.
+- [Moving machines between Macs](roaming.md) through your own S3 bucket. Without Pro, a Mac still sends checkpoints, parks machines, and stops roaming.
 - Restart When Not Responding.
 - [Updates finished from Terminal](update.md), with nobody at the Mac.
 

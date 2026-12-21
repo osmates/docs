@@ -45,6 +45,7 @@ OSMates also takes snapshots by itself, and deletes the oldest of each kind:
 |---|---|
 | Scheduled, or asked for by an agent | The newest, up to the Keep number, 5 by default |
 | Before a revert, an update, or Windows drivers | The newest of each kind, up to the Keep number |
+| A [roaming machine's](roaming.md#send-checkpoints) checkpoints, sent or received | The newest of each kind, up to the Keep number |
 | At the start of an agent session | The newest 3 |
 | Taken or kept by you | All of them |
 
