@@ -26,7 +26,7 @@ A Windows clone needs `--tpm`, which says what the clone gets of its source's TP
 
 | `--tpm` | The clone gets | Then |
 |---|---|---|
-| `copy` | The source's TPM, sealed with a key of the clone's own | BitLocker and Windows Hello keep working. The clone holds every secret of the source's TPM. |
+| `copy` | The source's TPM, sealed with a key of the clone's own | Windows sees its source's TPM, and the clone holds every secret in it. |
 | `replace` | A new TPM at its first start | BitLocker, where it's on, asks for its [recovery key](windows-use.md#if-windows-wont-start). Windows Hello is set up again. |
 
 To clone `win` with a copy of its TPM:
@@ -35,7 +35,7 @@ To clone `win` with a copy of its TPM:
 osmates vm clone win win-test --tpm copy
 ```
 
-A clone of a template needs no `--tpm`, since a [template keeps no TPM](templates.md#make-a-template). An AI agent's `vm_clone` takes `tpm` with the same two values. A Windows clone also needs [its own license](windows.md#activate-windows).
+Whether Windows Hello still signs in to a copy isn't measured yet. A clone of a template needs no `--tpm`, since a [template keeps no TPM](templates.md#make-a-template). An AI agent's `vm_clone` takes `tpm` with the same two values. A Windows clone also needs [its own license](windows.md#activate-windows).
 
 ## Run one command in a temporary clone
 
