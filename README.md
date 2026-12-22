@@ -22,7 +22,6 @@ npm run check
 | Script | Checks |
 | --- | --- |
 | `check:guide` | Navigation, page shape, raw HTML, `osmates` commands, MCP tool names, osmates.com links, the clients in `agents.md`, and `requirements.md`, against `reference/` |
-| `check:style` | The words and characters [STYLE.md](STYLE.md) rules out |
 | `check:links` | Links between pages, their anchors, and images, offline |
 | `test` | The guide check's own tests |
 
