@@ -10,7 +10,7 @@ Claude Code loads this file through `CLAUDE.md`.
 - `guide/`: one Markdown file per page. `navigation.json` lists every page once, in its group.
 - `images/`: screenshots, each a light and dark pair.
 - `reference/`: the app's CLI, MCP, and API reference at the commit `reference.lock.json` names.
-- `scripts/`: `check-guide.ts` and its tests, `check-style.sh`, and `update-reference.ts`.
+- `scripts/`: `check-guide.ts` and its tests, and `update-reference.ts`.
 - `STYLE.md`: the rules for every page.
 
 ## Commands
