@@ -11,7 +11,7 @@ Bring a Windows, Linux, or macOS machine over from another app, which keeps the 
 | System | OSMates reads |
 |---|---|
 | Windows | VMDK disks with a VMX file, `.hdd` folders, and bundles with a `config.plist` and qcow2 or RAW disks |
-| Linux | The Windows sources, ASIF disks in bundles, and a single RAW, qcow2, or VMDK disk |
+| Linux | The Windows sources, ASIF disks in bundles, and a single RAW, qcow2, or VMDK disk. [Convert a single ASIF disk](#import-linux) first |
 | macOS | A folder from another app on Apple Virtualization, with `HardwareModel`, `MachineIdentifier`, `AuxiliaryStorage`, and `Disk.img`, or a `config.plist` |
 
 ## Import a machine
@@ -74,7 +74,7 @@ Without preparation:
 4. In the machine, install the guest agent as root:
 
    ```sh
-   d=$(findfs LABEL=OSMATES) && mount -o ro "$d" /mnt && sh /mnt/osmates-install
+   d=$(findfs LABEL=OSMATES) && mount -t iso9660 -o ro "$d" /mnt && sh /mnt/osmates-install
    umount /mnt
    ```
 
@@ -82,11 +82,18 @@ Without preparation:
 
 ### Import Linux
 
-`--user` names the account OSMates uses. Without it, OSMates takes the first account that signs in to the desktop.
+Import the machine's folder or its disk. `--user` names the account OSMates uses. Without it, OSMates takes the first account that signs in to the desktop.
 
 ```sh
 osmates vm import ~/Machines/Debian --user alex
 osmates vm start debian --wait agent
+```
+
+An ASIF disk without its machine's settings doesn't say which system it holds. Convert it to RAW, then import the copy with the CPUs and memory you want:
+
+```sh
+diskutil image create from --format RAW ~/Machines/disk.asif ~/Machines/debian.img
+osmates vm import ~/Machines/debian.img --cpus 4 --memory 4G --user alex
 ```
 
 SATA, SCSI, and IDE disks become virtio disks, and NVMe stays NVMe. The MAC address stays unless another machine uses it or you add `--new-identity`. Other disks come along, unless you add `--without-other-disks`.
