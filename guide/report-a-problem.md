@@ -22,7 +22,7 @@ For an idea or a problem you can't pin down, post in `#osmates-feedback` on Disc
 
 ## Email the team
 
-If you'd rather not post in public, email [support@osmates.com](mailto:support@osmates.com). Say what you did, what happened, and which versions of OSMates and macOS you run.
+If you'd rather not post in public, email [support@tablepro.app](mailto:support@tablepro.app). Say what you did, what happened, and which versions of OSMates and macOS you run.
 
 ## Send diagnostics privately
 
@@ -30,4 +30,4 @@ Never attach a diagnostics archive to an issue or a Discord post: anyone can rea
 
 ## Report a security issue
 
-Report a vulnerability privately, never in an issue or on Discord. Click **Report a vulnerability** on the repository's [Security tab](https://github.com/osmates/osmates/security), or email [security@osmates.com](mailto:security@osmates.com). Say what an attacker gains and the steps that show it, and keep the details private until the fix ships.
+Report a vulnerability privately, never in an issue or on Discord. Click **Report a vulnerability** on the repository's [Security tab](https://github.com/osmates/osmates/security), or email [security@tablepro.app](mailto:security@tablepro.app). Say what an attacker gains and the steps that show it, and keep the details private until the fix ships.
