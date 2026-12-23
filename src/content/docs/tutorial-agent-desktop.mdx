@@ -33,21 +33,35 @@ are right.
 
 ## 3. Allow it
 
-Before Claude Code gets to see anything, OSMates asks you:
+Before Claude Code can do anything in the machine, a window from OSMates asks you:
 
 <Screenshot name="agent-question" alt="The question window. Claude Code, signed by Anthropic PBC, asks to see the screen, state, and logs of the Windows 11 machine." />
 
-Look at **Signed by** to see that it's really Claude Code. It asks only for what it needs right now, which here is to look. To click and start programs, it would have to ask again, so open **Allow more** and turn on **Type and click** and **Run programs as an administrator or the system**. Leave **This session** selected, then click **Allow**.
+Look at **Signed by** to see that it's really Claude Code. It asks only for what it needs right now, so your question may list something else than the one here. For this test it needs three things. Open **Allow more** and turn on the ones that are missing:
 
-If you leave one of these off, nothing breaks. You get another question when Claude Code needs it.
+- **See its screen, state and logs**
+- **Type and click**
+- **Run programs as an administrator**
+
+If the machine has a shared folder, there's a fourth, **Copy files between it and this Mac**. A program in Windows can change what's in that folder, and that folder is on your Mac.
+
+Leave **This session** selected and click **Allow**.
+
+Now go back to Claude Code. It shows a question of its own and says that it can't open the link in it. You don't need the link, because you've already answered. Choose **I'm done, continue**.
+
+If you left one of the switches off, nothing breaks. You get another question when Claude Code needs it.
 
 ## 4. Watch, and take over
 
-A purple pointer with the agent's name moves in the machine's window. That's Claude Code. Between steps it takes a moment, while it looks at the screen and decides what to do.
+OSMates first takes a snapshot, so you can undo all of this later. Then an arrow with the agent's name moves in the machine's window. That's Claude Code. Between steps it takes a moment, while it looks at the screen and decides what to do.
 
-Now interrupt it: click in the machine's window. The agent's input stops, and you have Windows to yourself. That click wasn't passed on to Windows, but the next one is. Move Calculator somewhere else, if you like.
+<Screenshot name="agent-working" alt="A Windows machine with Calculator open. An arrow labeled Claude Code presses the 2 button. A bar at the top says that Claude Code is using this machine, with a Take Control button." />
 
-To let the agent go on, choose **Machine > Resume Agent**. If it was about to click where Calculator used to be, it may miss, and has to look again.
+Now interrupt it: click in the machine's window. The bar at the top changes to **You have control**, the agent's input stops, and you have Windows to yourself. That click wasn't passed on to Windows, but the next one is. Move Calculator somewhere else, if you like.
+
+To let the agent go on, click **Resume Agent** in that bar. Claude Code notices that you were there, and looks at the screen again before it presses anything.
+
+This test is short, so it may be over before you get to it. If so, ask for something longer, such as adding the numbers from 1 to 20 one by one.
 
 At the end, Claude Code tells you what it saw. The answers should be 144 and 1024.
 
@@ -77,7 +91,7 @@ The app you tested is still installed. Before Claude Code changed anything, OSMa
 1. Choose **Machine > Undo Agent Session**.
 2. Click **Undo Session**.
 
-Windows restarts as it was before the test. Anything you did in it yourself since then is gone too. The agent's session has ended, and it'll ask you again next time.
+Windows restarts as it was before the test, and you sign in again. Anything you did in it yourself since then is gone too. The agent's session has ended, and it'll ask you again next time.
 
 ## Where to go next
 

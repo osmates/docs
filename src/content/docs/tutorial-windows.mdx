@@ -72,7 +72,9 @@ You don't have to look at two desktops. Open Notepad or the program you installe
 
 The Windows desktop disappears, and the program's window stays, among your Mac windows. It has its own icon in the Dock, and Command-Tab finds it.
 
-The apps in the Windows Start menu are now on your Mac as well. Press Command-Space, type the name of the program, and press Return. If you use it often, open the `Applications/OSMates` folder in your home folder and drag it from there to the Dock. A click on it starts Windows first if it isn't running.
+<Screenshot name="apps-only" alt="Windows Notepad in a window of its own on a Mac, behind a TextEdit window" />
+
+The apps in the Windows Start menu are now on your Mac as well. Press Command-Space, type the name of the program, and press Return. If you use it often, open your home folder in Finder, go to `Applications/OSMates/Windows 11`, and drag it from there to the Dock. A click on it starts Windows first if it isn't running.
 
 To get the desktop back, choose **View > Show Desktop**.
 
@@ -92,15 +94,15 @@ Everything works now, so this is the moment to save it. A snapshot is the state 
 
 <Screenshot name="snapshots" alt="The Snapshots view of a Windows 11 machine, with three snapshots and a Revert button on the selected one" />
 
-Now see for yourself that it works. Delete something from the Windows desktop, or uninstall your program. Then select `Fresh Windows`, click **Revert**, and confirm. When Windows has started again, it's as it was.
+Now see for yourself that it works. Delete something from the Windows desktop, or uninstall your program. Then select `Fresh Windows`, click **Revert**, and confirm. Windows starts again. Sign in, and it's as it was.
 
 Reverting takes back everything on the Windows disk since the snapshot, including documents. OSMates saves the state you had just before, so you can change your mind. Files in the shared folder are on your Mac, so they stay as they are. That's one more reason to keep your work there.
 
 ## Stop for the day
 
-When you quit the machine with Command-Q, it asks whether to **Suspend** or **Shut Down**. Suspend is the one for every day: Windows comes back with your programs open, as when you open the lid of a laptop. Shut down when Windows wants to finish installing its updates.
+The easiest is to do nothing. Close the machine's window, or quit OSMates, and Windows keeps running in the background with your programs open.
 
-If you quit OSMates itself, Windows keeps running in the background.
+To turn it off, press Command-Q in the machine's window. It asks whether to **Suspend** or **Shut Down**. Save your work before either one. Suspend is quicker to come back from, but Windows draws on your Mac's GPU, and [most of its programs quit](/docs/windows-graphics#suspend-with-3d-on) when that stops. Shut down when Windows wants to finish installing its updates.
 
 ## Activate Windows
 
