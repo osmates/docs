@@ -14,3 +14,17 @@
 /docs/other-clients /docs/agents 301
 /docs/mcp-sandbox /docs/agent-sandbox 301
 /docs/diagnostics /docs/report-a-problem 301
+/docs.md /docs/index.md 301
+/docs/architecture.md /docs/concepts.md 301
+/docs/beta.md /docs/update.md 301
+/docs/diagnostics.md /docs/report-a-problem.md 301
+/docs/isolate.md /docs/security.md 301
+/docs/mcp-sandbox.md /docs/agent-sandbox.md 301
+/docs/other-clients.md /docs/agents.md 301
+/docs/rename.md /docs/settings.md 301
+/docs/security-key.md /docs/camera.md 301
+/docs/uninstall.md /docs/install.md 301
+/docs/volumes.md /docs/storage.md 301
+/docs/welcome.md /docs/quickstart.md 301
+/docs/windows-guest-agent.md /docs/guest-agent.md 301
+/docs/windows-use.md /docs/windows-maintain.md 301

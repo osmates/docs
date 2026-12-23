@@ -18,6 +18,10 @@ export default defineConfig({
       description: "Run Windows, Linux, macOS, and FreeBSD machines on your Mac, and let AI agents use them.",
       logo: { src: "./src/assets/icon.png", alt: "" },
       favicon: "/favicon.ico",
+      head: [
+        { tag: "meta", attrs: { property: "og:image", content: "https://osmates.com/og/docs.png" } },
+        { tag: "meta", attrs: { name: "twitter:card", content: "summary_large_image" } },
+      ],
       customCss: ["./src/styles/custom.css"],
       editLink: { baseUrl: "https://github.com/osmates/docs/edit/main/" },
       social: [
