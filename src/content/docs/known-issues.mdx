@@ -87,6 +87,23 @@ The first time you start a Vulkan game with 3D acceleration on, its window can s
 
 Reverting to a snapshot clears the compiled shaders, so the wait comes back once after it.
 
+### Windows restarts during a run or matrix
+
+`osmates run` or `osmates matrix` ends on Windows with "The guest restarted", or with "The guest agent does not hold" and a program's name. Your test isn't the cause.
+
+A Windows clone meets new devices at its first start, and Windows restarts itself once, a few seconds after the desktop comes up. OSMates [doesn't wait for that yet](https://github.com/osmates/osmates/issues/659), so the restart can end your program. Linux and macOS aren't affected.
+
+You can run the matrix again, but the same thing may happen. To be sure, make the clone yourself and give it a minute before you use it:
+
+```sh
+osmates vm clone windows-test try
+osmates vm start try --no-window --wait agent
+sleep 60
+osmates vm exec try -- node --version
+```
+
+Clones start this way only once, so `try` doesn't restart by itself the next time.
+
 ### Notepad drops letters when you type fast
 
 In a large Notepad window with 3D acceleration on, a letter can go missing while you type quickly. We've seen it when the Mac is busy. The key does reach Windows, but Notepad throws it away when it's still drawing the one before. Other apps' text boxes keep every key.
