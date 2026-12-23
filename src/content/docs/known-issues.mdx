@@ -356,6 +356,12 @@ Type its name or address instead. An address in the VPN works, in Terminal too:
 osmates remote pair --to <address>
 ```
 
+### "This Mac isn't connected to a tailnet", but it is
+
+**Status** under **Tailnet Browser** or **Cloud Clients** says this although Tailscale is connected, and the page never opens. It happens in OSMates 0.8.0 and earlier with the Tailscale app for Mac: when OSMates asks it for its status, it gives an error instead of an answer.
+
+It's fixed in 0.9.0, which isn't out yet. Until then, the tailnet browser works only with [Tailscale from Homebrew](https://formulae.brew.sh/formula/tailscale), on a Mac without the app. If you'd rather keep the app, wait for the update.
+
 ### Paired Mac is unreachable while asleep
 
 A paired Mac answers only while it's awake and you're logged in on it. Stay logged in there, and [keep it awake](/docs/power#keep-a-machine-running-while-youre-away), which a running machine can do for you.
