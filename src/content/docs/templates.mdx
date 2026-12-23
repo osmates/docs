@@ -21,6 +21,10 @@ OSMates refuses to make a template of a machine that's running or suspended, is 
 
 ### Windows templates
 
+:::note
+Templates lose their TPM from OSMates 0.9.0, which isn't out yet. In the current version a template keeps it, and every machine made from the template gets a copy.
+:::
+
 Making a Windows template deletes the machine's TPM, and the TPMs in its snapshots. Otherwise every machine made from it would share one set of secrets. Each new machine gets its own TPM at its first start.
 
 :::caution

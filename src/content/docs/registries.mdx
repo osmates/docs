@@ -21,7 +21,7 @@ osmates template push base ghcr.io/acme/base:1.0
 The image holds the guest's disks as they are, with every account, key, and file in them. In a public repository, that's readable by anyone. Make the template from a machine that holds nothing you wouldn't share.
 :::
 
-What stays on your Mac is the template's saved password, shared folders, credentials, and snapshots. A Windows template has no TPM to send. Images pushed before OSMates 0.9.0 can still have one in the registry, though a pull leaves it out. Delete those images if their TPM matters to you.
+What stays on your Mac is the template's saved password, shared folders, credentials, and snapshots. From OSMates 0.9.0, which isn't out yet, a Windows template has no TPM to send. Images pushed with earlier versions can hold one, so don't push a Windows template whose TPM matters to you until then.
 
 When the push is done, it prints the image's digest. Keep it if you want others to pull exactly this version. If the push stops halfway, run the same command again: it sends only what's missing. The next version goes faster too, because parts of the disk that didn't change aren't sent again.
 

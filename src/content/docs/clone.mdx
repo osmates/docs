@@ -36,6 +36,10 @@ A clone doesn't keep forwarded ports, since two machines can't listen on the sam
 
 ## Clone a Windows machine
 
+:::note
+The question and `--tpm` come with OSMates 0.9.0, which isn't out yet. Until then, leave the option out, and the clone gets a copy of the TPM.
+:::
+
 Windows keeps secrets in the machine's TPM, and OSMates can't tell whether you want the clone to have them. So it asks, and `--tpm` has no default:
 
 ```sh
