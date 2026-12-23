@@ -1,0 +1,54 @@
+---
+title: Control machines with Shortcuts and Siri
+description: Start, stop, suspend, and snapshot machines from a shortcut, from Spotlight, or by asking Siri.
+---
+
+OSMates adds its actions to the Shortcuts app. Use them to make a machine part of something bigger, such as a shortcut that starts your work machine and opens the apps that go with it. For the simple cases you don't even need a shortcut: ask Siri, or type the phrase in Spotlight.
+
+## Ask Siri or use Spotlight
+
+Say or type one of these, with your machine's name for "dev":
+
+- "Start dev in OSMates"
+- "Shut down dev in OSMates"
+- "Suspend dev in OSMates"
+- "Take a snapshot of dev in OSMates"
+
+They know the machines on this Mac by name and host name, apart from temporary ones.
+
+## Build a shortcut
+
+1. Open the Shortcuts app and create a shortcut.
+2. Search the action list for OSMates, and drag **Start Machine** into the shortcut.
+3. Click **Machine** and choose one.
+
+By default, the machine's window opens and the next action runs as soon as the machine is on. Often you want something else, so expand the action:
+
+- Turn off **Open Window** to start it in the background.
+- Set **Wait Until** to **Its Guest Agent Answers** if the next action needs the system in the machine to be up.
+
+You can chain the actions. Each one that works on a machine hands it to the next, so **Start Machine** followed by **Take Snapshot** needs the machine chosen only once. **Find Machines** picks machines by name, system, or state, for example every one that's running.
+
+Your shortcuts keep working when you rename a machine. When you delete one, the shortcuts that use it stop working. Templates and the machines of a paired Mac aren't offered.
+
+## Choose how to stop a machine
+
+**Suspend Machine** is the safe one to run unattended. It saves what the machine was doing, and **Start Machine** brings it back.
+
+**Shut Down Machine** asks the system to shut down, and turns the machine off if it's still running after 30 seconds. An open document that nobody saved is lost then. Windows gets up to 2 hours when it's installing updates. The action itself stops waiting after 3 minutes and tells you the machine is still shutting down.
+
+**Force Stop Machine** cuts the power, and always asks you first. A shortcut that runs while you're away can't answer, so it can't force a machine off. That's on purpose.
+
+**Take Snapshot** saves the machine's memory too, which takes longer. Turn off **Include Memory** if the disk is enough. If you leave the name empty, the snapshot is named after the date and time.
+
+To see later what your shortcuts did, look in **Activity** for "You, through Shortcuts", or run:
+
+```sh
+osmates audit show --session shortcuts
+```
+
+## If a shortcut doesn't run
+
+The background service has to be on. If the message says it isn't, open OSMates, [turn it on](/docs/install#start-the-background-service), and run the shortcut again.
+
+Other messages are the ones you'd see in the library, and some come with a button, such as **Wait to Start** when two macOS machines already run. Anything the guest itself said is left out, because Siri might read the message aloud.

@@ -1,0 +1,63 @@
+---
+title: Use USB devices
+description: Attach a USB drive, security key, webcam, or Bluetooth adapter to a machine, and know why a machine may refuse one.
+---
+
+A USB device that's plugged into your Mac can be handed to a machine, which then uses it as if it were plugged in there. While the machine has it, your Mac doesn't.
+
+This needs macOS 27 or later on your Mac. Without it, you can still get files into a machine with a [shared folder](/docs/files#share-a-folder-of-your-mac), and use your Mac's own [camera and microphone](/docs/camera).
+
+## Give a device to OSMates
+
+macOS decides which app gets a USB device, so the first time, you tell macOS that this one is for OSMates. You do it once for each device.
+
+1. Start a machine. The menu in the next step appears only while one runs.
+2. Plug the device into your Mac.
+3. In the menu bar, open the **Virtual Machine Accessories** menu and choose the device for OSMates.
+
+Every running machine now lists the device, but none of them has it yet.
+
+## Attach a device
+
+In the machine's window, open **I/O > USB Devices** and choose the device. A checkmark shows that the machine has it. You can also click **Attach** beside it in **Machine > Machine Settings**, under **USB**.
+
+From then on, the machine remembers the device. Whenever you plug it in while the machine runs, it attaches by itself. Only one machine can have it at a time.
+
+In Terminal, name the device by the ID that `list` shows:
+
+```sh
+osmates vm usb list dev
+osmates vm usb attach dev 0781:5581
+```
+
+If two of your devices have the same ID, add `--serial` with the serial number from the list.
+
+## Detach it
+
+Eject a drive in the guest first. Detaching is the same as pulling the plug, and a file that's still being written can be damaged.
+
+Then choose the device in **I/O > USB Devices** again, or click **Detach** in the **USB** settings. This also makes the machine forget it. To forget one that isn't plugged in, click **Forget** under **Remembered**.
+
+```sh
+osmates vm usb detach dev 0781:5581
+```
+
+A machine can't suspend while it has a USB device, and its snapshots don't include its memory. Detach the device if you need either.
+
+## Use a webcam, microphone, or Bluetooth adapter
+
+These work in Windows, and in Linux on the OSMates engine. Give the device to OSMates and attach it like any other. OSMates warns you first, because these devices stream data that can't wait: when your Mac is busy, the picture or sound can skip.
+
+On Apple Virtualization, you can try, but the machine may refuse the device.
+
+For Bluetooth, attach a USB adapter. Your Mac's own Bluetooth can't be shared. Then turn Bluetooth on in the guest, and pair your headset or keyboard there. What you pair in the guest connects only to that machine.
+
+## If a machine refuses a device
+
+**The machine's network is limited.** A machine set to [Allowed Destinations Only or Blocked](/docs/egress), and every [agent sandbox](/docs/agent-sandbox), refuses anything that could be a way around the limit. That's every Bluetooth adapter, many USB Ethernet adapters, and some devices that only look like one, because their maker used a vendor-specific interface. To use the device, the machine needs open network access.
+
+**It's a Linux machine without a display on Apple Virtualization.** Those have USB only if they start with something to put in it. Attach the device anyway, then shut the machine down and start it again.
+
+**It has too many already.** On the OSMates engine, a machine takes 8 USB 3 devices and 8 others at a time.
+
+**It's a card in your Mac's SD slot.** To macOS, that slot isn't a USB device. A USB card reader works, with the card in it.

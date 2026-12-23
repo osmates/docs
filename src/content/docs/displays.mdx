@@ -1,0 +1,78 @@
+---
+title: Display size and several displays
+description: Set a machine's resolution, give a Linux machine up to 4 displays, and spread it over every screen of your Mac.
+---
+
+A machine's display follows its window, so most of the time you set the size by dragging the window's edge. You need the settings here when the size has to be exact, or when one display isn't enough.
+
+## Change the display size
+
+Select the machine, choose **Machine > Machine Settings**, and click **Display**. Pick a **Size**, or choose **Custom** to enter a width and height in pixels.
+
+In Terminal, `--scale 1` draws one pixel for each point and `--scale 2` draws two, for a Retina screen:
+
+```sh
+osmates vm resize dev 1920x1200 --scale 1
+```
+
+Windows and macOS machines start at 2880 x 1800 pixels at 200%, which makes a sharp window of 1440 x 900 points. In Windows and Linux, the **Retina** switch in the same pane changes the scale. Windows doesn't draw at the new one until the next time you sign in, so sign out after you change it. Linux desktops [differ in what they do with Retina](/docs/linux-graphics#draw-sharp-on-a-retina-screen).
+
+Not every size works. On Windows and Linux, the width has to be a multiple of 8. A Windows display has at most 16,777,216 pixels, enough for a 5K screen but not for a 6K one. There it gets 5456 x 3072, scaled to fit.
+
+A suspended machine keeps its display as it is. Resume it first.
+
+## Which machines can have several displays
+
+Linux can have up to 4. On the OSMates engine, where desktops normally run, that always works. On Apple Virtualization it takes [3D acceleration](/docs/linux-graphics#use-3d-acceleration), which needs macOS 27 or later.
+
+Everything else has one. The display drivers for Windows and FreeBSD draw only one, and Apple Virtualization gives a macOS machine no more than one.
+
+## Add a display
+
+In the machine's **Display** settings, choose a number under **Displays**, or use Terminal:
+
+```sh
+osmates vm set dev --displays 2
+```
+
+You can do it while the machine runs. Each new display opens in its own window, named after the machine, such as **dev (Display 2)**. It's one desktop spread over several windows: drag a guest's window from one to the next, and keep typing as you click between them.
+
+If they're in the wrong order, rearrange them in the guest's own display settings, as you would on a computer with two monitors.
+
+## Size each display
+
+Every display follows its own window, and so do its neighbors: when one grows, the ones beside it move along, so no gap opens between them.
+
+Displays also remember where they were. Each window opens on the screen it was last on. If you unplug that screen and plug it in again, the window goes back, unless you moved it in the meantime.
+
+With Retina on, each display after the first takes the scale of the screen it's on: 2 on a Retina screen, 1 on any other. Xfce is the exception. It has one scale for all displays, so on a mix of screens one of them looks too big or too small.
+
+Terminal and AI agents count displays from 0, which makes Display 2 number 1:
+
+```sh
+osmates vm resize dev 1920x1080 --scale 1 --display 1
+```
+
+Only the first display's size is saved with the machine. The others take the size of their windows at each start, and a size you set in Terminal or in the guest is gone after a shutdown.
+
+## Fill every screen of your Mac
+
+Choose **View > Enter Full Screen on All Displays**. Each of your screens, up to 4, then shows one display in full screen, whatever number you set under **Displays**. The first display goes on the screen with the menu bar, and the guest's arrangement matches your Mac's, so the pointer crosses from screen to screen where you expect it to. (Xfce can't go past 8192 pixels in either direction. If your screens add up to more, it gets them in rows.)
+
+You can plug in and unplug screens while you work. A new screen gets a display, and when one goes away, the guest moves its windows to the ones that are left.
+
+To leave, choose **View > Exit Full Screen on All Displays**. The machine goes back to its usual number of displays. Control-Command-F still works, but only on the window in front.
+
+### If the command is dimmed or asks for a setting
+
+The command needs a second screen on your Mac, and a machine that can have several displays.
+
+It also needs **Displays have separate Spaces** in macOS. Without it, one full-screen window would black out your other screens. If it's off, OSMates offers to open the settings for you: turn it on under **Mission Control** in **Desktop & Dock**, then log out and in again.
+
+## If the pointer works on one display only
+
+The guest agent tells OSMates how the displays are arranged. While the machine starts, before the agent runs, only Display 1 takes the pointer. On Apple Virtualization, none does.
+
+If it stays that way, the desktop is probably one the agent can't read. It knows GNOME, KDE Plasma, Hyprland, and desktops on X11, such as Xfce.
+
+[Viewing the machine from another device](/docs/remote) and [recordings](/docs/agent-history) also show only Display 1.

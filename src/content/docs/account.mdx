@@ -1,0 +1,77 @@
+---
+title: Sign in, activate, and move your plan
+description: Use your Pro or Team plan on a Mac, with or without internet, and move it when you change Macs.
+---
+
+You only need this page if you have Pro or a Team seat. OSMates Free works without an account.
+
+Your plan belongs to your TablePro Account, at [account.tablepro.app](https://account.tablepro.app). The name comes from our other app, TablePro, and one account covers both. Use the same one you bought the plan with.
+
+## Sign in
+
+1. Choose **OSMates > Settings**, then click **Account**.
+2. Click **Sign In**.
+3. Sign in on the page that opens in your browser.
+
+Back in OSMates, the page now starts with your email address and your edition. **Manage** next to it opens your account in the browser, for billing and receipts.
+
+If you bought Pro before OSMates 1.0, **Pro updates** says **A year from OSMates 1.0**. That's right: your [year of updates](/docs/editions#pros-year-of-updates) hasn't started yet.
+
+You can sign in from Terminal too:
+
+```sh
+osmates account sign-in
+```
+
+It opens the browser and waits 10 minutes for you. Over SSH, it prints a web address and a code instead, which you can enter on any device in that time. Add `--device` to get the code when you're at the Mac.
+
+Signing in over SSH fails if nobody is logged in at that Mac, because its login keychain is locked. Log in there once, or use an [activation file](#activate-a-mac-without-internet).
+
+## Free a place for another Mac
+
+A person with Pro can use it on 3 Macs, and so can each person with a Team seat. If you share a Mac with another user account that's signed in to the same TablePro Account, that's still one place.
+
+When all three are taken, a fourth Mac signs in but runs as Free. To make room, remove a Mac you don't use anymore. You can do it from any Mac that's signed in:
+
+1. In the **Account** settings, find the **Macs** row. It says how many of the 3 are in use.
+2. Click **Macs**.
+3. Click **Remove** next to the old Mac, and confirm.
+
+In Terminal, find its name first, then remove it:
+
+```sh
+osmates account macs
+osmates account remove-mac <mac>
+```
+
+The removed Mac signs itself out the next time it checks your account, which it does once a day.
+
+## Work offline
+
+A signed-in Mac checks your plan once a day, and a few days without internet make no difference. It keeps the plan for up to 14 days after the last check. Once it can't reach your account, the **Account** settings show the day that runs out, under **Last confirmed**. When you're online again, it sorts itself out. To check right away, click **Check Now** or run `osmates account refresh`.
+
+For a Mac that's never online, use an activation file.
+
+## Activate a Mac without internet
+
+You need another device with internet for a few minutes, and a way to bring one small file across. The Mac has to be signed out.
+
+1. On the offline Mac, open the **Account** settings and click **Activate Without Internet**.
+2. Next to the machine ID, click **Copy**. Take the ID to the other device.
+3. There, sign in at [account.tablepro.app](https://account.tablepro.app) and choose **Devices > Create offline file**.
+4. Paste the machine ID and download the file.
+5. Bring the file to the offline Mac, click **Import Activation File**, and choose it.
+
+In Terminal, `osmates account machine-id` prints the ID, and `osmates account import <file>` imports the file.
+
+A file for Pro lasts up to a year, and one for Team up to 30 days. Until it ends, the Mac holds one of your 3 places and you can't remove it, so don't use a file on a Mac you're about to replace.
+
+## Sign out
+
+1. In the **Account** settings, click **Sign Out**.
+2. If you're giving the Mac away or won't use OSMates on it again, turn on **Also remove this Mac from the account**. That frees its place at once.
+3. Click **Sign Out**.
+
+The switch is dimmed while an activation file holds the plan. In Terminal, the same is `osmates account sign-out --remove-this-mac`.
+
+Your machines stay as they are, and OSMates goes on as Free. [If your plan ends](/docs/editions#if-your-plan-ends) says what that changes. What a signed-in Mac tells your account is on the [privacy page](/docs/privacy#when-you-sign-in).

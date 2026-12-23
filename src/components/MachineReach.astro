@@ -1,0 +1,31 @@
+---
+const rows = [
+  { name: "The internet", note: "yes", open: true },
+  { name: "Your local network", note: "yes, through your Mac", open: true },
+  { name: "Servers on your Mac", note: "yes, except on loopback", open: true },
+  { name: "Your Mac's files", note: "only folders you share", open: false },
+  { name: "Other machines", note: "only on a network they share", open: false },
+];
+const y = (i: number) => 24 + i * 66;
+---
+
+<figure class="diagram">
+  <svg viewBox="0 0 560 354" role="img" aria-labelledby="machine-reach">
+    <title id="machine-reach">A new machine reaches the internet, your local network, and servers on your Mac that don't listen only on loopback. It reaches files on your Mac only in folders you share, and other machines only on a network they share.</title>
+    <rect class="box accent" x="1" y="141" width="136" height="76" rx="10"></rect>
+    <text class="strong" x="69" y="174" text-anchor="middle">dev</text>
+    <text class="small" x="69" y="195" text-anchor="middle">a new machine</text>
+    <path class="line" d="M137 179H190M190 47V311" />
+    {rows.map((row, i) => (
+      <g>
+        <path class:list={["line", { dashed: !row.open }]} d={`M190 ${y(i) + 23}H246`} marker-end="url(#reach-arrow)" />
+        <rect class:list={["box", { dashed: !row.open }]} x="252" y={y(i) - 4} width="307" height="54" rx="10" />
+        <text class="strong" x="270" y={y(i) + 18}>{row.name}</text>
+        <text class="small" x="270" y={y(i) + 38}>{row.note}</text>
+      </g>
+    ))}
+    <defs>
+      <marker id="reach-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M0 0L8 4L0 8z"></path></marker>
+    </defs>
+  </svg>
+</figure>

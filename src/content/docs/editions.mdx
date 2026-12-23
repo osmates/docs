@@ -1,0 +1,73 @@
+---
+title: Free, Pro, and Team
+description: What each edition includes, what it costs, and what happens when a plan or its year of updates ends.
+---
+
+Start with Free. It runs every kind of machine OSMates supports, as many as you like, for any use including work. It needs no account and doesn't expire. Get Pro when you run into one of the few things it adds.
+
+| | Free | Pro | Team |
+|---|---|---|---|
+| Price | $0 | $49 once, plus tax | $79 a seat each year |
+| For | Anyone, at home or at work | One person | Organizations, from 3 seats |
+| Macs | As many as you like | 3 | 3 for each seat |
+| Updates | All | A year of them, and yours to keep | All, while you hold the seat |
+| Available | Now | Now | With OSMates 1.0 |
+
+Prices are in US dollars, and [osmates.com/pricing](https://osmates.com/pricing) always has the current ones. You can get a full refund within 14 days, from **Billing** in your account or by writing to [legal@tablepro.app](mailto:legal@tablepro.app). The receipt says TablePro, the other app we make.
+
+There's no trial of Pro in the app. Free is the way to find out whether OSMates suits you, and the refund covers the rest.
+
+## What Free includes
+
+Practically everything in this documentation: Windows with 3D, Linux, macOS, and FreeBSD, snapshots and clones, shared folders, networks and the list of addresses a machine can reach, remote access, and starting machines at login. For developers, it has the command line, AI agents and their sandboxes, the SDKs, templates, macOS for Xcode, and CI runners for GitHub and GitLab. Organizations can also manage OSMates with a [configuration profile](/docs/organization-policy) for free.
+
+## What Pro adds
+
+- [Credentials](/docs/credentials) that a machine can use without holding them. Adding a credential is free, and granting it to a machine needs Pro.
+- [Moving machines between your Macs](/docs/roaming), from OSMates 0.9.0.
+- [Exporting a recording](/docs/agent-history#export-a-recording) of what an agent did, and [trajectories](/docs/trajectories) for training and evaluation.
+- [A test matrix](/docs/matrix), which runs the same tests on several systems.
+- [Pushing templates](/docs/registries#push-a-template) to a registry. Pulling them is free.
+- Restarting a machine by itself when it [stops responding](/docs/power).
+- [Finishing an update from Terminal](/docs/update#finish-from-terminal), for Macs without anyone in front of them.
+
+In the app, these say **Requires OSMates Pro** until you have it. To see your edition, choose **OSMates > Settings** and click **Account**, or run `osmates account`.
+
+## What Team adds
+
+Everything in Pro, for each person with a seat, plus what an organization needs around it:
+
+- [Audit export](/docs/audit-export) to your logging system.
+- [Your organization's images](/docs/registries#make-a-machine-from-your-teams-image) in everyone's New Machine window.
+- [Your team's Macs](/docs/team-macs) and their machines on a web page.
+
+You can't buy Team before OSMates 1.0, which has no date yet. If you don't want to wait, each person can buy Pro now.
+
+## Pro's year of updates
+
+You buy Pro once, and it never renews by itself. It comes with every version released in the year that follows, and those versions stay Pro for good. After that year you can keep using the last one it covers for as long as you like, or pay $49 for another year whenever a newer version is worth it to you.
+
+If you buy before 1.0, you get more than a year: every version until 1.0 is included, and the year starts on the day 1.0 comes out.
+
+Say your year ends on June 30:
+
+| A version released | Runs as |
+|---|---|
+| On or before June 30 | Pro, always |
+| In August, and you didn't renew | Free |
+| In August, and you renewed in July | Pro, always |
+| In August, and you renewed in September | Free. The new year starts on the day you pay. |
+
+OSMates won't move you to Free by surprise. It doesn't offer versions your year doesn't cover, and if you want one anyway, **Newer Release** in the **Updates** settings has **Install Anyway**.
+
+To renew, click **Manage** in the **Account** settings. Renewing before your year ends adds the new year to the end of it, so there's nothing to gain by waiting for the last day. Renewals open once 1.0 is out.
+
+Team has no year of updates to think about. A seat covers every version for as long as you hold it.
+
+## If your plan ends
+
+Your machines stay, and running ones keep running. We also don't take away protection that's already in place: a machine with a granted credential can still use it, and a machine that moves between your Macs still saves its checkpoints to your store and can be parked there. You can turn both off at any time. Setting up new ones needs a plan.
+
+Other Pro features stop the next time they'd be used. Their settings are kept for when you come back.
+
+If you [build OSMates from source](/docs/build-from-source), there's no account to sign in to. Versions before 1.0 have everything turned on, and from 1.0 a build runs as Free.

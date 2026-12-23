@@ -1,0 +1,88 @@
+---
+title: Rosetta and Secure Boot in Linux
+description: Run x86_64 programs in an Arm Linux machine, and decide whether its firmware checks what it starts.
+---
+
+Rosetta and Secure Boot both come from Apple Virtualization, so a Linux machine has them only if it runs on that engine. Servers do. Desktops run on the OSMates engine unless you [chose otherwise](/docs/linux-desktop#choose-the-engine) when you made them, and a machine can't switch later. To see which one yours has, run `osmates vm info dev`.
+
+## Run x86_64 programs with Rosetta
+
+Rosetta translates programs built for Intel and AMD processors while they run. It's off in a new machine. To turn it on:
+
+1. Shut the machine down.
+2. Choose **Machine > Machine Settings**, then click **Hardware**.
+3. Turn on **Run x86_64 Programs with Rosetta**, and start the machine.
+
+Or in Terminal, while the machine is shut down:
+
+```sh
+osmates vm set dev --rosetta
+```
+
+`osmates vm info dev` says whether the guest has set it up, or why your Mac can't offer it. Clones keep the setting.
+
+A statically linked program now runs like any other. The rest look for x86_64 libraries, which an Arm system doesn't come with. A container brings its own:
+
+```sh
+podman run --platform linux/amd64 --rm docker.io/library/debian uname -m
+```
+
+If that prints `x86_64`, Rosetta is working.
+
+### On macOS 26, choose between Rosetta and 3D
+
+There, Apple Virtualization has no 3D acceleration. A desktop with Rosetta draws in software. With macOS 27 you can have both.
+
+### Without the guest agent
+
+The [guest agent](/docs/guest-agent) registers Rosetta each time the machine starts. If the machine doesn't have it, do the same as root, after every start:
+
+```sh
+mkdir -p /media/rosetta
+mount -t virtiofs -o ro rosetta /media/rosetta
+printf '%s' ':rosetta:M::\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x3e\x00:\xff\xff\xff\xff\xff\xfe\xfe\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff:/media/rosetta/rosetta:PCF' > /proc/sys/fs/binfmt_misc/register
+```
+
+## Use Secure Boot
+
+With Secure Boot, the machine's firmware starts only a boot loader that's signed with a key it trusts. It needs macOS 27 or later on your Mac.
+
+You don't have to turn it on. When you create a machine, OSMates looks at the boot loader and turns Secure Boot on if it will work:
+
+| System | Starts with Secure Boot |
+|---|---|
+| Debian 13 and Ubuntu 26.04, servers and desktops | On |
+| Fedora 44 | Off. Its boot loader has only Microsoft's newer signature, from 2023, and doesn't start with Secure Boot on |
+| Your own disk image | On if its boot loader has Microsoft's 2011 signature |
+| Server ISOs, Linux from an ISO, and imported machines | Off |
+
+To check from inside the guest, run `mokutil --sb-state`.
+
+### Turn it off or on
+
+One reason to turn it off is a kernel module. With Secure Boot on, most distributions load only signed modules, so one you build yourself with DKMS doesn't load. Another is a machine that stops at a message from the firmware or from shim before Linux starts.
+
+1. Shut the machine down.
+2. Choose **Machine > Machine Settings**, then click **Hardware**.
+3. Change **Secure Boot**, then start the machine.
+
+In Terminal, use `osmates vm set dev --no-secure-boot`, or add the same option to `vm create`.
+
+If you want to keep it on, sign the module instead.
+
+### Load a module you signed
+
+The guest has to trust your key, and you confirm that in MokManager, a screen that appears before Linux starts. The machine needs a [display](/docs/linux#add-a-display) for it. The machine also stops where a PC would restart, so you start it twice yourself.
+
+1. In the machine, run `sudo mokutil --import key.der` and make up a password. You use it once.
+2. Restart the guest. When the machine stops, start it again and open its window.
+3. In MokManager, enroll the key with that password, then choose **Reboot**.
+4. When the machine stops again, start it. Modules signed with your key now load.
+
+### Take a machine to a Mac with macOS 26
+
+A machine that has Secure Boot on doesn't start there until you turn it off. Its firmware goes on checking signatures anyway, until the machine has started on a Mac with macOS 27 again.
+
+## Add a display
+
+A server without a screen gets one when you create it. See [Add a display](/docs/linux#add-a-display).

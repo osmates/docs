@@ -1,0 +1,92 @@
+---
+title: See your team's Macs
+description: What the Macs page in OSMates Team shows, how a Mac gets there, and what you can use until Team is on sale.
+---
+
+The **Macs** page of your team's account shows which Macs run OSMates, what machines they have, and which ones need attention. Each Mac sends a report once a day, after its person signed in and you approved it.
+
+It's part of [OSMates Team](/docs/editions#what-team-adds), and you can't buy Team yet. It goes on sale with OSMates 1.0, and there's no date for that. The page comes at the same time.
+
+## What you can use today
+
+You don't need Team to manage OSMates on your organization's Macs. These work now, in Free too:
+
+- [A configuration profile](/docs/organization-policy) decides what machines may share, what they reach, and who can connect.
+- [An inventory script](/docs/mdm-inventory) shows each Mac's machines in the MDM you already have.
+- [Signed templates](/docs/registries#require-your-teams-templates) make sure that new machines come from you.
+- `osmates audit show --json` prints a Mac's audit trail, for a script of your own.
+
+What has to wait for Team is this page, the [daily export of the audit trail](/docs/audit-export), and your organization's images in New Machine.
+
+The rest of this page is how the reports work once you have Team.
+
+## Turn on reports
+
+1. Sign in at [account.tablepro.app](https://account.tablepro.app) as an owner or admin of the team, open the team, and click **Macs**.
+2. Turn on **Reports**. You may have to sign in again to confirm.
+3. Click **Copy team ID**.
+4. Set it as `OrganizationTeam` in your [configuration profile](/docs/organization-policy#deploy-the-profile).
+
+A Mac with this profile asks to join as soon as its person signs in to OSMates with a seat in the team. It sends no report until you approve it.
+
+## Approve the Macs
+
+Macs that asked are listed under **Waiting for approval**, with the member's name. Click **Approve** beside each one, or **Approve all**.
+
+Look at the list before you approve everything. Someone with a seat can install the profile on a private Mac, and it would appear here like any other.
+
+The first report comes when the Mac next checks its account, which can take a day. If you don't want to wait, click **Check Now** in OSMates' **Account** settings on that Mac.
+
+If a Mac has several accounts that use OSMates, each asks and is approved separately.
+
+## Read the reports
+
+Click a Mac to see its last report. If something needs attention, the list says so, and the Mac's details name the problem:
+
+| Problem | What it means |
+|---|---|
+| No report in 3 days | The Mac is off or offline, its person signed out while offline, or the background service isn't running. You can [keep that on](/docs/organization-policy#keep-the-background-service-on) with a profile. |
+| Managed keys show a problem | A value in your profile is wrong. `osmates policy` on that Mac says which. |
+| The daily audit export failed or fell behind | See [If an export is missing](/docs/audit-export#if-an-export-is-missing). |
+| The sign-in key isn't in the Secure Enclave | The Mac keeps the key for its account in software, where it's less protected. |
+
+**Download CSV** saves all Macs with their machines as a spreadsheet.
+
+Reports only go one way. You can't change a setting or run anything on a Mac from here. And a report is only what the Mac says about itself. Nothing checks it from outside.
+
+## What a report holds
+
+- The version and edition of OSMates.
+- The Mac's model, macOS version, memory, and free space, and whether its sign-in key is in the Secure Enclave.
+- The names of the keys your profile sets, a hash of each value, and how many have a problem.
+- When the last audit export ran and whether it worked.
+- For each machine, its system and version, what it was made from, its processors, memory and disk size, its network access, clipboard direction, whether it has shared folders, and whether it's an agent sandbox.
+- How many temporary machines there are.
+
+It never holds the name of a machine or of the Mac, a path, or anything from inside a guest. A template from a registry is named only if its repository is in your profile's `ImageRepositories`. The [full list of fields](https://osmates.com/privacy/macs) is public, and the [privacy policy](https://osmates.com/privacy#team-macs) says how long reports are kept.
+
+Your people can check this themselves. **Show Report** in OSMates' **Account** settings shows exactly what their Mac sends, and so does `osmates account report`. If someone asks what you see, point them there.
+
+## Remove a Mac
+
+Click the Mac, then **Remove from team**. Its last report is deleted. The Mac asks again after its person next signs in, and waits for you as before.
+
+A Mac also goes by itself when its person signs out, leaves the team, or loses their seat. If it was offline at the time, it stays in the list without new reports until you remove it.
+
+To stop everything at once, turn off **Reports**. All Macs are removed and their reports deleted.
+
+## If a Mac doesn't ask
+
+On that Mac, choose **OSMates > Settings** and click **Account**. A line there says where it's stuck:
+
+| What it says | What to do |
+|---|---|
+| Your organization asks this Mac to report to its team after you sign in. | The person signs in to OSMates. |
+| Your account holds no seat in the team your organization names | Give them a seat. |
+| Waiting for your team's approval. | Approve the Mac on the **Macs** page. |
+| The team doesn't take reports from its Macs. | Turn on **Reports**. |
+| The team's plan doesn't include its Macs. | Check the plan under **Billing**. |
+| The team removed this Mac. | The person signs out and in again. |
+| The account service doesn't take reports from Macs yet. | Nothing to change on the Mac. The service isn't open for reports. |
+
+If nothing there mentions a team, the profile hasn't reached the Mac or has no valid `OrganizationTeam`. Run `osmates policy` to see which.

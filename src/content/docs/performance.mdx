@@ -1,0 +1,72 @@
+---
+title: Performance measurements
+description: How fast machines start, what they cost your Mac when idle, and how their CPU and disk compare, with the method behind each number.
+---
+
+On the Mac we measured, a Windows machine was ready to use about 18 seconds after it started, a small Linux machine for an agent answered in under 4, and Windows had 84% to 88% of the Mac's own CPU speed. An idle Windows machine with 8 GiB took all of that memory from the Mac, and a little more.
+
+That last number is the one to plan with. The CPU of an idle machine costs you little, but its memory isn't free for anything else.
+
+## How we measured
+
+Every number comes from one Mac mini with an M4 Pro, 12 CPU cores, and 24 GiB of memory. It ran macOS 27.0.1 (26A434) and OSMates 0.7.0, built from commit `ec5257ada`. A different Mac gives different numbers, and so may a later OSMates.
+
+The Mac was busy with other work at the time, so these aren't best cases. The load column shows how busy: it's the 1-minute load average while the samples were taken. Each number is the median, with the lowest and highest sample beside it.
+
+## Windows 11
+
+Windows 11 Pro 26H2 (26300.9457), with 4 CPUs, 8 GiB of memory, a 64 GiB disk, and 3D acceleration on. Each sample ran in a clone.
+
+| Measure | Median | Range | Samples | Load |
+|---|---|---|---|---|
+| Start to guest agent | 16.0 s | 14.5 to 36.1 s | 5 | 23 to 39 |
+| Start to desktop, signed in | 18.1 s | 16.4 to 38.1 s | 5 | 22 to 39 |
+| Clone to first command | 8.7 s | 8.4 to 10.5 s | 5 | 21 to 22 |
+| Mac memory while idle | 8.83 GiB | 8.83 to 9.02 GiB | 10 | 19 to 26 |
+| Mac CPU while idle | 15% of a core | 9% to 122% | 10 | 19 to 26 |
+
+The slowest start is always the first one of a new clone. `osmates vm sign-in` typed the password in these runs, because Windows signs in by itself only at its first start.
+
+Idle means 5 minutes after the start with nothing open, with a sample every 15 seconds. The memory is above 8 GiB because it includes the processes of OSMates that run the machine. The peaks in CPU are Windows' own work in the background.
+
+On the Mac's disk, the machine took 13.6 GB after Windows Setup, which OSMates 0.2.0 had run. It took 18.1 GB after its first start with OSMates 0.7.0, which installed newer drivers.
+
+### CPU and disk
+
+| Measure | Median | Range | Samples | Load |
+|---|---|---|---|---|
+| 7-Zip, 1 thread, in Windows | 8,614 MIPS | 8,140 to 8,996 MIPS | 5 | 16 to 22 |
+| 7-Zip, 1 thread, on the Mac | 10,303 MIPS | 10,169 to 10,568 MIPS | 5 | 13 to 18 |
+| 7-Zip, 4 threads, in Windows | 41,328 MIPS | 35,321 to 41,902 MIPS | 5 | 16 to 22 |
+| 7-Zip, 4 threads, on the Mac | 47,156 MIPS | 47,015 to 47,365 MIPS | 5 | 12 to 17 |
+| Disk, sequential read | 7,333 MB/s | 7,235 to 7,382 MB/s | 5 | 21 to 22 |
+| Disk, sequential write | 557 MB/s | 440 to 811 MB/s | 5 | 19 to 21 |
+| Disk, random read | 83,000 IOPS | 81,861 to 83,323 IOPS | 5 | 20 to 22 |
+| Disk, random write | 14,009 IOPS | 11,692 to 21,554 IOPS | 5 | 20 to 22 |
+
+The CPU numbers are the total rating of `7z b`, the benchmark in 7-Zip 26.06. Both sides ran a native Arm64 build, and the Mac ran its own before the machine started.
+
+The disk numbers come from fio 3.43 with direct I/O on a 4 GiB file, 10 seconds for each sample. The sequential jobs use 1 MiB blocks at queue depth 8. The random ones use 4 KiB blocks, in 4 jobs at queue depth 8. fio itself is an x64 program here, so Windows was emulating it.
+
+## A small Linux machine
+
+This is Debian 13 for Agents, the [template](/docs/templates#the-template-for-agents) that `osmates run` uses when you don't name a machine. It has 2 CPUs, 1 GiB of memory, an 8 GiB disk, and no display.
+
+| Measure | Median | Range | Samples | Load |
+|---|---|---|---|---|
+| Clone to first command | 3.8 s | 3.7 to 3.8 s | 5 | 19 |
+| Start to guest agent | 3.7 s | 3.6 to 4.4 s | 5 | 19 to 20 |
+| Mac memory while idle | 0.57 GiB | 0.57 to 0.57 GiB | 10 | 14 to 18 |
+| Mac CPU while idle | 2.3% of a core | 2.1% to 2.5% | 10 | 14 to 18 |
+
+"Clone to first command" is the wait you'd notice in a script. It covers `osmates vm clone`, `osmates vm start`, and `osmates vm exec` with `/bin/echo`, up to the program's output. In Windows, the program was `cmd.exe`.
+
+The very first clone is slower, because OSMates has to make the template. That one downloaded 287 MiB and took 83 seconds. The template takes 0.93 GB on the Mac's disk.
+
+## What the numbers count
+
+Mac memory is what Activity Monitor shows as **Memory** for the machine's processes, added up. The guest's memory is part of it. Mac CPU is the time those processes used, where 100% is one core. For a machine on Apple Virtualization, Apple's own process counts too.
+
+## Measure your own Mac
+
+The script behind these numbers is in the app's repository, and writes down each sample with its command, its time, and the load. To run it, you need to [build OSMates from source](/docs/build-from-source). [Benchmarks](https://github.com/osmates/osmates/blob/main/docs/development/guest-tests.md#benchmarks) has the steps.

@@ -1,0 +1,97 @@
+---
+title: Camera, microphone, and passkeys
+description: Use your Mac's camera, microphone, and speakers in a machine, and sign in to sites there with passkeys and Touch ID.
+---
+
+A new machine can't see or hear you. Its camera and microphone are off, and a clone starts with them off too, even if the original had them on. Turn on what you need, for example before a video call in Windows.
+
+An AI agent can't turn on either of them. And while one is using the machine, the camera shows black and the microphone is silent, even if you turned them on. Otherwise it could watch or listen to the room.
+
+## Turn on the camera
+
+This works in Windows, and in Linux on the OSMates engine. The machine gets a USB camera that shows what your Mac's camera sees.
+
+1. Select the machine, choose **Machine > Machine Settings**, and click **Devices**.
+2. Turn on **Camera**. It works while the machine runs.
+3. The first time an app in the machine uses it, macOS asks whether OSMates may use the camera. Click **Allow**.
+
+**Mac Camera** in the same pane picks which one. **Preferred by macOS** follows whatever macOS uses, which can be an iPhone nearby. In Terminal:
+
+```sh
+osmates vm set dev --camera --camera-device "FaceTime HD Camera"
+```
+
+You can always tell when the machine is watching. Your Mac's camera light is on, as for any app, and **Camera** in the window's toolbar turns green. It goes off about 2 seconds after the app stops. To turn the camera off in a hurry, use that same toolbar menu, or **I/O > Camera**.
+
+Apps in the machine get up to 1920 x 1080 at 30 frames a second. For a USB webcam's own resolution, or for a machine this doesn't work in, [attach the webcam itself](/docs/usb#use-a-webcam-microphone-or-bluetooth-adapter).
+
+### If the picture is black
+
+Check whether an AI agent is using the machine. If not, macOS is probably keeping OSMates from the camera. Open **System Settings > Privacy & Security > Camera** and turn on **OSMates**.
+
+## Turn on the microphone
+
+1. Select the machine, choose **Machine > Machine Settings**, and click **Sound**. The window's toolbar has a **Sound** menu with the same two switches.
+2. Turn on **Microphone**.
+3. If macOS asks for access, click **Allow**.
+
+Until you've allowed it, and whenever it's off, the guest records silence.
+
+On the OSMates engine, the switch works right away. On Apple Virtualization, which runs macOS and some Linux desktops, it waits for the next start, because Apple's sound device takes its settings when the machine starts. That goes for turning it off, too.
+
+:::caution
+On Apple Virtualization, a machine that's running or suspended with the microphone on keeps it after you turn the switch off. To cut it off, shut the machine down. For a suspended one, run `osmates vm stop dev --discard`, which throws away its saved memory.
+:::
+
+As long as such a machine hears your microphone, [no AI agent can control it](/docs/agent-control#if-an-agent-cant-take-control).
+
+## Mute a machine
+
+Machines play sound through your Mac's current output. To silence one, turn on **Mute** in **Sound**. It follows the same rule as the microphone: at once on the OSMates engine, at the next start on Apple Virtualization.
+
+Machines that an agent creates or clones start muted. To hear one, or to set both at once:
+
+```sh
+osmates vm set dev --no-mute --microphone
+```
+
+`osmates vm info dev` shows the settings, and what the machine is playing and recording right now.
+
+## Sign in with passkeys
+
+A security key keeps the passkeys you make in a machine, and asks for Touch ID or your Mac's password each time a site wants to use one. Like the camera, it's for Windows, and for Linux on the OSMates engine.
+
+1. Shut the machine down.
+2. In its settings, click **Devices** and turn on **Security Key**.
+3. Start the machine. The guest sees it as a USB security key.
+
+```sh
+osmates vm set dev --security-key
+```
+
+Now register a passkey on a site in the machine as you would with a hardware key. The machine's window comes forward and shows which site is asking, and for which account:
+
+1. Check the site. If you have several accounts there, choose one.
+2. Click **Create Passkey** or **Sign In**.
+3. Confirm with Touch ID or your password.
+
+If you didn't expect the question, click **Cancel**. It also goes away by itself after 30 seconds. Nobody else can answer it, neither an agent nor a program in the machine.
+
+There's one gap to know about. A login can be set up not to require a touch, and OSMates can't tell it from a harmless check, so it signs without asking. That applies to SSH keys made with `no-touch-required`, and to `pam_u2f` with `userpresence=0`.
+
+### Where the passkeys live
+
+The passkeys belong to this machine on this Mac, and there's no copy anywhere. That has consequences:
+
+- A copy of the machine on another Mac, or in a backup you restore there, can't use them.
+- A clone starts without the key. Turn it on there, and it gets a new, empty one.
+- Snapshots don't include them. When you revert, your passkeys stay as they are.
+- Deleting the machine deletes them.
+
+So keep another way to sign in to anything that matters. One key holds up to 500 passkeys. It has no PIN, because Touch ID or your password does that job.
+
+### Turn the key off
+
+Turning it off erases the passkeys for good, and you can't sign in with them anymore. Shut the machine down, turn off **Security Key** in **Devices**, and click **Turn Off and Erase**. In Terminal, `osmates vm set dev --no-security-key` does it.
+
+Resetting the security key in Windows or Linux erases them too, once you confirm it on your Mac.

@@ -1,0 +1,77 @@
+---
+title: Set up Linux with a password, language, or user-data
+description: Choose what a Linux machine's account, language, and keyboard are at its first boot, and run your own cloud-init file.
+---
+
+OSMates sets up each new Linux machine with your user name, your SSH keys, and your Mac's language and keyboard. For machines made from a cloud image or a disk image, it does that with cloud-init, which runs inside the machine at its first boot.
+
+You can change all of that when you create the machine, and add steps of your own. The password and language work for every Linux system that New Machine sets up for you. User-data needs cloud-init, so it doesn't work for Omarchy, Fedora Workstation, or any other system installed from an ISO.
+
+## Set a password
+
+Desktops always have a password. On a server it's optional, and you can do without one: SSH takes your keys only, and `sudo` doesn't ask. What it gets you is signing in at the console, and answering administrator prompts.
+
+In New Machine, click **Customize** and fill in **Password** and **Verify** under **Account**. In Terminal, put it in `$PASSWORD` and pipe it in. OSMates doesn't take a password as an option, where other programs on your Mac could read it:
+
+```sh
+printf '%s\n' "$PASSWORD" | osmates vm create dev --image debian-13 --password-stdin
+```
+
+OSMates sends the guest a hash and doesn't keep the password.
+
+For a machine you already have, connect with `osmates ssh dev` and set or change the password there:
+
+```sh
+sudo passwd "$USER"
+```
+
+A clone gets the password its original has, once the original has started at least one time. There's one catch: if the original was created without a password and you set one later, the account's password is locked in the clone. Run `sudo passwd -u "$USER"` in the clone to unlock it.
+
+## Choose the language and keyboard
+
+The machine takes the language, region, time zone, and keyboard layouts from your Mac. For something else, open **Customize** and look under **Language & Region**, or use the options in Terminal. This one is set up for Berlin:
+
+```sh
+osmates vm create dev --language de --region DE --time-zone Europe/Berlin --keyboard de
+```
+
+`--keyboard` takes up to 4 layouts, separated by commas, such as `fr` or `us(dvorak)`. Alt+Shift switches between them in the guest.
+
+Fedora's cloud image comes with English only. If you ask for another language there, it stays in English. [Fedora Server from its ISO](/docs/linux#install-from-a-server-iso) has them all.
+
+To see what the machine ended up with, run `osmates vm info dev`.
+
+## Run your own user-data
+
+User-data is a file that cloud-init reads at the first boot: a list of packages to install, files to write, or a script to run. This one installs nginx and writes a page for it:
+
+```yaml
+#cloud-config
+packages:
+  - nginx
+write_files:
+  - path: /var/www/html/index.html
+    content: Hello from OSMates
+```
+
+Save it as `setup.yaml`, and give it to a new machine:
+
+```sh
+osmates vm create dev --user-data setup.yaml --start
+```
+
+In New Machine, the same choice is under **Customize > Advanced**, beside **User Data**.
+
+The file can be cloud-config, a script, or a MIME document that combines several, plain or compressed with gzip, up to 1 MiB. The [cloud-init documentation](https://docs.cloud-init.io/en/latest/reference/examples.html) has examples of what to put in it.
+
+It runs once. Changing the file later does nothing to a machine that has already booted, and a clone doesn't run it again.
+
+### When yours and ours overlap
+
+Your file runs together with OSMates' own setup. Where both set the same thing, yours wins, and lists such as packages are joined. That's what you want for a `timezone` or `locale`. A few keys can break the machine's connection to OSMates, though:
+
+- **`users`** should be a list. Written as a string or a map, it replaces the account OSMates makes, and `osmates ssh` has nothing to sign in to.
+- **`cloud_init_modules`** and its siblings turn parts of cloud-init off. Without its users or per-boot scripts, you can lose the account or the guest agent.
+- **`hostname`** does nothing by itself on Fedora. Set `fqdn` too, or add `prefer_fqdn_over_hostname: false`.
+
+If a machine comes up without its guest agent after you added user-data, look for one of the first two before anything else.

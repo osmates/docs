@@ -1,0 +1,129 @@
+---
+title: JSON output, exit codes, and schemas
+description: What a script can rely on when it calls osmates, from exit statuses and error objects to published schemas.
+---
+
+This page is for scripts and programs that call `osmates`. Three habits make them last: add `--json`, check the exit status first, and ignore fields you don't know.
+
+The text `osmates` prints without `--json` is for people. It can change in any release, so don't parse it.
+
+## Read the output
+
+```sh
+osmates vm info dev --json
+```
+
+The JSON is on standard output. Messages and failures go to standard error, so you can pipe the output safely.
+
+Most commands print one JSON value, with sorted keys and dates in ISO 8601. `vm events --json` and `audit show --json` print JSON Lines instead, one object on each line, because you read those as they grow.
+
+With some options, a command prints something other than its usual result:
+
+| Command | Output |
+|---|---|
+| `vm exec --detach --json` | The job it started |
+| `vm import --check --json` | What the import would bring in |
+| `diagnostics --list --json` | What the archive would hold |
+
+## Read the JSON shapes
+
+Commands and MCP tools use the same shapes. The two that surprise people are durations, which are in milliseconds, and choices that carry a value, which are objects and not strings.
+
+| What | Shape |
+|---|---|
+| Keys | camelCase, such as `diskSize` and `frameId`. The arguments of MCP tools have names of their own, such as `frame_id` |
+| A choice | A string, such as `"running"` |
+| A choice with values | An object with one key, its name, such as `{"volumeFull": {"path": "/Volumes/Work"}}` |
+| Durations, such as `elapsed` | Whole milliseconds |
+| A message | One string. Commands escape the guest's words in it, and MCP tools mark them with `<guest-data>` |
+| A failure inside a result, such as a job's `failure` | The same fields as the error object below |
+| `configuration` in `vm info` | The machine's settings, without the records OSMates keeps for itself |
+
+Text from a guest can contain anything, so control characters and invisible ones are written as `\u` escapes. That includes U+2028 and U+2029, which some readers, such as Python's `str.splitlines`, take for the end of a line.
+
+## Read the exit status
+
+For most scripts, 0 or not 0 is enough. The other values tell you whether trying again makes sense: 75 may work later, while 64 and 65 won't until you change something.
+
+| Status | Meaning |
+|---|---|
+| `0` | The command succeeded |
+| `1` | The command failed |
+| `64` | The command line was wrong, and nothing ran |
+| `65` | The input was wrong, such as an ISO that isn't Windows for Arm |
+| `75` | The same command may work later, such as a third macOS machine started without `--queue` |
+| `130` | Control-C canceled the work |
+
+Some commands check something, and exit with 1 when the check fails. They still print their result first, so read it: `vm resize`, `vm sign-in`, `vm copy`, `vm wait`, `audit verify`, and `recordings export`.
+
+### Statuses from a program
+
+`vm exec` and `osmates run` pass on the status of the program they ran, with these exceptions:
+
+| Status | Meaning |
+|---|---|
+| `1` | The program's status was outside 0 to 255 |
+| `124` | The program ran out of time |
+| `125` | OSMates couldn't run the program or finish the run |
+| `128` plus the signal number | A signal ended the program |
+
+A program can return 1, 124, or 125 itself, and the shell can't tell you which it was. With `vm exec --json`, it's clear: the command exits with 0 once the program ends, whatever its status, and `exitCode` holds that status in full. That matters most in Windows, where statuses above 255 are normal.
+
+`osmates ssh` exits as `ssh` does.
+
+## Handle an error
+
+With `--json`, a command that fails prints nothing on standard output. The last line of standard error is an `error` object:
+
+| Field | Use |
+|---|---|
+| `code` | Says which failure it is, such as `machineNotRunning`. Not every error has one |
+| `kind` | `failed`, `temporary`, or `wrongInput` |
+| `message` | Text to show a person |
+| `actions` | Steps that may fix it |
+
+Decide by `kind`. Try a `temporary` error again later, and change the input before you repeat a `wrongInput`. Use `code` when you want to handle one failure in a special way.
+
+Each action has a `purpose`, and either a `command` with `<placeholders>` or a `url`. If your program runs these commands by itself, look at `destructive` first. When it's true, the step deletes something, so ask a person.
+
+One case has no error object: when the command line itself is wrong, you get exit status 64 and a usage message in text, even with `--json`.
+
+For MCP, a failed call sets `isError`, and its structured content holds the same `error` object. Its `actions` are tool calls, which you can also run in Terminal with `osmates agent call <tool> '<arguments>'`.
+
+## Validate results with schemas
+
+Every output has a JSON Schema (2020-12), which you can use to generate types or check a result. The [API index](https://osmates.com/reference/api.json) lists them all, with every exit status and error code.
+
+They're under `https://osmates.com/schemas/0/`, and the paths follow the commands:
+
+| What you need | Path |
+|---|---|
+| A command's output | `cli/vm/info.json` |
+| A command's other output | `cli/vm/exec.detach.json` |
+| A command error | `cli/error.json` |
+| An MCP tool's arguments | `mcp/tools/vm_exec/input.json` |
+| An MCP tool's result | `mcp/tools/vm_exec/output.json` |
+| An MCP error | `mcp/error.json` |
+| A line of the network access log | `files/egress-log.json` |
+| A line of an audit export | `files/audit-export.json` |
+| A Mac's report to its team | `files/team-mac-report.json` |
+| A trajectory's `entry.json` | `files/trajectory-entry.json` |
+| A line of a trajectory's `events.jsonl` | `files/trajectory-events.json` |
+| A trajectory export's `manifest.json` | `files/trajectory-manifest.json` |
+
+Each schema stands alone, and for JSON Lines it describes one line. Values are never `null`: a field without a value is left out. An MCP result with an image has no structured content, but its text holds the same information.
+
+## Check compatibility before you update
+
+OSMates isn't at 1.0.0 yet, and until then any release can change what's on this page. If a script matters to you, read the [release notes](https://github.com/osmates/osmates/releases) before you update. `osmates --version` says what you have.
+
+From 1.0.0, OSMates follows [Semantic Versioning](https://semver.org):
+
+- A change that breaks scripts needs a new major version. What it removes is marked deprecated at least one minor version earlier.
+- New commands, options, tools, and fields come in minor versions.
+- Patch versions don't change the API.
+- What a beta adds can still change before the release.
+
+Output can gain fields and values within a major version. Treat a value you don't know as unknown, and don't depend on the order of keys.
+
+The promise covers commands, options, JSON output, exit statuses, error objects, and MCP tools with their profiles, arguments, and structured results. It leaves out help text, everything printed without `--json`, messages on standard error, the text of tool results, and what's inside a diagnostics archive.

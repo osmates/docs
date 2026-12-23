@@ -1,0 +1,68 @@
+---
+title: Connect over HTTP on this Mac
+description: Give a script or MCP client on this Mac a token, and let it use OSMates at a local address.
+---
+
+An MCP client normally starts `osmates mcp` itself, and that's the easier way to [connect an AI agent](/docs/agents). Use HTTP for a script, a test harness, or a client that only takes a URL.
+
+It works for programs on this Mac only. Your machines and other computers can't connect. For Claude or ChatGPT on the web, see [Connect Claude or ChatGPT on the web](/docs/cloud-clients).
+
+## Turn it on
+
+1. Choose **OSMates > Settings**, then click **Remote**.
+2. Under **This Mac**, turn on **Serve MCP over HTTP on this Mac**.
+
+Or run `osmates remote set local on`.
+
+The address is `http://127.0.0.1:7330/mcp`. A client that insists on IPv6 can use `http://[::1]:7330/mcp`.
+
+## Make a token
+
+Each client needs a token. Make one for each, so you can tell them apart and cut one off without the others:
+
+1. Under **Tokens** in the same settings, click **New Token**.
+2. Name it after the client.
+3. Under **Tools**, choose a [profile](/docs/agents#pick-a-profile). Operator is the default.
+4. If you know when you'll be done with it, turn on **Expires** and set the days.
+5. Click **Make Token**, then **Copy Token**.
+
+Copy it now, because OSMates doesn't keep the token and can't show it again. In Terminal, it's printed once:
+
+```sh
+osmates remote token create ci --profile operator --days 30
+```
+
+Treat it like a password. OSMates can't tell who's using it, so any program that reads it from your client's settings counts as that client.
+
+## Connect a client
+
+The client needs the address, and the token in an `Authorization` header. In a JSON configuration, that's often:
+
+```json
+{
+  "mcpServers": {
+    "osmates": {
+      "type": "http",
+      "url": "http://127.0.0.1:7330/mcp",
+      "headers": { "Authorization": "Bearer <token>" }
+    }
+  }
+}
+```
+
+The first time it wants to use a machine, OSMates asks you on this Mac, as for any agent. If the script also runs when you're away, choose **24 hours** or **Always** when you answer.
+
+One thing it can't do is open files on your Mac, so it can't create a machine from an ISO or import one. Do that in the app, and let the script use the result.
+
+## Disconnect a client
+
+Revoke its token under **Tokens**, or in Terminal:
+
+```sh
+osmates remote connections
+osmates remote token revoke ci
+```
+
+Its session ends at once. Otherwise a session ends after 30 minutes without a request, or when the token expires.
+
+To disconnect everyone, turn **Serve MCP over HTTP on this Mac** off.

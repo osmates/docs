@@ -1,0 +1,61 @@
+---
+title: List machines in your MDM inventory
+description: A script for your MDM that collects which machines each Mac has, with their systems and states.
+---
+
+Your MDM knows which Macs you have, but not which machines run on them. This script adds that. It asks OSMates on each Mac and prints a line per machine, such as `dev: linux ubuntu-26.04, stopped`, and your MDM keeps the result with the rest of its inventory.
+
+It works in every edition, and nothing goes to our servers.
+
+## Add the script
+
+In your MDM, add a script that runs as root with each inventory update, and store its output in a custom inventory field. What this is called depends on the MDM. Assign it to the Macs that have OSMates.
+
+```sh
+#!/bin/zsh
+osmates=/Applications/OSMates.app/Contents/Helpers/osmates
+user=$(/usr/bin/stat -f %Su /dev/console)
+if [[ ! -x $osmates ]]; then echo "OSMates isn't installed"; exit 0; fi
+if [[ $user == root || $user == loginwindow ]]; then echo "Nobody is logged in"; exit 0; fi
+uid=$(/usr/bin/id -u "$user")
+if ! json=$(/bin/launchctl asuser "$uid" /usr/bin/sudo -H -u "$user" "$osmates" vm list --json 2>/dev/null); then
+  echo "OSMates didn't answer for $user"
+  exit 0
+fi
+/usr/bin/jq -r '
+  if (.machines | length) == 0 then "No machines" else
+    .machines[] | select(.configuration) | .configuration as $c
+    | "\($c.name): \($c.operatingSystem) \($c.macOS.version // $c.source.build // $c.source.image // "unknown"), \(.status.state)"
+  end' <<< "$json"
+```
+
+Machines belong to a person's account and not to the Mac, which is why the script looks up who's logged in and runs the command as them. So it sees only the machines of the person at the screen. Another account's machines on the same Mac don't show, and with nobody logged in there's nothing to read.
+
+## Collect other fields
+
+The command behind the script, `osmates vm list --json`, knows much more about each machine. To collect it, change the last part of the script. Some fields to choose from:
+
+| Field | What it holds |
+|---|---|
+| `status.name` | The machine's name |
+| `status.state` | `running`, `stopped`, `suspended`, `paused`, `starting`, `stopping`, `failed`, or `offline` |
+| `configuration.operatingSystem` | `linux`, `macOS`, `windows`, or `freeBSD` |
+| `configuration.source.image` | The image it was made from, such as `ubuntu-26.04` |
+| `configuration.source.build` | The build of the macOS or Windows it was installed from |
+| `configuration.macOS.version` | A macOS machine's version, as last seen by its guest agent |
+| `configuration.pulledFrom` | For a template from a registry, its `reference`, its `digest`, and the key in `signedBy` |
+| `configuration.egress.mode` | Network access: `open`, `allowlist`, or `blocked` |
+| `configuration.shares` | The shared folders |
+| `configuration.clipboard` | `off`, `to-guest`, `to-mac`, or `both` |
+| `configuration.preset` | `agent-sandbox` for an agent sandbox |
+| `configuration.cpuCount`, `memorySize`, `diskSize` | Processors, and the sizes in bytes |
+| `configuration.templateSince` | When it became a template |
+| `configuration.isEphemeral` | `true` for a temporary machine |
+
+The [schema](https://osmates.com/schemas/0/cli/vm/list.json) has all of them. Machine names, folder paths, and network rules are things people wrote themselves and may be personal, so collect only what you need.
+
+## If the script prints "OSMates didn't answer"
+
+Either the person hasn't opened OSMates since it was installed, or its background service is off. Ask them to open the app and [turn the service on](/docs/install#start-the-background-service).
+
+You can also [keep the service on](/docs/organization-policy#keep-the-background-service-on) with a profile, so that nobody turns it off.

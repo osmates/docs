@@ -1,0 +1,96 @@
+---
+title: Features and sizes by system
+description: Compare what Windows, Linux, macOS, and FreeBSD machines can do, and the CPUs, memory, and disk each one gets.
+---
+
+What a machine can do depends on its system, and on the engine that runs it. Use this page to look something up before you create a machine.
+
+## Which engine a system uses
+
+| System | Engine | Can you change it? |
+|---|---|---|
+| Windows, FreeBSD | OSMates | No |
+| macOS | Apple Virtualization | No |
+| Linux desktops, and Linux from an ISO | OSMates | Yes |
+| Debian, Ubuntu, and Fedora servers from the library | Apple Virtualization | Yes |
+| Server ISOs, disk images, Debian 13 for Agents, imported Linux machines | Apple Virtualization | No |
+
+So you have a choice only with Linux, and the default is right for most people. Two things usually decide it:
+
+- **You need [Rosetta](/docs/linux-use#run-x86_64-programs-with-rosetta)** to run x86_64 programs. Then it has to be Apple Virtualization.
+- **You need 3D on a Mac with macOS 26.** Then it has to be the OSMates engine. On macOS 27, both have it.
+
+Set **Engine** under **Customize** when you [create the machine](/docs/create-machine#in-the-app), or use `--engine` in Terminal. It can't be changed afterwards. [Two engines](/docs/concepts#two-engines) says why there are two.
+
+## Features by system
+
+"macOS 27" in this table means the version on your Mac. If you're choosing an engine for Linux, compare the two Linux columns. The rows from Rosetta to 3D acceleration are where they differ most.
+
+| Feature | Windows | Linux, OSMates engine | Linux, Apple Virtualization | macOS | FreeBSD |
+|---|---|---|---|---|---|
+| Rosetta for x86_64 programs | Not applicable | No | Yes, a setting | Not applicable | No |
+| Secure Boot | Always on | No | Yes, a setting, macOS 27 | Not applicable | No |
+| TPM 2.0 | Yes | No | No | No | No |
+| 3D acceleration | Direct3D and Vulkan, on by default | Yes, with a display | Yes, with a display, macOS 27 | Metal | No |
+| [Displays](/docs/displays) | 1 | Up to 4 | Up to 4 with 3D acceleration, macOS 27; otherwise 1 | 1 | 1 |
+| Suspend, and memory in snapshots | Yes, [3D restarts the GPU](/docs/windows-graphics#suspend-with-3d-on) | With 3D off | With 3D off | Yes | Yes |
+| Nested virtualization, M3 or later | Yes | Yes | Yes | No | No |
+| Shared folders | Yes | Yes | Yes | Yes | No |
+| Clipboard with your Mac | Text, images, and files | Plain text | Plain text | Text, images, and files | No |
+| Files dragged to or from the window | Yes | No | No | Yes | No |
+| Sound | Yes | Yes | Desktops | Yes | Yes |
+| Microphone switch takes effect | At once | At once | At the next start | At the next start | At once |
+| [Your Mac's camera](/docs/camera) | Yes | Yes | No | No | No |
+| [Security key](/docs/camera#sign-in-with-passkeys) | Yes | Yes | No | No | No |
+| [USB devices](/docs/usb), macOS 27 | 8 USB 3 and 8 others at once | 8 USB 3 and 8 others at once | With a display, or after a restart | Yes | 8 USB 3 and 8 others at once |
+| USB cameras, microphones, and Bluetooth adapters | Yes | Yes | Can be refused | Can be refused | Not tested |
+| Your Mac's battery | Yes | Yes | No | No | Yes |
+| Back and forward mouse buttons | Yes | Yes | No | No | Yes |
+| Processor Name setting | Yes | Yes | No | No | Yes |
+| Keys at the boot menu with 3D on | Yes | Yes | No | Not applicable | Not applicable |
+| Network activity with Open access | Shown | Shown | Not shown | Not shown | Shown |
+| [Credentials](/docs/credentials) with Open access | Yes | Yes | No | No | No credentials |
+| Viewed from another Mac or a browser | Yes | Yes, Wayland too | Yes, Wayland once you [allow it](/docs/remote#let-a-wayland-desktop-send-its-screen) | Yes | Yes |
+
+Whatever the system, a machine can't suspend or keep memory in a snapshot while a USB device from your Mac is attached. A Windows machine also can't while it's on its basic display.
+
+A few smaller differences between the engines show up only in use:
+
+- **Keys.** The OSMates engine sends every key. Apple Virtualization without 3D acceleration sends only those an Apple keyboard has.
+- **Pointer.** Only on the OSMates engine can a machine's window capture the pointer, which some games need.
+- **Discs.** On the OSMates engine, you can insert and eject a disc at any time. On Apple Virtualization, that works in macOS machines, machines with a display, and machines that started with a disc.
+- **Network limits.** When you switch a running machine on Apple Virtualization from Open to Allowed Destinations Only, it has no network until it [restarts](/docs/egress#apply-a-network-change).
+
+## What each machine gets
+
+New Machine starts with the sizes in the second column, and they suit most uses. Memory is the one to think about, because a running machine can take all of what it's given: add up the machines you want to run at the same time, and leave a few GiB for your Mac. The disk matters less. It takes space on your Mac only as the machine fills it, and you can [grow it later](/docs/storage#grow-a-disk).
+
+You can go down to the last column, but not below it.
+
+| System | New machine gets | At least |
+|---|---|---|
+| Debian 13 (trixie) | 4 CPUs, 4 GiB memory, 32 GiB disk | 1 CPU, 512 MiB memory, 4 GiB disk |
+| Ubuntu 26.04 LTS | 4 CPUs, 4 GiB memory, 32 GiB disk | 1 CPU, 512 MiB memory, 4 GiB disk |
+| Fedora 44 Cloud | 4 CPUs, 4 GiB memory, 32 GiB disk | 1 CPU, 512 MiB memory, 5 GiB disk |
+| Ubuntu 26.04 LTS Desktop | 4 CPUs, 8 GiB memory, 64 GiB disk | 1 CPU, 4 GiB memory, 25 GiB disk |
+| Debian 13 Desktop | 4 CPUs, 4 GiB memory, 32 GiB disk | 1 CPU, 2 GiB memory, 16 GiB disk |
+| Debian 13 for Agents | 2 CPUs, 1 GiB memory, 8 GiB disk | 1 CPU, 512 MiB memory, 4 GiB disk |
+| Omarchy | 4 CPUs, 8 GiB memory, 64 GiB disk | 1 CPU, 4 GiB memory, 32 GiB disk |
+| Ubuntu Server 26.04 LTS (ISO) | 4 CPUs, 4 GiB memory, 32 GiB disk | 1 CPU, 2 GiB memory, 8 GiB disk |
+| Fedora Server 44 (ISO) | 4 CPUs, 4 GiB memory, 32 GiB disk | 1 CPU, 2 GiB memory, 8 GiB disk |
+| Fedora Workstation 44 (ISO) | 4 CPUs, 8 GiB memory, 64 GiB disk | 1 CPU, 4 GiB memory, 20 GiB disk |
+| CentOS Stream 10 (ISO) | 4 CPUs, 4 GiB memory, 32 GiB disk | 1 CPU, 2 GiB memory, 10 GiB disk |
+| openSUSE Leap 16.0 (ISO) | 4 CPUs, 4 GiB memory, 32 GiB disk | 1 CPU, 2 GiB memory, 16 GiB disk |
+| FreeBSD 15.1 | 4 CPUs, 4 GiB memory, 32 GiB disk | 1 CPU, 512 MiB memory, 7 GiB disk |
+| Linux from a Disk Image | 4 CPUs, 4 GiB memory, 32 GiB disk | 1 CPU, 512 MiB memory, 4 GiB disk |
+| Linux from an ISO | 4 CPUs, 8 GiB memory, 64 GiB disk | 1 CPU, 512 MiB memory, 4 GiB disk |
+| macOS | 4 CPUs, 8 GiB memory, 64 GiB disk | 2 CPUs, 4 GiB memory, 32 GiB disk |
+| macOS for Xcode | 4 CPUs, 8 GiB memory, 96 GiB disk | 2 CPUs, 8 GiB memory, 64 GiB disk |
+| Windows 11 for Arm | 4 CPUs, 8 GiB memory, 64 GiB disk | 2 CPUs, 4 GiB memory, 64 GiB disk |
+| Windows from Another App | 4 CPUs, 8 GiB memory, 64 GiB disk | 2 CPUs, 4 GiB memory, 4 GiB disk |
+| Linux from Another App | 4 CPUs, 4 GiB memory, 32 GiB disk | 1 CPU, 512 MiB memory, 4 GiB disk |
+| macOS from Another App | 4 CPUs, 8 GiB memory, 64 GiB disk | 2 CPUs, 4 GiB memory, 4 GiB disk |
+
+Some things raise these limits. A macOS restore image can ask for more, and a Linux disk has to be at least as large as the image it's made from. In the other direction, a machine can't have more CPUs or memory than your Mac.
+
+For the list that matches your version of OSMates, run `osmates vm images`. For how much of this a running machine really uses, see [Performance measurements](/docs/performance).

@@ -1,0 +1,106 @@
+---
+title: Take and revert snapshots
+description: Take a snapshot before something risky, and go back to it if it goes wrong.
+---
+
+import Screenshot from "../../components/Screenshot.astro";
+
+A snapshot keeps a machine as it is now, so you can try something risky and go back if it goes wrong.
+
+Take one before you install something you're unsure of, change system settings, or let a script loose on the machine. When it goes well, delete the snapshot. When it doesn't, revert.
+
+## Take and revert snapshots
+
+Select the machine and choose **Machine > Take Snapshot**. Give it a name you'll recognize later, such as "before driver update", then click **Take Snapshot**.
+
+A snapshot always holds the disk. Select **Include memory** if you also want the running state back. That takes longer: a running machine pauses for a moment either way, and for about half a second more for each GiB of memory it saves. If all you need is a safe point to return to, the disk is enough.
+
+To go back:
+
+1. Choose **View > Snapshots** and select the snapshot.
+2. Click **Revert** on its row or in the inspector, then click **Revert** again to confirm.
+
+Everything since the snapshot is gone from the machine, but not for good. OSMates saves the current state before it reverts, and if you picked the wrong snapshot, you can revert again. (You can turn this off with **Before Reverting** in **Snapshots** settings. We'd leave it on.)
+
+Let file copies finish before you revert a running machine. It's turned off without a shutdown, and anything it was still writing to a shared folder is lost.
+
+The same two steps in Terminal, with memory included:
+
+```sh
+osmates snapshot create dev --name clean --memory
+osmates snapshot revert dev clean
+```
+
+## Find, keep, and delete snapshots
+
+**View > Snapshots** shows each snapshot with a picture of the machine's screen, when it was taken, what took it, and what it holds besides the disk. If the names don't tell you enough, select one and press Space to see its screen in Quick Look. **Sort** in the toolbar changes the order.
+
+<Screenshot name="snapshots" alt="The Snapshots view of a Windows machine with three snapshots. The one taken before Claude Code's session is selected and shows its Revert button." />
+
+OSMates deletes old automatic snapshots to make room for new ones. If one of them turns out to matter, Control-click it and choose **Keep**, or turn on **Keep** in the inspector. A pin then marks it, and it stays until you delete it yourself.
+
+Press Return to rename the selected snapshot, Command-C to copy its name, or Delete to delete it.
+
+Deleting a snapshot frees less space than its row suggests, because the size there includes blocks the machine's disk still uses. For the real number, look at Deleting It Frees in the inspector. You'll see it again when you confirm, and `osmates snapshot list dev` prints it too.
+
+## Schedule automatic snapshots
+
+If you'd rather not have to remember, let OSMates take them while the machine runs:
+
+1. In the Snapshots view, click **Automatic Snapshots**. Machine Settings opens at **Snapshots**.
+2. Set **While Running** to **Every Hour** or **Every Day**.
+3. Set how many to **Keep**. The default is 5.
+4. Turn on **Include Memory** if you want the running programs back too. On a machine with 3D acceleration, automatic snapshots hold only the disk whatever you choose.
+
+A scheduled snapshot can come up to 30 minutes late when your Mac is hot or low on memory.
+
+You'll also find snapshots you didn't ask for. OSMates takes one before a revert, an update, or new Windows drivers, because any of those can leave the machine worse off. It takes another when an AI agent starts a session. These kinds are counted separately, so a busy agent can't push out the snapshot from before an update:
+
+| Snapshot | How many stay |
+|---|---|
+| Taken by you, or marked **Keep** | All of them |
+| Scheduled, asked for by an agent, or asked for by a program in the machine | The newest of each kind, up to your **Keep** number |
+| Before a revert, an update, or Windows drivers | The newest of each kind, up to your **Keep** number |
+| A [roaming machine's](/docs/roaming#send-checkpoints) checkpoints, sent or received | The newest of each kind, up to your **Keep** number |
+| At the start of an agent session | The newest 3 |
+
+## Go back to an earlier version
+
+A new version of OSMates can, in the worst case, break a machine that used to work. So before a machine first starts on a new version, OSMates saves a snapshot named `Before OSMates <version>`. If it can't save one, it doesn't start the machine.
+
+If the machine misbehaves after the update, revert to that snapshot. If you want the older OSMates back as well, follow [Go back to an earlier version](/docs/update#go-back-to-an-earlier-version), and replace the app before you revert. In the other order, the reverted machine starts on the new version again.
+
+## If a snapshot won't work
+
+Check the disk space first. A snapshot needs 6 GiB free on the volume that holds the machine. For a Windows snapshot with memory, you also need free space for the machine's memory plus 1 GiB.
+
+If the snapshot works but its memory is missing, look for one of these:
+
+- A [USB device](/docs/usb) from your Mac is attached. Detach it and try again.
+- It's a Linux machine with 3D acceleration on.
+- It's a Linux machine with a display on Apple Virtualization, and its kernel has no driver for the USB controller. See [Linux machine can't suspend or keep memory in a snapshot](/docs/known-issues#linux-machine-cant-suspend-or-keep-memory-in-a-snapshot).
+
+Windows with 3D acceleration on can save its memory, but it [restarts its GPU](/docs/windows-graphics#suspend-with-3d-on) to do so, and that's disruptive enough to read about first.
+
+A running Windows machine with a fragmented disk can stall while the snapshot is taken. [Windows stalls around snapshots](/docs/known-issues#windows-stalls-around-snapshots) says what to do about it.
+
+Temporary machines can't have snapshots at all.
+
+## Let programs in a machine save and restore it
+
+A test script inside the machine can ask for its own snapshot, make a mess, and revert when it's done. This is off until you allow it:
+
+1. Choose **Machine > Machine Settings**, then click **Agents**.
+2. Turn on **Programs in This Machine May Ask for Snapshots, Reverts and Restarts**.
+
+The program then runs `osmates-agent host` as root, or from an administrator command prompt on Windows. On Linux:
+
+```sh
+sudo osmates-agent host snapshot --name before-tests
+sudo osmates-agent host revert before-tests
+sudo osmates-agent host restart
+```
+
+A program can revert only to snapshots taken from inside the machine, never to the ones you took. To see what it asked for, open **Activity** and set **From** to **Everyone**.
+
+For a script, the exit status is 0 when the request is done and 1 when it's refused. It's 3 when the machine was reverted while the command waited.

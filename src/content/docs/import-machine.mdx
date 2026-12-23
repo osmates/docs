@@ -1,0 +1,149 @@
+---
+title: Import a machine from another app
+description: Bring a Windows, Linux, or macOS machine to OSMates, and prepare it so that it starts the first time.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+
+You don't have to reinstall to move to OSMates. It makes its own copy of a machine you have in another app and leaves the original as it is, so you can go back to it if something doesn't work out.
+
+The original has to be shut down, not suspended. For Windows and Linux, there's also some preparation to do inside the machine first, because its virtual hardware is about to change.
+
+## Check that it can come across
+
+Windows and Linux machines have to be Arm64. OSMates refuses an x86_64 disk, since your Mac's processor can't run it.
+
+| System | What OSMates reads |
+|---|---|
+| Windows | A folder with a VMX file and VMDK disks, a `.hdd` folder, or a bundle with a `config.plist` and qcow2 or RAW disks |
+| Linux | The same, bundles with ASIF disks, and a single RAW, qcow2, or VMDK disk |
+| macOS | A machine from another app that uses Apple Virtualization: a folder with `HardwareModel`, `MachineIdentifier`, `AuxiliaryStorage`, and `Disk.img`, or a bundle with a `config.plist` |
+
+If the other app keeps snapshots as layers over the disk, merge them there. If it encrypts the disk, decrypt it there. To ask OSMates about a particular machine without changing anything, run:
+
+```sh
+osmates vm import --check ~/Machines/Windows-11
+```
+
+Make sure yourself that the machine is off. OSMates can't tell [in every case](/docs/known-issues#import-doesnt-detect-a-running-machine), and a disk that's copied while in use can be damaged.
+
+## Move Windows from another app
+
+### Prepare Windows
+
+Do this in the original app. It installs the guest agent and gets Windows ready to start from a different disk controller. Without it, some machines stop with an error at their first start.
+
+<Steps>
+
+1. In OSMates, choose **File > New Machine**, select **From Another App**, and click **Save Preparation Disc**.
+2. In the original app, start Windows and uninstall that app's own guest tools.
+3. Attach the disc you saved. In Windows, open the **OSMATES** drive and run **Prepare for OSMates**.
+4. Let Windows shut down, and don't start it there again.
+
+</Steps>
+
+The tool also turns off hibernation and suspends BitLocker for one start, which is why the next start should be the one in OSMates. Before it shuts down, it shows the machine's system UUID and copies it. If the machine is a `.hdd` folder, keep that UUID, because the folder doesn't contain it.
+
+In Terminal, `osmates vm import --preparation-disc ~/Desktop/OSMates.iso` saves the same disc.
+
+If the account signs in only with Windows Hello, give it a password before you leave. Windows Hello depends on the TPM, which doesn't come along.
+
+### Import Windows
+
+1. Choose **File > Open** and select the machine, or drag it to the library.
+2. Read what comes across and what stays behind.
+3. If you want OSMates to sign in for you, click **Customize** and enter the account's password under **Account**. For a `.hdd` folder, also paste the system UUID under **Identity**.
+4. Click **Import**, then start the machine.
+
+Or in Terminal, with the password in `$PASSWORD`:
+
+```sh
+printf '%s\n' "$PASSWORD" | osmates vm import ~/Machines/Windows-11 --name "Windows 11" --password-stdin
+```
+
+Windows sees new hardware, so it may ask you to [activate it again](/docs/windows#activate-windows). The machine also has a new TPM, so set up Windows Hello, passkeys, and any work or school keys again.
+
+The machine keeps its system UUID. If you import it a second time while the first copy is still in the library, choose **New Identity**, or add `--new-identity`.
+
+### If you didn't prepare it
+
+What to do depends on where it stops:
+
+- **It shows the OSMATES disc at each start.** The guest agent is missing. Sign in, open the disc, and run **Install OSMates**. If Smart App Control blocks it, see [Smart App Control](/docs/guest-agent#check-smart-app-control).
+- **It stops at BitLocker recovery.** Enter the 48-digit key from [aka.ms/myrecoverykey](https://aka.ms/myrecoverykey).
+- **It stops with `0x7B`.** Windows ran from a SATA disk and doesn't load the driver for the new one. Go back to the original, prepare it, and import it again.
+
+## Move Linux from another app
+
+### Prepare Linux
+
+The first two steps make sure the disk can start on other hardware. Do all of this in the machine, while it's still in the original app.
+
+1. Check that the boot loader is where any firmware finds it, at `EFI/BOOT/BOOTAA64.EFI` on the EFI partition. Older Debian and custom installs can lack it. This adds it:
+
+   ```sh
+   sudo grub-install --force-extra-removable
+   ```
+
+2. If the initramfs was built for the old hardware only, rebuild it with the virtio drivers. On Fedora:
+
+   ```sh
+   sudo dracut -f --regenerate-all --no-hostonly
+   ```
+
+3. [Save the preparation disc](#prepare-windows), attach it, and install the guest agent as root:
+
+   ```sh
+   d=$(findfs LABEL=OSMATES) && mount -t iso9660 -o ro "$d" /mnt && sh /mnt/osmates-install
+   umount /mnt
+   ```
+
+4. Shut the machine down.
+
+### Import Linux
+
+Choose **File > Open** and select the machine's folder or its disk, then click **Import**. In Terminal, `--user` says which account OSMates should use. Without it, OSMates takes the first account that signs in to the desktop.
+
+```sh
+osmates vm import ~/Machines/Debian --user alex
+osmates vm start debian --wait agent
+```
+
+The machine keeps its accounts, SSH host keys, and network settings. If those settings name the old network card, it can start without a network. `osmates vm info` tells you when that's the case, and [Imported Linux machine has no network](/docs/known-issues#imported-linux-machine-has-no-network) has the commands to fix it.
+
+It also keeps its MAC address, unless another machine in your library has the same one or you choose **New Identity**.
+
+A disk on its own doesn't say how many CPUs or how much memory its machine had, so set them under **Customize** or with `--cpus` and `--memory`. If you'd rather have a new machine with that disk, set up with your account by cloud-init, click **Use as Disk Image** in the import form.
+
+### Convert a single ASIF disk
+
+An ASIF disk without its machine's settings doesn't say which system it holds, so OSMates asks you to convert it to RAW first:
+
+```sh
+diskutil image create from --format RAW ~/Machines/disk.asif ~/Machines/debian.img
+osmates vm import ~/Machines/debian.img --cpus 4 --memory 4G --user alex
+```
+
+## Move macOS from another app
+
+There's nothing to prepare. If the machine is suspended, resume it, and then shut it down.
+
+1. Choose **File > Open**, select the machine's folder, and click **Import**. OSMates checks first that your Mac supports the machine's hardware model.
+2. Start the machine and sign in.
+3. In the machine, open **My Shared Files** and install **OSMates Agent.pkg**. macOS 12 needs [another way to get it](/docs/macos#set-up-macos-yourself).
+
+To let OSMates sign in for you later, give it the account's password as you import:
+
+```sh
+printf '%s\n' "$PASSWORD" | osmates vm import ~/Machines/VM.bundle --password-stdin --user alex
+```
+
+The machine keeps its identifier, which its iCloud sign-in depends on. Run either the original or the copy, not both: a second copy that starts while the first is running gets [a new identity](/docs/macos#use-icloud).
+
+## What the import changes
+
+The disk keeps its size. CPUs and memory stay as they were, up to what your Mac has. There's one exception: a macOS machine with fewer than 4 CPUs gets 4, because [web pages stay blank](/docs/known-issues#web-pages-stay-blank-in-macos-27) in macOS 27 with less. To keep fewer anyway, set them under **Customize** or with `--cpus`.
+
+Additional disks come along, up to 15. Turn off **Bring Its Other Disks** under **Customize**, or add `--without-other-disks`, to leave them. In Linux, SATA, SCSI, and IDE disks become virtio disks, so a device such as `/dev/sda` turns into `/dev/vda`. NVMe disks stay NVMe.
+
+The name comes from the other app, and the host name from that name. Change them with `--name` and `--host-name`. The [`vm import` reference](/docs/cli/vm/import) lists every option.

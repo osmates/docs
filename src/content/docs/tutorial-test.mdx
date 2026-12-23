@@ -1,0 +1,168 @@
+---
+title: "Tutorial: test a project on Windows, Linux, and macOS"
+description: Run the same tests on three systems with one command, find the one that fails, and fix it.
+---
+
+import { CardGrid, LinkCard, Steps } from "@astrojs/starlight/components";
+
+Your tests pass on your Mac. In this tutorial you find out whether they pass on Windows and Linux too, with one command that you can run again after every change.
+
+You make one machine per system and turn each into a template. From then on, every test run gets fresh copies that are deleted afterwards. The example is a tiny Node.js project with a bug that only shows on one of the systems. You can use your own project instead, once you've seen how it works.
+
+You need:
+
+- [The command line](/docs/install#add-the-command-line).
+- [OSMates Pro](/docs/editions#what-pro-adds) for the last part, where all systems run at once. Everything before it works in Free.
+- Microsoft's [Windows 11 ISO for Arm64](https://www.microsoft.com/software-download/windows11arm64), if you want Windows in the test.
+
+Most of the time goes into downloading and installing Windows and macOS, and you do that once. If you'd rather start small, leave one out. The commands work the same with two machines.
+
+## 1. Make the project
+
+In an empty folder, make a folder named `paths-demo` with two files. The first, `config.js`, says where the project keeps its settings:
+
+```js
+const path = require("node:path");
+
+exports.configFile = (folder) => path.join(folder, "app.json");
+```
+
+The second, `config.test.js`, tests it:
+
+```js
+const assert = require("node:assert");
+const test = require("node:test");
+const { configFile } = require("./config.js");
+
+test("finds the config file", () => {
+  assert.strictEqual(configFile("config"), "config/app.json");
+});
+```
+
+If you have Node.js on your Mac, run `node --test paths-demo/config.test.js`. It passes.
+
+## 2. Set up Linux
+
+Create a Debian machine, install Node.js in it, and check that it's there:
+
+```sh
+osmates vm create linux-test
+osmates vm start linux-test --no-window --wait agent
+osmates vm exec linux-test -- sh -c 'apt-get update && apt-get install -y nodejs'
+osmates vm exec linux-test -- node --version
+```
+
+Now shut it down and make it a template:
+
+```sh
+osmates vm stop linux-test
+osmates template make linux-test
+```
+
+`vm stop` returns before the machine is off. If the second command is refused because the machine still runs, wait a few seconds and repeat it.
+
+A template never starts again, so it can't drift. Every test starts from exactly this disk.
+
+## 3. Try one test
+
+Before you set up the slow systems, see what a single run does:
+
+```sh
+osmates run linux-test --copy-in ./paths-demo:/tmp/paths-demo --workdir /tmp/paths-demo -- node --test
+```
+
+OSMates clones the template, copies the project in, runs the tests, and deletes the clone. The test passes here too. Linux writes paths the way macOS does.
+
+## 4. Set up Windows and macOS
+
+<Steps>
+
+1. In the app, choose **File > New Machine** and create a Windows 11 machine named `windows-test` from the ISO. Setup takes about 20 minutes and runs by itself.
+
+2. Create a macOS machine named `macos-test` the same way. It downloads macOS from Apple, about 25 GB.
+
+3. In each machine, open a browser, go to [nodejs.org](https://nodejs.org/en/download), and install Node.js. In Windows, take the installer for ARM64.
+
+4. Shut both machines down in their windows.
+
+5. Select each one in the library and choose **Machine > Make Template**.
+
+</Steps>
+
+On a Mac with macOS 26, you go through [Setup Assistant](/docs/macos#set-up-macos-yourself) in the macOS machine yourself, and install the guest agent. OSMates needs the agent to run your tests.
+
+## 5. Write the test scripts
+
+The matrix copies a script into each machine and runs it. Windows can't run a shell script, so you write two, next to the `paths-demo` folder and not in it.
+
+`test.sh` is for Linux and macOS:
+
+```sh
+cd paths-demo
+node --test --test-reporter=spec --test-reporter-destination=stdout \
+    --test-reporter=tap --test-reporter-destination=../results.tap
+```
+
+`test.ps1` is for Windows:
+
+```powershell
+Set-Location paths-demo
+node --test --test-reporter=spec --test-reporter-destination=stdout `
+    --test-reporter=tap --test-reporter-destination=../results.tap
+exit $LASTEXITCODE
+```
+
+The options make Node.js print its results and also write them to a file, which you'll get back. The last line of `test.ps1` passes on Node's exit status. A script that exits with 0 counts as passed, so without that line a failed test might go unnoticed.
+
+## 6. Run all three
+
+```sh
+osmates matrix linux-test windows-test macos-test \
+    --script test.sh --script test.ps1 \
+    --copy-in ./paths-demo --copy-out results.tap --to first-run
+```
+
+Each system gets a clone, and a line in Terminal says what each one is doing. How many run at the same time depends on your Mac's memory. These three take 20 GiB together, so on a 16 GB Mac they take turns.
+
+At the end you see that Linux and macOS passed and Windows failed.
+
+## 7. Find out why
+
+Everything about the run is in the `first-run` folder. Look at what Windows printed:
+
+```sh
+open first-run/windows-test/stdout.txt
+```
+
+The test expected `config/app.json` and got `config\app.json`. Windows separates folders with a backslash. The code is right, since `path.join` is meant to do that, and the test is wrong. It assumed every system is like your Mac.
+
+The file you asked for with `--copy-out` is there as well, in `first-run/windows-test/artifacts`. In your own project, that could be a coverage report or the program you built.
+
+## 8. Fix it and run again
+
+In `config.test.js`, let Node.js write the expected path too. Add a line at the top:
+
+```js
+const path = require("node:path");
+```
+
+Then change the check:
+
+```js
+assert.strictEqual(configFile("config"), path.join("config", "app.json"));
+```
+
+Run the matrix again with `--to second-run`. All three pass, and the command exits with 0.
+
+You didn't have to clean anything up in between. The machines from the first run are gone, and the second run started from the same templates.
+
+## Use it for your own project
+
+Install what your project needs before you make the templates, because whatever a script installs has to be installed again in every run. When you need a newer version of something, [turn the template back into a machine](/docs/templates#change-or-delete-a-template), update it, and make it a template again.
+
+<CardGrid>
+  <LinkCard title="Run tests on several systems" description="Options, reports, and what runs at the same time." href="/docs/matrix" />
+  <LinkCard title="Run one command" description="Throwaway machines without Pro." href="/docs/run" />
+  <LinkCard title="Test in CI" description="GitHub Actions and GitLab jobs in clean machines on your Mac." href="/docs/ci-runners" />
+  <LinkCard title="Test iPhone apps" description="A macOS machine with Xcode and the iOS Simulator." href="/docs/macos-xcode" />
+</CardGrid>

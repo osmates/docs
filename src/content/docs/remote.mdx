@@ -1,0 +1,89 @@
+---
+title: Use another Mac's machines
+description: Pair two Macs, then open one Mac's machines in a window on the other.
+---
+
+Your machines can live on a Mac mini in the corner while you use them from a laptop. Pair the two Macs once, and the mini's machines show up in the laptop's library.
+
+Both Macs need OSMates, and they have to reach each other: on the same network, or over a VPN you already use. Nothing goes through a server of ours. If the other device is a phone, or a computer without OSMates, [use a browser](/docs/tailnet) instead.
+
+## Pair your Macs
+
+Start on the Mac that has the machines:
+
+1. Choose **OSMates > Settings**, then click **Remote**.
+2. Under **This Network**, turn on **Let your other Macs connect**.
+3. Under **Paired Macs**, click **Pair a Mac**. It now waits five minutes for the other one.
+
+Then, on the Mac you want to use them from:
+
+1. In **Remote** settings, click **Connect to a Mac**.
+2. Choose the first Mac, or enter its address, such as `studio.local`, and click **Connect**. A six-digit code appears.
+3. Type that code on the first Mac and click **Pair**.
+4. When the first Mac says that it's paired, click **It Did** on this one. If it doesn't say so, don't click it, because you may be talking to something else.
+
+macOS asks both Macs whether OSMates may find devices on the local network. Allow it, or they won't see each other. A Mac you only reach over a VPN isn't listed, but [its address works](/docs/known-issues#mac-isnt-found-when-pairing).
+
+If the Mac with the machines has no screen, do its part over ssh:
+
+```sh
+osmates remote set network on
+osmates remote pair
+```
+
+The other Mac's part is `osmates remote pair --to studio.local`.
+
+## Open a machine
+
+Select the other Mac under **Remote Macs** in the library's sidebar and click **Open** beside a machine. It opens in a window here. If it's off or suspended, click **Start** or **Resume** in that window.
+
+Click in the window to type in the machine, and press Control-Option to get your keyboard back.
+
+You can do most of what you'd do at the other Mac: start, suspend, and shut down machines, sign in to them, and answer questions from the AI agents there, which appear on both Macs. When an agent is using the machine, you can [take control](/docs/agent-control). You can't force a machine to stop, or use installation files from here. For those, go to the other Mac.
+
+The other Mac records what you do in its activity, under this Mac's name.
+
+Your agents can use the other Mac's machines too. See [Drive another Mac's machines](/docs/agents#drive-another-macs-machines).
+
+## Allow the screen inside a machine
+
+Windows and most Linux machines just show their picture. In two cases, the system inside the machine has to allow it first, and it asks on its own screen. Do this once, at the Mac that has the machine. Clones keep the permission.
+
+### Let a macOS machine send its screen
+
+In the machine, choose **Apple menu > System Settings**, click **Privacy & Security**, then **Screen & System Audio Recording**, and turn on **OSMates Agent**.
+
+macOS sends no picture of its login window. Click **Sign In** to get past it.
+
+### Let a Wayland desktop send its screen
+
+This applies to GNOME, KDE Plasma, and other Wayland desktops in machines on Apple Virtualization. On the OSMates engine, there's nothing to allow.
+
+1. On the Mac that has the machine, open its window.
+2. On the other Mac, open the machine as well. The view waits, and the machine shows a screen sharing request from OSMates Agent.
+3. In the machine, choose the screen if it asks. Leave the option to remember your choice on.
+4. Click **Share**.
+
+You only see the one screen you chose. If you declined, or stopped sharing from the desktop's own indicator, open the view again to get another request. To make a remembered choice go away, delete `~/.local/state/osmates/screencast-token` in the machine.
+
+The desktop needs xdg-desktop-portal 1.12 or later with the back end for its desktop, such as `xdg-desktop-portal-kde`, and glibc 2.34 or later. If the portal is missing, the view tells you what to install.
+
+## Keep the other Mac reachable
+
+The Mac with the machines has to be awake and logged in. Turn on [Keep This Mac Awake While It Runs](/docs/power#keep-a-machine-running-while-youre-away) for a machine you want to reach at any time. If the Mac still doesn't answer, see [Paired Mac is unreachable while asleep](/docs/known-issues#paired-mac-is-unreachable-while-asleep).
+
+It's worth having a second way in, for the day OSMates itself needs attention. On that Mac, open **System Settings > General > Sharing** and turn on **Screen Sharing** and **Remote Login**. With Remote Login you can run `osmates` over ssh. If FileVault is on, a restarted Mac waits to be unlocked: do that over ssh, then log in once with Screen Sharing.
+
+A machine can be open in two places at a time, counting other Macs and browsers together.
+
+## Unpair a Mac
+
+In **Remote** settings, click **Unpair** beside the Mac, and confirm. Its connections end at once, and its agents lose what they were allowed.
+
+Until you do, a paired Mac can use all the machines on this one, so unpair a laptop before you sell it or give it away.
+
+## If a Mac can't use its pairing key
+
+Each Mac proves who it is with a key in its keychain. After an update, macOS may want your permission before OSMates uses it again. **Remote** settings say so: click **Allow** there, then **Always Allow** in the keychain's own dialog. Your Macs stay paired. Over Screen Sharing, `osmates remote key allow` brings up the same dialog.
+
+If the key is gone, click **New Device Key**, or run `osmates remote key new`. You then have to pair every Mac again.

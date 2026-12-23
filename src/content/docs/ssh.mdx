@@ -1,0 +1,91 @@
+---
+title: Connect with ssh and forward ports
+description: Open a shell in a machine, reach it by name from any editor, and open its servers on your Mac.
+---
+
+With a machine running, you're one command away from a shell in it:
+
+```sh
+osmates ssh dev
+```
+
+For Linux machines made from the images OSMates offers, that works right away. [macOS](#turn-on-remote-login-in-macos) and [Windows](#add-openssh-server-to-windows) need one step first.
+
+Add a command to run just that, or `--user` to sign in as someone else:
+
+```sh
+osmates ssh dev -- uname -a
+osmates ssh dev --user admin
+```
+
+You don't have to manage keys. OSMates makes one for each machine and leaves your `~/.ssh/known_hosts` alone. If ssh can't connect directly, for example because the machine's network is blocked, OSMates goes through the guest agent and tells you.
+
+The first time you connect, OSMates remembers the machine's host key. If the machine later has another one, the connection is refused. When you know why it changed, because you replaced it or reverted the machine, accept the new key:
+
+```sh
+osmates ssh dev --renew-host-key
+```
+
+In FreeBSD, use plain `ssh` with the address from the machine's [console log](/docs/freebsd).
+
+## Turn on Remote Login in macOS
+
+The easiest moment is when you create the machine: turn on **Remote Login**, or add `--remote-login` to `osmates vm create`.
+
+In a machine you already have, choose **Apple menu > System Settings**, click **General**, then **Sharing**, and turn on **Remote Login**. If you went through macOS's setup yourself, [install the guest agent](/docs/guest-agent#install-it-in-macos) as well.
+
+## Add OpenSSH Server to Windows
+
+Windows has an ssh server, but doesn't install it. This installs it, starts it with Windows, and opens the firewall for it:
+
+```sh
+osmates vm exec win -- powershell -NoProfile -Command "Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0; Set-Service sshd -StartupType Automatic; Start-Service sshd; Set-NetFirewallRule -Name OpenSSH-Server-In-TCP -Profile Any"
+```
+
+The firewall part matters because Windows treats the machine's network as a public one, where it wouldn't let ssh in. You can sign in with administrator accounts only.
+
+## Reach machines by name
+
+`osmates ssh` is fine for a shell. For `scp`, `rsync`, `git`, or a remote editor, it's better if plain `ssh dev` works. Choose **OSMates > Settings**, click **Command Line**, and turn on **ssh by Name**.
+
+Every machine now answers to its host name, and to the same name with `.osmates` after it:
+
+```sh
+ssh dev
+rsync -a ~/Projects/app/ dev.osmates:app/
+```
+
+If a machine's name is already taken, only the `.osmates` form works. That happens when your own ssh configuration has a host by that name, when it's this Mac's name, or when an agent made the machine. Settings lists these under **Reached with .osmates**.
+
+**Open in VS Code** needs this switch too.
+
+It works through your `~/.ssh/config`. OSMates adds two lines at the top that include its own file, and saves the old version as `~/.ssh/config.osmates-backup`. If you'd like to see the change first:
+
+```sh
+osmates ssh-config install --dry-run
+osmates ssh-config install
+```
+
+To undo it, turn the switch off or run `osmates ssh-config uninstall`.
+
+## Forward a port to your Mac
+
+Say you're running a web server on port 80 in `dev`. To open it at `localhost:8080` on your Mac:
+
+```sh
+osmates vm set dev --forward 8080:80
+```
+
+The first number is your Mac's port, the second the machine's. The forward stays until you remove it, through restarts too, with `osmates vm set dev --unforward 8080`. You set forwards in Terminal, and see them in the machine's **Network** settings under **Port Forwards**.
+
+It also reaches servers that only listen on the machine's own `localhost`, as many development servers do. And because it goes through the guest agent, it works for a machine whose network is blocked.
+
+| To forward | Write |
+|---|---|
+| The same port on both sides | `--forward 8080` |
+| UDP | `--forward 15353:53/udp` |
+| A server on the machine's IPv6 loopback | `--forward '9000:[::1]:9000'` |
+
+Your Mac's port has to be 1024 or higher, since macOS keeps the lower ones for root. If the forward stops answering, check whether another program on your Mac has taken the port.
+
+Only programs on your Mac can use a forwarded port. Other computers can't, so it isn't a way to show your work to a colleague. Clones and [throwaway machines](/docs/run) start without forwards, and an AI agent has to ask you for each one it adds.

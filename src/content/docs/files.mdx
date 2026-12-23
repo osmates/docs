@@ -1,0 +1,91 @@
+---
+title: Copy files, share folders, and share the clipboard
+description: Move files between your Mac and a machine, work on the same folder in both, and choose which way the clipboard goes.
+---
+
+For a file or two, drag them or copy them. For something you work on in both places, share the folder, so there's only one copy.
+
+A machine never sees more of your Mac than you give it this way.
+
+## Drag or copy files
+
+Drag files between Finder and the window of a Windows or macOS machine, in either direction. Someone has to be signed in there, with the screen unlocked. Linux windows don't take dragged files, so use Terminal or a shared folder there.
+
+In Terminal, `osmates vm copy` works like `scp`: put the machine's name and a colon before the path in the guest, and use the full path.
+
+```sh
+osmates vm copy notes.txt dev:/tmp/
+osmates vm copy dev:/var/log .
+osmates vm copy notes.txt 'win:C:\Users\Public\'
+```
+
+It goes through the [guest agent](/docs/guest-agent) and not the network, and checks that each file arrived whole. What you copy into Linux or macOS belongs to root. If it should belong to an account, add `--owner` and the account's name.
+
+## Share a folder of your Mac
+
+1. Select the machine, choose **Machine > Machine Settings**, and click **Sharing**.
+2. Under **Shared Folders**, click **+** and choose a folder. If macOS asks whether OSMatesWorker may use it, allow it. That's the part of OSMates that runs the machine.
+3. If the machine only needs to read the folder, turn on **Read Only**.
+
+It appears in the guest:
+
+| System | Where |
+|---|---|
+| Windows | On the drive named **osmates**, usually Z: |
+| Linux | `/mnt/osmates/<name>` |
+| macOS | `/Volumes/osmates/<name>` |
+
+FreeBSD can't use shared folders.
+
+In Terminal, you choose the name, here `code`. Leave out `--read-only` if the machine should be able to write:
+
+```sh
+osmates vm set dev --share code=$HOME/Projects/code --read-only
+```
+
+To stop sharing it, run `osmates vm set dev --unshare code`.
+
+A clone keeps the shares of its original, but the clones that AI agents and `osmates run` make get none.
+
+### If the guest shows old content
+
+In Linux or macOS, mount the shares again. Nothing in the guest may be using them at that moment:
+
+```sh
+osmates vm remount-shares dev
+```
+
+Two problems have entries of their own: [deleted files that a program in the guest doesn't notice](/docs/known-issues#shared-folder-doesnt-report-deleted-files), and [reads that fail in Windows](/docs/known-issues#if-a-read-from-a-windows-shared-folder-fails).
+
+## Be careful with a shared repository
+
+A machine can change every file in a folder you share for writing, and some files run on your Mac later. Git hooks are the best example: a program in the machine edits one, and your next commit runs it, outside the machine.
+
+OSMates watches for this. When the machine stops, or an AI agent's session ends, it checks those files, and a notification tells you if any changed. Click **Show in Finder** and read them before you use Git or open the folder in your editor. `osmates audit show dev` lists them too.
+
+It's a safety net and not a guarantee. A very large folder is checked only in part, and `osmates vm events dev` tells you when that happened. For code you don't trust, or an agent working on its own, share the repository **Read Only**, or let it [work on a copy](/docs/code#work-on-a-copy-of-a-repository) and review the changes before they reach your folder.
+
+## Share the clipboard
+
+You copy on one side and paste on the other. In a machine you create, this works in both directions from the start. In one that an AI agent creates, it's off.
+
+To change it, open **I/O > Clipboard** in the machine's window and choose **Off**, **Mac to Machine**, **Machine to Mac**, or **Both Ways**. The menu also shows the last thing that was copied, and why something was left out.
+
+Text, images, and files cross to and from Windows and macOS. Linux has plain text only, and needs a small tool for that: `xclip` on X11, or `wl-clipboard` on Wayland. Debian's desktop comes with it.
+
+When you copy something in the machine, keep its window in front until it's done. A copy made while you're in another app stays in the guest. That keeps a machine in the background from replacing what's on your clipboard.
+
+In a macOS machine, the guest asks whether OSMates Agent may paste from other apps. Allow it, or what you copy there never reaches your Mac.
+
+## Open files copied from a guest
+
+macOS treats a file you copied or dragged out of a machine like a download. When you open an app or a script from it for the first time, macOS checks it, and may refuse. Files in a shared folder aren't marked this way, which is one more reason to be careful with them.
+
+If you trust the files, take the mark off:
+
+```sh
+chmod -R u+rwX ~/Downloads/build
+xattr -dr com.apple.quarantine ~/Downloads/build
+```
+
+Some external drives can't store the mark. OSMates then refuses the copy and says so. Copy to your Mac's own disk instead.

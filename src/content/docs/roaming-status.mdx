@@ -1,0 +1,73 @@
+---
+title: Fix a roaming machine
+description: Find out which Mac has a machine, and get it going again when it won't start or move.
+banner:
+  content: This needs OSMates 0.9.0, which isn't out yet.
+sidebar:
+  badge: "0.9.0"
+---
+
+When a [roaming machine](/docs/roaming) doesn't start, it's nearly always because another Mac has it. So look there first. The library shows it in the machine's status, and this lists every roaming machine in your stores:
+
+```sh
+osmates roam status
+```
+
+| Where | What it means | What to do |
+|---|---|---|
+| On This Mac | This Mac has the machine. | Nothing. |
+| Parked | It's free to move. | [Move it here](/docs/roaming#move-it-to-the-other-mac), also if it was parked on this Mac. |
+| On "Studio" since a time | The Mac named Studio has it. | Park it there, then move it here. If you can't, [take it](/docs/roaming#if-you-forgot-to-park-it). |
+| Moved to "Studio" | Studio took it by force. This copy won't start. | Delete this copy, [clone it](/docs/clone) to keep what's in it, or take the machine back. |
+| Moving Here | A move to this Mac stopped partway. | Choose **Machine > Move Here** to finish it. |
+| First Checkpoint Not Done | You started roaming, but the first upload didn't finish. | Click **Roam Again** to send the rest, or stop roaming. |
+| No Pointer in Its Store | The store no longer says which Mac has it. | See [If the store lost track of a machine](#if-the-store-lost-track-of-a-machine). |
+| Unknown | OSMates couldn't read its own record on this Mac. | If it stays that way, [report a problem](/docs/report-a-problem). |
+
+## If the connection dropped in the middle
+
+An interrupted job leaves the machine in one place, never running on two Macs. Do the same thing again, and OSMates continues:
+
+- **A checkpoint**: the next one sends what's left.
+- **A move**: if the machine shows **Moving Here**, choose **Machine > Move Here**. If it doesn't, the move hadn't started, and the machine is still where it was.
+- **Parking**: the machine may refuse to start with "A write of dev's pointer to home has no answer yet". OSMates doesn't know whether the store got the message that the machine is parked. Connect to the internet and try again, and it finds out.
+
+## If a store can't be used
+
+| What OSMates says | What to do |
+|---|---|
+| The store can't be reached | Check your connection. A machine that's on this Mac runs without the store. |
+| The checkpoint needs a later OSMates | Click **Check for Updates**. The other Mac has a newer version. |
+| This Mac isn't one of the store's Macs yet | [Join the store](/docs/roaming-store#add-another-mac). |
+| The store is damaged | See below. |
+
+A damaged store has objects missing or changed. A machine that's on one of your Macs is still whole there. On that Mac, stop roaming it and start again, which sends all of it. A parked machine has only the store and the copies on your Macs, so it's lost if none of them has everything.
+
+Look for the cause before you go on. A lifecycle rule on the bucket can do this, and so can anyone with an access key.
+
+## If the store lost track of a machine
+
+For each machine, the store has a small object that says which Mac has it, called the pointer. Stopping roaming deletes it, so on your other Macs this is what you'd expect to see: delete the copies there.
+
+If nobody stopped roaming, someone deleted or changed the pointer with an access key. OSMates says that it "is gone" or "doesn't verify".
+
+- **On the Mac that has the machine**, click **Roam Again**. That writes the pointer again.
+- **On another Mac**, wait until you've done that, then move the machine as usual.
+- **If no Mac has the machine** and the pointer doesn't verify, [take it](/docs/roaming#if-you-forgot-to-park-it). You get the newest checkpoint this Mac trusts.
+- **If no Mac has the machine** and the pointer is gone, the copy on this Mac is what's left. Clone it with `osmates vm clone` to make a separate machine of it, then delete the copy. In Windows, the clone gets a new TPM.
+
+Then [replace the access key](/docs/roaming-security#replace-an-access-key) you think was used.
+
+## If somebody changed the store
+
+Two messages mean that someone with an access key has tampered with the store. Your machines are still encrypted, but act on them.
+
+**The machine's store went back to an older checkpoint.** Someone put an old pointer back. The Mac that has the machine corrects it by itself, and Macs that saw the newer checkpoint refuse the old one. [Replace the access key](/docs/roaming-security#replace-an-access-key) that may have leaked.
+
+**The store's list of Macs isn't the one this Mac verified, or names a Mac that this Mac removed.** OSMates calls that list a roster. Here someone may be trying to get a Mac of their own into the store:
+
+1. On each of your Macs, open **Roaming** settings and compare the lists.
+2. [Remove](/docs/roaming-security#remove-a-mac) any Mac you don't know, and replace the access keys that may have leaked.
+3. On the Mac that showed the message, join the store again: click **Join with Recovery Key**, or run `osmates roam join home --recovery-key`.
+
+If you find a Mac you don't know, [replace the recovery key](/docs/roaming-security#replace-the-stores-recovery-key) as well. To sign a list, somebody needs that key or one of your Macs.

@@ -1,22 +1,41 @@
-# Style
+# Writing the docs
 
-The guide follows the [Google developer documentation style guide](https://developers.google.com/style), and the
-[Apple Style Guide](https://support.apple.com/guide/applestyleguide/welcome/web) for the names of macOS controls and
-keys. This page has only what is particular to OSMates.
+Follow the [Google developer documentation style guide](https://developers.google.com/style), and the [Apple Style Guide](https://support.apple.com/guide/applestyleguide/welcome/web) for the names of macOS controls and keys. This page only adds what is ours.
 
-## Pages
+## Write the page whole
 
-- `guide/navigation.json` lists each page once. A page has no front matter and no raw HTML.
-- Start with the task as the title, then one sentence that says what the page covers. The site uses that sentence as the
-  page's description.
-- If a page or a section needs Pro, start it with "Requires OSMates Pro.", linked to `editions.md#what-pro-adds`.
-- Say each fact once, on the page that owns the topic, and link to it elsewhere. Check it against the app's source.
-- Link another page by its file, such as `known-issues.md`, and the site's own pages by their full address, such as
-  `https://osmates.com/docs/cli/vm/create`.
-- Other pages link to headings, so check those links when you rename one.
-- A screenshot is a pair: `images/<name>.png` and `images/<name>-dark.png`. Link the light one.
-- A known issue has a section in `known-issues.md`, which ends with its workaround or "No workaround yet.". The pull
-  request that fixes the issue removes the section.
+Write every page as if it were new, for a reader who has never seen an older version of it.
+
+- When something changes, reread the page and rewrite what the change touches: the section, or the page if its order no longer works. Don't add a note, a bullet, or an "also" at the end of what's there.
+- Don't mention what the docs or the app used to do. The [changelog](https://osmates.com/changelog) does that.
+- Remove what's no longer true or no longer earns its place. A page should be able to get shorter.
+- Before you commit, read the page from top to bottom. If you can tell which part came later, it isn't done.
+
+## Voice
+
+Write like someone on the team explaining it to a colleague at the next desk.
+
+- Start from what the reader wants to do, or what went wrong.
+- Give the reason along with the rule.
+- Put the normal case first, and say it's the normal case.
+- Recommend something, and say when not to follow the advice.
+- Say what the reader will see when they might wonder whether it worked.
+- Admit limits plainly, next to the step they affect.
+- Let a sentence be as long as its thought. Short ones in a row read like a list of facts.
+- Use "we" for advice and decisions, not for what the software does.
+
+Reasons, advice, and words such as "usually" come from the source, a decision record, or someone who knows. Leave them out when you can't point to one.
+
+## Facts
+
+Check labels, defaults, limits, and commands against the app's source, not against another page.
+
+## Pictures
+
+- Use a screenshot when the reader has to find something on the screen, and a diagram when parts relate in a way that takes a paragraph to say. The text still has to work without either.
+- Capture the real app, in light and dark, with nothing private in view: `src/assets/screens/<name>-light.webp` and `<name>-dark.webp`, shown with `<Screenshot name="<name>" alt="..." />`.
+- Diagrams are SVG components in `src/components`, in the theme's colors.
+- When the interface changes, retake the picture in the same pull request.
 
 ## Words
 

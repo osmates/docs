@@ -2522,6 +2522,12 @@
               "requirements": {
                 "$ref": "#/$defs/MachineRequirements"
               },
+              "roaming": {
+                "$ref": "#/$defs/MachineRoaming"
+              },
+              "roamingStatus": {
+                "$ref": "#/$defs/RoamingMachineStatus"
+              },
               "rosetta": {
                 "type": "boolean"
               },
@@ -2686,6 +2692,24 @@
             "required": [
               "cpuCount",
               "memorySize"
+            ],
+            "type": "object"
+          },
+          "MachineRoaming": {
+            "properties": {
+              "mac": {
+                "type": "string"
+              },
+              "roamingID": {
+                "type": "string"
+              },
+              "store": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "roamingID",
+              "store"
             ],
             "type": "object"
           },
@@ -2979,6 +3003,87 @@
               "on",
               "video",
               "trajectory"
+            ],
+            "type": "string"
+          },
+          "RoamingMachineStatus": {
+            "properties": {
+              "checkpointAt": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "mac": {
+                "type": "string"
+              },
+              "macName": {
+                "type": "string"
+              },
+              "machine": {
+                "type": "string"
+              },
+              "place": {
+                "$ref": "#/$defs/RoamingMachineStatus.Place"
+              },
+              "prefetched": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "problem": {
+                "$ref": "#/$defs/Explanation"
+              },
+              "roamingID": {
+                "type": "string"
+              },
+              "sequence": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "store": {
+                "type": "string"
+              },
+              "storedName": {
+                "type": "string"
+              },
+              "system": {
+                "$ref": "#/$defs/GuestOperatingSystem"
+              },
+              "unverified": {
+                "$ref": "#/$defs/RoamingMachineStatus.Checkpoint"
+              }
+            },
+            "required": [
+              "place",
+              "roamingID",
+              "store"
+            ],
+            "type": "object"
+          },
+          "RoamingMachineStatus.Checkpoint": {
+            "properties": {
+              "madeAt": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "sequence": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "madeAt",
+              "sequence"
+            ],
+            "type": "object"
+          },
+          "RoamingMachineStatus.Place": {
+            "enum": [
+              "thisMac",
+              "anotherMac",
+              "parked",
+              "fork",
+              "moving",
+              "enabling",
+              "missing"
             ],
             "type": "string"
           },
@@ -3281,6 +3386,46 @@
                 },
                 "required": [
                   "beforeFirmwareUpdate"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "checkpoint": {
+                    "properties": {
+                      "sequence": {
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "sequence"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "checkpoint"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "received": {
+                    "properties": {
+                      "sequence": {
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "sequence"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "received"
                 ],
                 "type": "object"
               }
@@ -4174,6 +4319,12 @@
               },
               "requirements": {
                 "$ref": "#/$defs/MachineRequirements"
+              },
+              "roaming": {
+                "$ref": "#/$defs/MachineRoaming"
+              },
+              "roamingStatus": {
+                "$ref": "#/$defs/RoamingMachineStatus"
               },
               "rosetta": {
                 "type": "boolean"
@@ -6188,6 +6339,63 @@
             ],
             "title": "pulled",
             "type": "object"
+          },
+          {
+            "properties": {
+              "checkpointAt": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "job": {
+                "type": "string"
+              },
+              "mac": {
+                "type": "string"
+              },
+              "macName": {
+                "type": "string"
+              },
+              "machine": {
+                "type": "string"
+              },
+              "place": {
+                "$ref": "#/$defs/RoamingMachineStatus.Place"
+              },
+              "prefetched": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "problem": {
+                "$ref": "#/$defs/Explanation"
+              },
+              "roamingID": {
+                "type": "string"
+              },
+              "sequence": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "store": {
+                "type": "string"
+              },
+              "storedName": {
+                "type": "string"
+              },
+              "system": {
+                "$ref": "#/$defs/GuestOperatingSystem"
+              },
+              "unverified": {
+                "$ref": "#/$defs/RoamingMachineStatus.Checkpoint"
+              }
+            },
+            "required": [
+              "job",
+              "place",
+              "roamingID",
+              "store"
+            ],
+            "title": "roamed",
+            "type": "object"
           }
         ],
         "type": "object"
@@ -7324,6 +7532,14 @@
           "source": {
             "description": "The machine to clone; default the template for agents.",
             "type": "string"
+          },
+          "tpm": {
+            "description": "For a Windows source.",
+            "enum": [
+              "copy",
+              "replace"
+            ],
+            "type": "string"
           }
         },
         "required": [
@@ -7570,6 +7786,9 @@
           "EgressRule": {
             "type": "string"
           },
+          "Explanation": {
+            "$ref": "#/$defs/MCPRecovery.ErrorObject"
+          },
           "FirmwareRecord": {
             "properties": {
               "sha256": {
@@ -7748,6 +7967,31 @@
             ],
             "type": "string"
           },
+          "JSONValue": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "$ref": "#/$defs/JSONValue"
+                },
+                "type": "array"
+              },
+              {
+                "additionalProperties": {
+                  "$ref": "#/$defs/JSONValue"
+                },
+                "type": "object"
+              }
+            ]
+          },
           "LeftBehind": {
             "oneOf": [
               {
@@ -7896,6 +8140,81 @@
           },
           "MACAddress": {
             "type": "string"
+          },
+          "MCPRecovery.Call": {
+            "properties": {
+              "arguments": {
+                "additionalProperties": {
+                  "$ref": "#/$defs/JSONValue"
+                },
+                "type": "object"
+              },
+              "tool": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "arguments",
+              "tool"
+            ],
+            "type": "object"
+          },
+          "MCPRecovery.ErrorObject": {
+            "properties": {
+              "actions": {
+                "items": {
+                  "$ref": "#/$defs/MCPRecovery.ErrorObject.Action"
+                },
+                "type": "array"
+              },
+              "code": {
+                "type": "string"
+              },
+              "kind": {
+                "$ref": "#/$defs/ProblemKind"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "actions",
+              "kind",
+              "message"
+            ],
+            "type": "object"
+          },
+          "MCPRecovery.ErrorObject.Action": {
+            "properties": {
+              "calls": {
+                "items": {
+                  "$ref": "#/$defs/MCPRecovery.Call"
+                },
+                "type": "array"
+              },
+              "destructive": {
+                "type": "boolean"
+              },
+              "needs": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "purpose": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "calls",
+              "destructive",
+              "needs",
+              "purpose"
+            ],
+            "type": "object"
           },
           "MacOSLocale": {
             "properties": {
@@ -8066,6 +8385,24 @@
             ],
             "type": "object"
           },
+          "MachineRoaming": {
+            "properties": {
+              "mac": {
+                "type": "string"
+              },
+              "roamingID": {
+                "type": "string"
+              },
+              "store": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "roamingID",
+              "store"
+            ],
+            "type": "object"
+          },
           "NetworkAttachment": {
             "oneOf": [
               {
@@ -8183,6 +8520,14 @@
             ],
             "type": "object"
           },
+          "ProblemKind": {
+            "enum": [
+              "failed",
+              "temporary",
+              "wrongInput"
+            ],
+            "type": "string"
+          },
           "ProcessorModel": {
             "properties": {
               "clockSpeed": {
@@ -8240,6 +8585,87 @@
               "on",
               "video",
               "trajectory"
+            ],
+            "type": "string"
+          },
+          "RoamingMachineStatus": {
+            "properties": {
+              "checkpointAt": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "mac": {
+                "type": "string"
+              },
+              "macName": {
+                "type": "string"
+              },
+              "machine": {
+                "type": "string"
+              },
+              "place": {
+                "$ref": "#/$defs/RoamingMachineStatus.Place"
+              },
+              "prefetched": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "problem": {
+                "$ref": "#/$defs/Explanation"
+              },
+              "roamingID": {
+                "type": "string"
+              },
+              "sequence": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "store": {
+                "type": "string"
+              },
+              "storedName": {
+                "type": "string"
+              },
+              "system": {
+                "$ref": "#/$defs/GuestOperatingSystem"
+              },
+              "unverified": {
+                "$ref": "#/$defs/RoamingMachineStatus.Checkpoint"
+              }
+            },
+            "required": [
+              "place",
+              "roamingID",
+              "store"
+            ],
+            "type": "object"
+          },
+          "RoamingMachineStatus.Checkpoint": {
+            "properties": {
+              "madeAt": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "sequence": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "madeAt",
+              "sequence"
+            ],
+            "type": "object"
+          },
+          "RoamingMachineStatus.Place": {
+            "enum": [
+              "thisMac",
+              "anotherMac",
+              "parked",
+              "fork",
+              "moving",
+              "enabling",
+              "missing"
             ],
             "type": "string"
           },
@@ -8769,6 +9195,12 @@
           },
           "requirements": {
             "$ref": "#/$defs/MachineRequirements"
+          },
+          "roaming": {
+            "$ref": "#/$defs/MachineRoaming"
+          },
+          "roamingStatus": {
+            "$ref": "#/$defs/RoamingMachineStatus"
           },
           "rosetta": {
             "type": "boolean"
@@ -9327,6 +9759,9 @@
           "EgressRule": {
             "type": "string"
           },
+          "Explanation": {
+            "$ref": "#/$defs/MCPRecovery.ErrorObject"
+          },
           "FirmwareRecord": {
             "properties": {
               "sha256": {
@@ -9505,6 +9940,31 @@
             ],
             "type": "string"
           },
+          "JSONValue": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "$ref": "#/$defs/JSONValue"
+                },
+                "type": "array"
+              },
+              {
+                "additionalProperties": {
+                  "$ref": "#/$defs/JSONValue"
+                },
+                "type": "object"
+              }
+            ]
+          },
           "LeftBehind": {
             "oneOf": [
               {
@@ -9653,6 +10113,81 @@
           },
           "MACAddress": {
             "type": "string"
+          },
+          "MCPRecovery.Call": {
+            "properties": {
+              "arguments": {
+                "additionalProperties": {
+                  "$ref": "#/$defs/JSONValue"
+                },
+                "type": "object"
+              },
+              "tool": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "arguments",
+              "tool"
+            ],
+            "type": "object"
+          },
+          "MCPRecovery.ErrorObject": {
+            "properties": {
+              "actions": {
+                "items": {
+                  "$ref": "#/$defs/MCPRecovery.ErrorObject.Action"
+                },
+                "type": "array"
+              },
+              "code": {
+                "type": "string"
+              },
+              "kind": {
+                "$ref": "#/$defs/ProblemKind"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "actions",
+              "kind",
+              "message"
+            ],
+            "type": "object"
+          },
+          "MCPRecovery.ErrorObject.Action": {
+            "properties": {
+              "calls": {
+                "items": {
+                  "$ref": "#/$defs/MCPRecovery.Call"
+                },
+                "type": "array"
+              },
+              "destructive": {
+                "type": "boolean"
+              },
+              "needs": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "purpose": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "calls",
+              "destructive",
+              "needs",
+              "purpose"
+            ],
+            "type": "object"
           },
           "MacOSLocale": {
             "properties": {
@@ -9823,6 +10358,24 @@
             ],
             "type": "object"
           },
+          "MachineRoaming": {
+            "properties": {
+              "mac": {
+                "type": "string"
+              },
+              "roamingID": {
+                "type": "string"
+              },
+              "store": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "roamingID",
+              "store"
+            ],
+            "type": "object"
+          },
           "NetworkAttachment": {
             "oneOf": [
               {
@@ -9940,6 +10493,14 @@
             ],
             "type": "object"
           },
+          "ProblemKind": {
+            "enum": [
+              "failed",
+              "temporary",
+              "wrongInput"
+            ],
+            "type": "string"
+          },
           "ProcessorModel": {
             "properties": {
               "clockSpeed": {
@@ -9997,6 +10558,87 @@
               "on",
               "video",
               "trajectory"
+            ],
+            "type": "string"
+          },
+          "RoamingMachineStatus": {
+            "properties": {
+              "checkpointAt": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "mac": {
+                "type": "string"
+              },
+              "macName": {
+                "type": "string"
+              },
+              "machine": {
+                "type": "string"
+              },
+              "place": {
+                "$ref": "#/$defs/RoamingMachineStatus.Place"
+              },
+              "prefetched": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "problem": {
+                "$ref": "#/$defs/Explanation"
+              },
+              "roamingID": {
+                "type": "string"
+              },
+              "sequence": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "store": {
+                "type": "string"
+              },
+              "storedName": {
+                "type": "string"
+              },
+              "system": {
+                "$ref": "#/$defs/GuestOperatingSystem"
+              },
+              "unverified": {
+                "$ref": "#/$defs/RoamingMachineStatus.Checkpoint"
+              }
+            },
+            "required": [
+              "place",
+              "roamingID",
+              "store"
+            ],
+            "type": "object"
+          },
+          "RoamingMachineStatus.Checkpoint": {
+            "properties": {
+              "madeAt": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "sequence": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "madeAt",
+              "sequence"
+            ],
+            "type": "object"
+          },
+          "RoamingMachineStatus.Place": {
+            "enum": [
+              "thisMac",
+              "anotherMac",
+              "parked",
+              "fork",
+              "moving",
+              "enabling",
+              "missing"
             ],
             "type": "string"
           },
@@ -10550,6 +11192,12 @@
               },
               "requirements": {
                 "$ref": "#/$defs/MachineRequirements"
+              },
+              "roaming": {
+                "$ref": "#/$defs/MachineRoaming"
+              },
+              "roamingStatus": {
+                "$ref": "#/$defs/RoamingMachineStatus"
               },
               "rosetta": {
                 "type": "boolean"
@@ -11733,6 +12381,18 @@
             "enum": [
               "stop",
               "sessionEnd"
+            ],
+            "type": "string"
+          },
+          "RoamingMachineStatus.Place": {
+            "enum": [
+              "thisMac",
+              "anotherMac",
+              "parked",
+              "fork",
+              "moving",
+              "enabling",
+              "missing"
             ],
             "type": "string"
           },
@@ -13821,6 +14481,109 @@
                     },
                     {
                       "properties": {
+                        "roamStarted": {
+                          "properties": {
+                            "job": {
+                              "$ref": "#/$defs/JobID"
+                            }
+                          },
+                          "required": [
+                            "job"
+                          ],
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "roamStarted"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "properties": {
+                        "roamEnded": {
+                          "properties": {
+                            "at": {
+                              "$ref": "#/$defs/RoamingMachineStatus.Place"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "roamEnded"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "properties": {
+                        "roamingMovedAway": {
+                          "properties": {
+                            "to": {
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "roamingMovedAway"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "properties": {
+                        "roamingRollback": {
+                          "properties": {
+                            "answered": {
+                              "type": "boolean"
+                            },
+                            "found": {
+                              "minimum": 0,
+                              "type": "integer"
+                            },
+                            "held": {
+                              "minimum": 0,
+                              "type": "integer"
+                            },
+                            "store": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "answered",
+                            "found",
+                            "held",
+                            "store"
+                          ],
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "roamingRollback"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "properties": {
+                        "roamingCheckpointFailed": {
+                          "properties": {
+                            "error": {
+                              "$ref": "#/$defs/Explanation"
+                            }
+                          },
+                          "required": [
+                            "error"
+                          ],
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "roamingCheckpointFailed"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "properties": {
                         "firmwareUpdateStarted": {
                           "properties": {
                             "job": {
@@ -14962,6 +15725,9 @@
           "EgressRule": {
             "type": "string"
           },
+          "Explanation": {
+            "$ref": "#/$defs/MCPRecovery.ErrorObject"
+          },
           "FirmwareRecord": {
             "properties": {
               "sha256": {
@@ -15256,6 +16022,31 @@
             ],
             "type": "object"
           },
+          "JSONValue": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "$ref": "#/$defs/JSONValue"
+                },
+                "type": "array"
+              },
+              {
+                "additionalProperties": {
+                  "$ref": "#/$defs/JSONValue"
+                },
+                "type": "object"
+              }
+            ]
+          },
           "LeftBehind": {
             "oneOf": [
               {
@@ -15433,6 +16224,81 @@
           },
           "MACAddress": {
             "type": "string"
+          },
+          "MCPRecovery.Call": {
+            "properties": {
+              "arguments": {
+                "additionalProperties": {
+                  "$ref": "#/$defs/JSONValue"
+                },
+                "type": "object"
+              },
+              "tool": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "arguments",
+              "tool"
+            ],
+            "type": "object"
+          },
+          "MCPRecovery.ErrorObject": {
+            "properties": {
+              "actions": {
+                "items": {
+                  "$ref": "#/$defs/MCPRecovery.ErrorObject.Action"
+                },
+                "type": "array"
+              },
+              "code": {
+                "type": "string"
+              },
+              "kind": {
+                "$ref": "#/$defs/ProblemKind"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "actions",
+              "kind",
+              "message"
+            ],
+            "type": "object"
+          },
+          "MCPRecovery.ErrorObject.Action": {
+            "properties": {
+              "calls": {
+                "items": {
+                  "$ref": "#/$defs/MCPRecovery.Call"
+                },
+                "type": "array"
+              },
+              "destructive": {
+                "type": "boolean"
+              },
+              "needs": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "purpose": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "calls",
+              "destructive",
+              "needs",
+              "purpose"
+            ],
+            "type": "object"
           },
           "MacBoot": {
             "properties": {
@@ -15634,6 +16500,24 @@
             ],
             "type": "object"
           },
+          "MachineRoaming": {
+            "properties": {
+              "mac": {
+                "type": "string"
+              },
+              "roamingID": {
+                "type": "string"
+              },
+              "store": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "roamingID",
+              "store"
+            ],
+            "type": "object"
+          },
           "NetworkAttachment": {
             "oneOf": [
               {
@@ -15751,6 +16635,14 @@
             ],
             "type": "object"
           },
+          "ProblemKind": {
+            "enum": [
+              "failed",
+              "temporary",
+              "wrongInput"
+            ],
+            "type": "string"
+          },
           "ProcessorModel": {
             "properties": {
               "clockSpeed": {
@@ -15808,6 +16700,87 @@
               "on",
               "video",
               "trajectory"
+            ],
+            "type": "string"
+          },
+          "RoamingMachineStatus": {
+            "properties": {
+              "checkpointAt": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "mac": {
+                "type": "string"
+              },
+              "macName": {
+                "type": "string"
+              },
+              "machine": {
+                "type": "string"
+              },
+              "place": {
+                "$ref": "#/$defs/RoamingMachineStatus.Place"
+              },
+              "prefetched": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "problem": {
+                "$ref": "#/$defs/Explanation"
+              },
+              "roamingID": {
+                "type": "string"
+              },
+              "sequence": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "store": {
+                "type": "string"
+              },
+              "storedName": {
+                "type": "string"
+              },
+              "system": {
+                "$ref": "#/$defs/GuestOperatingSystem"
+              },
+              "unverified": {
+                "$ref": "#/$defs/RoamingMachineStatus.Checkpoint"
+              }
+            },
+            "required": [
+              "place",
+              "roamingID",
+              "store"
+            ],
+            "type": "object"
+          },
+          "RoamingMachineStatus.Checkpoint": {
+            "properties": {
+              "madeAt": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "sequence": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "madeAt",
+              "sequence"
+            ],
+            "type": "object"
+          },
+          "RoamingMachineStatus.Place": {
+            "enum": [
+              "thisMac",
+              "anotherMac",
+              "parked",
+              "fork",
+              "moving",
+              "enabling",
+              "missing"
             ],
             "type": "string"
           },
@@ -16412,6 +17385,12 @@
               },
               "requirements": {
                 "$ref": "#/$defs/MachineRequirements"
+              },
+              "roaming": {
+                "$ref": "#/$defs/MachineRoaming"
+              },
+              "roamingStatus": {
+                "$ref": "#/$defs/RoamingMachineStatus"
               },
               "rosetta": {
                 "type": "boolean"
@@ -18811,6 +19790,24 @@
             ],
             "type": "object"
           },
+          "MachineRoaming": {
+            "properties": {
+              "mac": {
+                "type": "string"
+              },
+              "roamingID": {
+                "type": "string"
+              },
+              "store": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "roamingID",
+              "store"
+            ],
+            "type": "object"
+          },
           "MachineSpace": {
             "properties": {
               "bundle": {
@@ -19160,6 +20157,87 @@
             ],
             "type": "string"
           },
+          "RoamingMachineStatus": {
+            "properties": {
+              "checkpointAt": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "mac": {
+                "type": "string"
+              },
+              "macName": {
+                "type": "string"
+              },
+              "machine": {
+                "type": "string"
+              },
+              "place": {
+                "$ref": "#/$defs/RoamingMachineStatus.Place"
+              },
+              "prefetched": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "problem": {
+                "$ref": "#/$defs/Explanation"
+              },
+              "roamingID": {
+                "type": "string"
+              },
+              "sequence": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "store": {
+                "type": "string"
+              },
+              "storedName": {
+                "type": "string"
+              },
+              "system": {
+                "$ref": "#/$defs/GuestOperatingSystem"
+              },
+              "unverified": {
+                "$ref": "#/$defs/RoamingMachineStatus.Checkpoint"
+              }
+            },
+            "required": [
+              "place",
+              "roamingID",
+              "store"
+            ],
+            "type": "object"
+          },
+          "RoamingMachineStatus.Checkpoint": {
+            "properties": {
+              "madeAt": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "sequence": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "madeAt",
+              "sequence"
+            ],
+            "type": "object"
+          },
+          "RoamingMachineStatus.Place": {
+            "enum": [
+              "thisMac",
+              "anotherMac",
+              "parked",
+              "fork",
+              "moving",
+              "enabling",
+              "missing"
+            ],
+            "type": "string"
+          },
           "RosettaAvailability": {
             "enum": [
               "installed",
@@ -19493,6 +20571,46 @@
                 },
                 "required": [
                   "beforeFirmwareUpdate"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "checkpoint": {
+                    "properties": {
+                      "sequence": {
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "sequence"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "checkpoint"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "received": {
+                    "properties": {
+                      "sequence": {
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "sequence"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "received"
                 ],
                 "type": "object"
               }
@@ -20982,6 +22100,12 @@
               },
               "requirements": {
                 "$ref": "#/$defs/MachineRequirements"
+              },
+              "roaming": {
+                "$ref": "#/$defs/MachineRoaming"
+              },
+              "roamingStatus": {
+                "$ref": "#/$defs/RoamingMachineStatus"
               },
               "rosetta": {
                 "type": "boolean"
@@ -24417,6 +25541,9 @@
           "EgressRule": {
             "type": "string"
           },
+          "Explanation": {
+            "$ref": "#/$defs/MCPRecovery.ErrorObject"
+          },
           "FirmwareRecord": {
             "properties": {
               "sha256": {
@@ -24595,6 +25722,31 @@
             ],
             "type": "string"
           },
+          "JSONValue": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "$ref": "#/$defs/JSONValue"
+                },
+                "type": "array"
+              },
+              {
+                "additionalProperties": {
+                  "$ref": "#/$defs/JSONValue"
+                },
+                "type": "object"
+              }
+            ]
+          },
           "LeftBehind": {
             "oneOf": [
               {
@@ -24743,6 +25895,81 @@
           },
           "MACAddress": {
             "type": "string"
+          },
+          "MCPRecovery.Call": {
+            "properties": {
+              "arguments": {
+                "additionalProperties": {
+                  "$ref": "#/$defs/JSONValue"
+                },
+                "type": "object"
+              },
+              "tool": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "arguments",
+              "tool"
+            ],
+            "type": "object"
+          },
+          "MCPRecovery.ErrorObject": {
+            "properties": {
+              "actions": {
+                "items": {
+                  "$ref": "#/$defs/MCPRecovery.ErrorObject.Action"
+                },
+                "type": "array"
+              },
+              "code": {
+                "type": "string"
+              },
+              "kind": {
+                "$ref": "#/$defs/ProblemKind"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "actions",
+              "kind",
+              "message"
+            ],
+            "type": "object"
+          },
+          "MCPRecovery.ErrorObject.Action": {
+            "properties": {
+              "calls": {
+                "items": {
+                  "$ref": "#/$defs/MCPRecovery.Call"
+                },
+                "type": "array"
+              },
+              "destructive": {
+                "type": "boolean"
+              },
+              "needs": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "purpose": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "calls",
+              "destructive",
+              "needs",
+              "purpose"
+            ],
+            "type": "object"
           },
           "MacOSLocale": {
             "properties": {
@@ -24913,6 +26140,24 @@
             ],
             "type": "object"
           },
+          "MachineRoaming": {
+            "properties": {
+              "mac": {
+                "type": "string"
+              },
+              "roamingID": {
+                "type": "string"
+              },
+              "store": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "roamingID",
+              "store"
+            ],
+            "type": "object"
+          },
           "NetworkAttachment": {
             "oneOf": [
               {
@@ -25030,6 +26275,14 @@
             ],
             "type": "object"
           },
+          "ProblemKind": {
+            "enum": [
+              "failed",
+              "temporary",
+              "wrongInput"
+            ],
+            "type": "string"
+          },
           "ProcessorModel": {
             "properties": {
               "clockSpeed": {
@@ -25087,6 +26340,87 @@
               "on",
               "video",
               "trajectory"
+            ],
+            "type": "string"
+          },
+          "RoamingMachineStatus": {
+            "properties": {
+              "checkpointAt": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "mac": {
+                "type": "string"
+              },
+              "macName": {
+                "type": "string"
+              },
+              "machine": {
+                "type": "string"
+              },
+              "place": {
+                "$ref": "#/$defs/RoamingMachineStatus.Place"
+              },
+              "prefetched": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "problem": {
+                "$ref": "#/$defs/Explanation"
+              },
+              "roamingID": {
+                "type": "string"
+              },
+              "sequence": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "store": {
+                "type": "string"
+              },
+              "storedName": {
+                "type": "string"
+              },
+              "system": {
+                "$ref": "#/$defs/GuestOperatingSystem"
+              },
+              "unverified": {
+                "$ref": "#/$defs/RoamingMachineStatus.Checkpoint"
+              }
+            },
+            "required": [
+              "place",
+              "roamingID",
+              "store"
+            ],
+            "type": "object"
+          },
+          "RoamingMachineStatus.Checkpoint": {
+            "properties": {
+              "madeAt": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "sequence": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "madeAt",
+              "sequence"
+            ],
+            "type": "object"
+          },
+          "RoamingMachineStatus.Place": {
+            "enum": [
+              "thisMac",
+              "anotherMac",
+              "parked",
+              "fork",
+              "moving",
+              "enabling",
+              "missing"
             ],
             "type": "string"
           },
@@ -25616,6 +26950,12 @@
           },
           "requirements": {
             "$ref": "#/$defs/MachineRequirements"
+          },
+          "roaming": {
+            "$ref": "#/$defs/MachineRoaming"
+          },
+          "roamingStatus": {
+            "$ref": "#/$defs/RoamingMachineStatus"
           },
           "rosetta": {
             "type": "boolean"
@@ -26722,6 +28062,46 @@
                 },
                 "required": [
                   "beforeFirmwareUpdate"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "checkpoint": {
+                    "properties": {
+                      "sequence": {
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "sequence"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "checkpoint"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "received": {
+                    "properties": {
+                      "sequence": {
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "sequence"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "received"
                 ],
                 "type": "object"
               }
@@ -28551,6 +29931,46 @@
                   "beforeFirmwareUpdate"
                 ],
                 "type": "object"
+              },
+              {
+                "properties": {
+                  "checkpoint": {
+                    "properties": {
+                      "sequence": {
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "sequence"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "checkpoint"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "received": {
+                    "properties": {
+                      "sequence": {
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "sequence"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "received"
+                ],
+                "type": "object"
               }
             ]
           },
@@ -28883,6 +30303,9 @@
             ],
             "type": "object"
           },
+          "Explanation": {
+            "$ref": "#/$defs/MCPRecovery.ErrorObject"
+          },
           "FirmwareRecord": {
             "properties": {
               "sha256": {
@@ -28913,6 +30336,115 @@
             "required": [
               "plays",
               "records"
+            ],
+            "type": "object"
+          },
+          "GuestOperatingSystem": {
+            "enum": [
+              "linux",
+              "macOS",
+              "windows",
+              "freeBSD"
+            ],
+            "type": "string"
+          },
+          "JSONValue": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "$ref": "#/$defs/JSONValue"
+                },
+                "type": "array"
+              },
+              {
+                "additionalProperties": {
+                  "$ref": "#/$defs/JSONValue"
+                },
+                "type": "object"
+              }
+            ]
+          },
+          "MCPRecovery.Call": {
+            "properties": {
+              "arguments": {
+                "additionalProperties": {
+                  "$ref": "#/$defs/JSONValue"
+                },
+                "type": "object"
+              },
+              "tool": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "arguments",
+              "tool"
+            ],
+            "type": "object"
+          },
+          "MCPRecovery.ErrorObject": {
+            "properties": {
+              "actions": {
+                "items": {
+                  "$ref": "#/$defs/MCPRecovery.ErrorObject.Action"
+                },
+                "type": "array"
+              },
+              "code": {
+                "type": "string"
+              },
+              "kind": {
+                "$ref": "#/$defs/ProblemKind"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "actions",
+              "kind",
+              "message"
+            ],
+            "type": "object"
+          },
+          "MCPRecovery.ErrorObject.Action": {
+            "properties": {
+              "calls": {
+                "items": {
+                  "$ref": "#/$defs/MCPRecovery.Call"
+                },
+                "type": "array"
+              },
+              "destructive": {
+                "type": "boolean"
+              },
+              "needs": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "purpose": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "calls",
+              "destructive",
+              "needs",
+              "purpose"
             ],
             "type": "object"
           },
@@ -28970,6 +30502,14 @@
             ],
             "type": "object"
           },
+          "ProblemKind": {
+            "enum": [
+              "failed",
+              "temporary",
+              "wrongInput"
+            ],
+            "type": "string"
+          },
           "ProcessorModel": {
             "properties": {
               "clockSpeed": {
@@ -28994,6 +30534,87 @@
               "name"
             ],
             "type": "object"
+          },
+          "RoamingMachineStatus": {
+            "properties": {
+              "checkpointAt": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "mac": {
+                "type": "string"
+              },
+              "macName": {
+                "type": "string"
+              },
+              "machine": {
+                "type": "string"
+              },
+              "place": {
+                "$ref": "#/$defs/RoamingMachineStatus.Place"
+              },
+              "prefetched": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "problem": {
+                "$ref": "#/$defs/Explanation"
+              },
+              "roamingID": {
+                "type": "string"
+              },
+              "sequence": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "store": {
+                "type": "string"
+              },
+              "storedName": {
+                "type": "string"
+              },
+              "system": {
+                "$ref": "#/$defs/GuestOperatingSystem"
+              },
+              "unverified": {
+                "$ref": "#/$defs/RoamingMachineStatus.Checkpoint"
+              }
+            },
+            "required": [
+              "place",
+              "roamingID",
+              "store"
+            ],
+            "type": "object"
+          },
+          "RoamingMachineStatus.Checkpoint": {
+            "properties": {
+              "madeAt": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "sequence": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "madeAt",
+              "sequence"
+            ],
+            "type": "object"
+          },
+          "RoamingMachineStatus.Place": {
+            "enum": [
+              "thisMac",
+              "anotherMac",
+              "parked",
+              "fork",
+              "moving",
+              "enabling",
+              "missing"
+            ],
+            "type": "string"
           },
           "SavedNetworkPath": {
             "enum": [
@@ -29111,6 +30732,9 @@
           }
         },
         "properties": {
+          "roaming": {
+            "$ref": "#/$defs/RoamingMachineStatus"
+          },
           "snapshots": {
             "items": {
               "properties": {
@@ -29433,6 +31057,46 @@
                           },
                           "required": [
                             "beforeFirmwareUpdate"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "checkpoint": {
+                              "properties": {
+                                "sequence": {
+                                  "minimum": 0,
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "sequence"
+                              ],
+                              "type": "object"
+                            }
+                          },
+                          "required": [
+                            "checkpoint"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "received": {
+                              "properties": {
+                                "sequence": {
+                                  "minimum": 0,
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "sequence"
+                              ],
+                              "type": "object"
+                            }
+                          },
+                          "required": [
+                            "received"
                           ],
                           "type": "object"
                         }

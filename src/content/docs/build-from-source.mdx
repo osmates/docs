@@ -1,0 +1,82 @@
+---
+title: Build OSMates from source
+description: Get the code, sign it with your own Apple Account, and run machines with your build.
+---
+
+Build OSMates if you want to change it, or to check for yourself that the app does what we say. To just use it, [install the official app](/docs/install): it updates itself, and it can do [a few things](#what-your-build-cant-do) that your build can't.
+
+## Get the tools
+
+You need a Mac with Apple silicon and macOS 27, Xcode 27.1 or later, [rustup](https://rustup.rs), [Homebrew](https://brew.sh), and up to 30 GB of free space. The app runs on older versions of macOS than that, but it doesn't build there.
+
+```sh
+brew install autoconf automake libtool meson ninja cmake pkgconf python@3.14 \
+    llvm spirv-llvm-translator spirv-tools bison
+xcodebuild -downloadComponent MetalToolchain
+```
+
+## Get the code and set your team
+
+macOS only lets a program run virtual machines if it's signed with the right entitlements, so your build needs a certificate of yours.
+
+1. In Xcode, choose **Xcode > Settings > Accounts** and add your Apple Account. Select your team, click **Manage Certificates**, and add an **Apple Development** certificate.
+
+2. Clone the repository:
+
+   ```sh
+   git clone https://github.com/osmates/osmates.git
+   cd osmates
+   ```
+
+3. Read your team's identifier from the certificate. It's ten letters and digits:
+
+   ```sh
+   security find-certificate -c "Apple Development" -p | openssl x509 -noout -subject -nameopt multiline | grep organizationalUnitName
+   ```
+
+4. Make a file named `Configs/Local.xcconfig`, with your identifier in place of `ABCDE12345`. Git ignores it.
+
+   ```
+   DEVELOPMENT_TEAM = ABCDE12345
+   OSMATES_WORKER_ENTITLEMENTS = OSMatesWorker/OSMatesWorkerWithoutUSB.entitlements
+   ```
+
+The second line leaves out USB access, which Apple grants to our team only. Without that line, your build doesn't sign.
+
+We build with a paid developer team. A free one should do, but we haven't tried it.
+
+## Build and run
+
+```sh
+make build
+```
+
+The first build takes much longer than later ones, because it also builds the 3D renderers and a few libraries. Those are kept.
+
+If you have the official app, quit it before you open yours. Both use the same background service and the same machines, so [switch the service to your build](https://github.com/osmates/osmates/blob/main/docs/development/troubleshooting.md#the-daemon-runs-another-copy) first. The same steps switch it back later. If your machines matter to you, [back them up](/docs/backup) before you try changes on them.
+
+```sh
+open .build/xcode/Build/Products/Debug/OSMates.app
+```
+
+Before you send a change, run `make check`, which runs lint and the unit tests. [Building](https://github.com/osmates/osmates/blob/main/docs/development/building.md) lists the other targets.
+
+If you only want to see whether the code compiles, you don't need a certificate. This is what our CI does, and the result can't run machines:
+
+```sh
+make build XCODEBUILD_FLAGS=CODE_SIGNING_ALLOWED=NO
+```
+
+## What your build can't do
+
+- **Pass USB devices to a machine.** That entitlement is tied to our provisioning profile.
+- **Sign in to an account.** Sign-in is a private package that only the official app has. Until OSMates 1.0, your build does everything without it. From 1.0, it runs as Free.
+- **Update itself.** Pull the changes and build again.
+
+You may give your build to others, since the code is under the MIT License. The OSMates name and icon aren't, so [use your own](https://osmates.com/trademarks).
+
+## If a build fails
+
+[Troubleshoot a development build](https://github.com/osmates/osmates/blob/main/docs/development/troubleshooting.md) covers the usual ones, such as a new build that still talks to the old background service, or Keychain asking for the device key each time.
+
+If a fresh clone of `main` doesn't build, that's probably our mistake. Open an [issue](https://github.com/osmates/osmates/issues/new/choose) with the command and the last lines it printed. If you're not sure it's a bug, ask in [Q&A](https://github.com/osmates/osmates/discussions/categories/q-a).

@@ -1,0 +1,57 @@
+---
+title: Create a FreeBSD machine
+description: Create a FreeBSD 15.1 machine, find its address, and work with it over SSH.
+---
+
+OSMates sets up FreeBSD 15.1 from the project's own image. One thing sets it apart from your other machines: there's no guest agent for FreeBSD, because FreeBSD has no support for the channel the agent uses. You work with it over SSH and in its window.
+
+## Create the machine
+
+1. Choose **File > New Machine**, and select **FreeBSD**.
+2. Enter a **Name**, then click **Create**.
+
+In Terminal:
+
+```sh
+osmates vm create dev --image freebsd-15.1 --start
+```
+
+The image is 595 MB, and OSMates checks it against FreeBSD's signed checksums. At its first start, FreeBSD upgrades its base packages if it's online. If anything changed, it restarts once, so give it a moment before you connect.
+
+The account has your Mac's user name and takes the public keys in your `~/.ssh`. Use `--user` for another name and `--ssh-key` for a particular key, or look under **Customize**.
+
+## Sign in
+
+`osmates ssh` asks the guest agent for a machine's address, so it doesn't work here. FreeBSD prints the address on its console instead:
+
+```sh
+osmates vm logs dev | grep 'bound to'
+```
+
+Then connect with plain `ssh`, using your account name and that address.
+
+Your account has no password. It's in the `wheel` group, so `su` makes you root without asking for anything. You can't connect as root over SSH, but you can sign in as root in the machine's window, also without a password. That's how FreeBSD ships its image.
+
+## What works without a guest agent
+
+Snapshots, suspend, clones, and sound work as they do elsewhere, and so does **Machine > Shut Down**. These need the agent, so FreeBSD goes without them:
+
+- `osmates vm exec` and `osmates vm copy`. Use `ssh` and `scp`.
+- The shared clipboard, shared folders, and port forwards.
+- Your Mac's language and keyboard. The machine uses the US layout and UTC until you change them in FreeBSD.
+
+Two jobs that the agent does in other guests are yours here. Run these as root.
+
+**After you [grow the disk](/docs/storage#grow-a-disk)**, start the machine and let FreeBSD take the new space:
+
+```sh
+service growfs onestart
+```
+
+**After you resume the machine**, or revert to a snapshot that has its memory, the clock still shows the time it was saved. Set it:
+
+```sh
+service ntpdate onestart
+```
+
+A clone also keeps the host name and SSH host keys of its original. Change both if you're going to run the two side by side.

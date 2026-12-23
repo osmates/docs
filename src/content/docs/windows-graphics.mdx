@@ -1,0 +1,72 @@
+---
+title: 3D and games in Windows
+description: What runs on your Mac's GPU in a Windows machine, what doesn't, and what suspending does to open programs.
+---
+
+Windows draws on your Mac's GPU from the start. There's no driver to download: the guest agent installs it when the machine starts, and it's signed by Microsoft, so Secure Boot stays on. In Device Manager it's called **Red Hat VirtIO GPU 3D controller**.
+
+So if you want to know whether a game runs, try it. Arm64, x64, and x86 programs all get the GPU.
+
+## Which programs use the GPU
+
+| A program that uses | Gets |
+|---|---|
+| Direct3D 12 | Feature level 12_1, up to shader model 6.2, with wave operations |
+| Direct3D 11 | Up to feature level 11_1 |
+| Direct3D 9, 8, or 7, or DirectDraw | The GPU, through a part of Windows called D3D9On12 |
+| Vulkan | Vulkan 1.4 |
+| WebGL in Edge or WebView2 | The GPU |
+| OpenGL | Version 1.1, drawn in software |
+
+OpenGL is the weak spot. A program that needs a newer version won't start until you install Microsoft's compatibility pack, which [comes with a catch](/docs/known-issues#windows-program-needs-a-newer-opengl) for Vulkan programs.
+
+Direct3D 12 also has gaps. It has no ray tracing, no mesh shaders, and no 64-bit atomics. Conservative rasterization fails too, even though feature level 12_1 includes it. And tiled resources take all of their memory at once.
+
+If your Mac has a 120 Hz screen when the machine starts, Windows runs at 120 Hz as well.
+
+## If a game doesn't run
+
+Some never will. Anti-cheat software can refuse to run in a machine or on an Arm processor, and [Ragnarok Online's international version](/docs/not-yet#windows) is one that does.
+
+For the rest, look at what you see:
+
+- **The window is black at the first start.** Give it half a minute. Your Mac is [compiling the game's shaders](/docs/known-issues#vulkan-game-stays-black-at-its-first-start), and later starts are faster.
+- **The mouse stops at the edge of the window.** [Let the game take the pointer](/docs/window#let-a-game-take-the-pointer).
+- **It stays just under 60 frames a second.** [Turn vsync off](/docs/known-issues#direct3d-12-or-opengl-runs-below-60-fps-with-vsync-on) in the game.
+- **It quits after a while, or says the graphics device was lost.** It may have run into a [limit on memory or shaders](#memory-and-shaders).
+
+If none of that helps, turn 3D off to see whether the GPU is the cause.
+
+## Turn 3D acceleration off
+
+Do this when Windows shows a black or frozen screen, or when a program works only without the GPU. Everything then draws on the processor, which is slower but still supports Direct3D 9, 11, and 12.
+
+1. Shut the machine down.
+2. Choose **Machine > Machine Settings**, then click **Display**.
+3. Turn off **3D Acceleration** and start the machine.
+
+In Terminal, run `osmates vm set win --no-3d`, and `--3d` to turn it on again. `osmates vm create` takes `--no-3d` too.
+
+The guest agent removes the driver at the next start, so the picture may look coarse for a few seconds.
+
+## Suspend with 3D on
+
+Save your work before you suspend Windows or take a snapshot with memory. OSMates can't save what's in the GPU, so the guest agent stops it first and starts it again afterwards. To your programs, that looks like the graphics driver being updated under them, and most don't survive it. Notepad, Paint, Settings, Terminal, and File Explorer windows all quit, because Windows' own apps draw with Direct3D too.
+
+Windows brings back its taskbar, Start, and Search by itself. Edge stays open but draws in software until you quit and reopen it, and a page with WebGL has to be reloaded.
+
+After you resume, the desktop is black for a while. That's normally 5 to 15 seconds, and now and then up to a minute and a half. Windows is starting its shell again, and pressing keys doesn't speed it up.
+
+Automatic snapshots don't do this to you. For a machine with 3D on they save only the disk, even if you turned on **Include Memory**, so your programs keep running.
+
+If OSMates refuses to suspend, it says why. It needs the guest agent to answer, and a paused machine has to be resumed first.
+
+If you suspend often and don't need the GPU, turn 3D off. Suspending then leaves your apps open.
+
+## Memory and shaders
+
+All 3D programs in a machine share a memory limit: half of your Mac's memory, or more if the machine itself is small enough to leave more free. When they go over it, the program that holds the most loses the GPU.
+
+Your Mac also keeps the shaders it has compiled for a machine, up to 4 GiB, so programs start faster the next time. A machine that writes more than that loses the GPU for its running programs, and its shaders start again from nothing. The 16 machines that used 3D most recently keep theirs. Deleting a machine or reverting it to a snapshot clears them, so expect the first start after a revert to be slow.
+
+When the GPU doesn't answer for 2 seconds, Windows resets it, and the program that used it loses the device. If the reset doesn't help, Windows stops with bugcheck `0x116` and restarts.

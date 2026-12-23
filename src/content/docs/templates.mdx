@@ -1,0 +1,91 @@
+---
+title: Make machines from a template
+description: Set a machine up once, then start every new one from there.
+---
+
+If you keep installing the same tools in every new machine, do it once more and make that machine a template. Each new machine then starts out ready, and takes almost no space until it changes something.
+
+## Make a template
+
+Set the machine up the way you want the others to start, and shut it down. Then select it in the library and choose **Machine > Make Template**, or run:
+
+```sh
+osmates template make base
+```
+
+The machine moves to **Templates** in the sidebar. It never starts from there, and you can't change its settings, take snapshots of it, or compact its disk. That's the point: every machine you make from it gets the same thing.
+
+Everything on the disk goes into every copy, including accounts you're signed in to and keys you've saved.
+
+OSMates refuses to make a template of a machine that's running or suspended, is temporary, [roams](/docs/roaming) between your Macs, or belongs to a program that made it.
+
+### Windows templates
+
+:::note
+Templates lose their TPM from OSMates 0.9.0, which isn't out yet. In the current version a template keeps it, and every machine made from the template gets a copy.
+:::
+
+Making a Windows template deletes the machine's TPM, and the TPMs in its snapshots. Otherwise every machine made from it would share one set of secrets. Each new machine gets its own TPM at its first start.
+
+:::caution
+If BitLocker is on, save its recovery key before you make the template. Every machine made from it asks for that key, and so does the template when you turn it back into a machine. Windows Hello has to be set up again too.
+:::
+
+## Make a machine from a template
+
+Select the template, choose **Machine > New Machine from Template**, enter a name, and click **Create**. Your templates also show in **File > New Machine**. In Terminal, clone it:
+
+```sh
+osmates vm clone base web
+```
+
+To start from one of the template's snapshots instead of its disk, add `--snapshot`.
+
+The first start can take a little longer than usual, up to about 20 seconds for a Windows disk that's in many pieces, while OSMates prepares the disk. After that it starts like any other machine.
+
+AI agents see your templates in `vm_list` and can clone them, but only you can make one. To use a template on another Mac, [push it to a registry](/docs/registries).
+
+## Change or delete a template
+
+A template has to become a machine again before you can change it:
+
+1. Select the template and choose **Machine > Turn Back into Machine**.
+2. Start it, make your changes, and shut it down.
+3. Choose **Machine > Make Template** again.
+
+Machines you made earlier keep their disks as they are. Only new ones get the change. `osmates template list` shows which machines came from each template, and lists the ones made before the change apart.
+
+Delete a template with **Machine > Delete Machine**. Its machines keep working, because they hold on to the blocks they share with it. For the same reason, the space only comes back once they're gone too.
+
+## The template for agents
+
+Some commands don't say which machine to clone:
+
+```sh
+osmates run -- make test
+osmates vm clone scratch --preset agent-sandbox
+```
+
+They clone `agent-linux`, a small Debian 13 template without a desktop. It has the guest agent, 2 CPUs, 1 GiB of memory, and an 8 GiB disk.
+
+You have it already if you chose Machines for my AI agents or Both in the [welcome window](/docs/quickstart#choose-what-its-for). If not, the first of these commands makes it, which adds a minute or two. An agent can't trigger that: its `vm_run` and `vm_clone` fail until the template exists. So if you skipped it, make it yourself:
+
+```sh
+osmates vm create agent-linux --image agent-linux
+```
+
+### Add your own tools to it
+
+Turn `agent-linux` back into a machine, start it, and install what you need. Before you shut it down, empty its machine ID, so each clone makes one of its own:
+
+```sh
+osmates vm exec agent-linux -- truncate -s 0 /etc/machine-id
+```
+
+Then shut it down and make it a template again. Do this when no agent is working: while `agent-linux` is a machine, a command that needs the template makes another one.
+
+To start over, delete the template. The next command that needs it makes a fresh one.
+
+Change `agent-linux` itself, not a clone of it. OSMates never uses a template that was made from a clone, so that something you put in a machine of your own can't end up in every sandbox.
+
+For a macOS template with Xcode, see [Run Xcode tests in a macOS machine](/docs/macos-xcode).

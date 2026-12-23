@@ -1,0 +1,185 @@
+---
+title: Troubleshoot by symptom
+description: Find what you're seeing in the lists below, and go straight to the section that fixes it.
+---
+
+Before you search this page, select the machine in the library. If OSMates knows what's wrong, the overview says so and has a button that helps. Terminal shows the same and more:
+
+```sh
+osmates vm info dev
+osmates vm events dev
+```
+
+The first command says what state the machine is in and how to recover it if it failed. The second lists what happened to it.
+
+If that doesn't settle it, look for your symptom here. The groups follow the order in which you'd meet them, from opening the app to using machines from elsewhere.
+
+## The app or a command doesn't work
+
+| What you see | Where to go |
+|---|---|
+| A message where the library should be | [If a message replaces the library](/docs/app#if-a-message-replaces-the-library) |
+| Terminal doesn't find `osmates` | [Add the command line](/docs/install#add-the-command-line) |
+| A command fails, or names another copy of the app | [If a command fails](/docs/command-line#if-a-command-fails) |
+| An update doesn't finish | [Finish an update with machines running](/docs/update#finish-an-update-with-machines-running) |
+| A new version works worse than the old one | [Go back to an earlier version](/docs/update#go-back-to-an-earlier-version) |
+| Pro or Team features stopped working | [If your plan ends](/docs/editions#if-your-plan-ends), or [Work offline](/docs/account#work-offline) if the Mac hasn't been online |
+| A shortcut doesn't run | [If a shortcut doesn't run](/docs/shortcuts#if-a-shortcut-doesnt-run) |
+
+## A new machine isn't created
+
+| What you see | Where to go |
+|---|---|
+| The creation stops, or a download breaks off | [If creating a machine stops](/docs/create-machine#if-creating-a-machine-stops) |
+| A Windows ISO is refused, or Setup doesn't start from it | [If the ISO won't install](/docs/windows#if-the-iso-wont-install) |
+| A Linux image is refused | [Images that won't start](/docs/linux-iso#images-that-wont-start) |
+| After an installation from an ISO, there's nothing to start from | [If the machine has nothing to start from](/docs/linux-iso#if-the-machine-has-nothing-to-start-from) |
+| An imported Windows machine stops at BitLocker or at `0x7B` | [If you didn't prepare it](/docs/import-machine#if-you-didnt-prepare-it) |
+| An imported Linux machine has no network | [Imported Linux machine has no network](/docs/known-issues#imported-linux-machine-has-no-network) |
+
+## A machine doesn't start
+
+| What you see | Where to go |
+|---|---|
+| Not enough free space | [Keep room on your Mac](/docs/storage#keep-room-on-your-mac) |
+| The network didn't answer | [Start a machine whose network doesn't start](/docs/network#start-a-machine-whose-network-doesnt-start) |
+| Windows shows a recovery screen, stays black, or keeps restarting | [If Windows won't start](/docs/windows-maintain#if-windows-wont-start) |
+| Linux stops with a kernel panic | [A Linux machine's kernel panics](#a-linux-machines-kernel-panics) |
+| macOS stays black after an update | [macOS machine breaks after an update](/docs/known-issues#macos-machine-breaks-after-an-update) |
+| A third macOS machine waits or is refused | [Run two macOS machines at once](/docs/macos#run-two-macos-machines-at-once) |
+| The TPM's state is sealed with a key this Mac can't open | [Start the machine on another Mac](/docs/recovery-key#start-the-machine-on-another-mac) |
+| The recovery key doesn't open the machine | [If the key is refused](/docs/recovery-key#if-the-key-is-refused) |
+| The TPM's state is missing | [If the TPM state is missing](/docs/recovery-key#if-the-tpm-state-is-missing) |
+| The machine is **Offline** | [Before you unplug the drive](/docs/storage#before-you-unplug-the-drive) |
+| It didn't start when you logged in | [If a machine didn't start at login](/docs/power#if-a-machine-didnt-start-at-login) |
+
+## The guest agent doesn't answer
+
+Without its guest agent, a machine still runs, but you can't copy files, run commands from your Mac, or let an AI agent work in it properly. [Install the guest agent](/docs/guest-agent#install-it) if the machine never had it. In Windows, it may be there and blocked:
+
+- [Check Smart App Control](/docs/guest-agent#check-smart-app-control), which can refuse the agent because it isn't signed.
+- [If Defender reports the guest agent](/docs/guest-agent#if-defender-reports-the-guest-agent).
+- [Allow it in a domain or with Intune](/docs/guest-agent#allow-it-in-a-domain-or-with-intune) on a Windows your organization manages.
+
+## The screen, keyboard, or pointer is wrong
+
+| What you see | Where to go |
+|---|---|
+| A game or 3D program doesn't run in Windows | [If a game doesn't run](/docs/windows-graphics#if-a-game-doesnt-run) |
+| The pointer leaves the window while you play | [Let a game take the pointer](/docs/window#let-a-game-take-the-pointer) |
+| The pointer works on one display only | [If the pointer works on one display only](/docs/displays#if-the-pointer-works-on-one-display-only) |
+| Linux is blurry, or everything is tiny | [Draw sharp on a Retina screen](/docs/linux-graphics#draw-sharp-on-a-retina-screen) |
+| A Vulkan program fails in Linux | [What programs get](/docs/linux-graphics#what-programs-get) |
+| macOS on your Mac takes a shortcut you meant for the guest | [Send keys that macOS keeps](/docs/keyboard#send-keys-that-macos-keeps) |
+| Keys type the wrong characters | [Type with another keyboard layout](/docs/keyboard#type-with-another-keyboard-layout) |
+| An app from a Windows machine doesn't open in its own window | [If it doesn't start](/docs/apps-only#if-it-doesnt-start) |
+| Web pages stay white in a macOS machine | [Web pages stay blank in macOS 27](/docs/known-issues#web-pages-stay-blank-in-macos-27) |
+| The camera's picture is black | [If the picture is black](/docs/camera#if-the-picture-is-black) |
+| An older Linux desktop can't be locked | [An older Linux desktop has no lock screen](#an-older-linux-desktop-has-no-lock-screen) |
+
+## The machine isn't on the network
+
+| What you see | Where to go |
+|---|---|
+| **No Internet Connection** in the window | [If a machine isn't online](/docs/network#if-a-machine-isnt-online) |
+| Some connections hang or reset | [Connections stall when your Mac's MTU is below 1500](/docs/known-issues#connections-stall-when-your-macs-mtu-is-below-1500) |
+| A site or server is refused, and others work | [Review network activity](/docs/egress#review-network-activity), to see whether a rule blocks it |
+| `osmates ssh` refuses the host key | [Connect with ssh](/docs/ssh) |
+| A credential gets a 401 | [Credential is refused on a machine with Open access](/docs/known-issues#credential-is-refused-on-a-machine-with-open-access) |
+| A program doesn't trust the certificate on a host you granted | [If a program refuses the certificate](/docs/credentials#if-a-program-refuses-the-certificate) |
+
+## Files, discs, or USB devices don't come across
+
+| What you see | Where to go |
+|---|---|
+| A shared folder shows old content | [If the guest shows old content](/docs/files#if-the-guest-shows-old-content) |
+| A program doesn't notice deleted files | [Shared folder doesn't report deleted files](/docs/known-issues#shared-folder-doesnt-report-deleted-files) |
+| Windows says "Error performing inpage operation" | [If a read from a Windows shared folder fails](/docs/known-issues#if-a-read-from-a-windows-shared-folder-fails) |
+| What you copy doesn't arrive on the other side | [Share the clipboard](/docs/files#share-the-clipboard) |
+| macOS won't open an app or script you copied out | [Open files copied from a guest](/docs/files#open-files-copied-from-a-guest) |
+| A disc doesn't go in | [If a disc won't go in](/docs/window#if-a-disc-wont-go-in) |
+| A USB device is refused | [If a machine refuses a device](/docs/usb#if-a-machine-refuses-a-device) |
+
+## Space runs out, or a machine pauses
+
+| What you see | Where to go |
+|---|---|
+| Your Mac is full, or machines pause by themselves | [Keep room on your Mac](/docs/storage#keep-room-on-your-mac) |
+| The disk is full inside the machine | [Grow a disk](/docs/storage#grow-a-disk) |
+| macOS keeps OSMates from reading a drive | [If OSMates can't read a drive](/docs/storage#if-osmates-cant-read-a-drive) |
+| A snapshot fails, or doesn't include memory | [If a snapshot won't work](/docs/snapshots#if-a-snapshot-wont-work) |
+| Windows freezes when you take a snapshot or clone it | [Windows stalls around snapshots](/docs/known-issues#windows-stalls-around-snapshots) |
+| **Suspend** is dimmed in Linux | [Linux machine can't suspend or keep memory in a snapshot](/docs/known-issues#linux-machine-cant-suspend-or-keep-memory-in-a-snapshot), or [3D acceleration is on](/docs/linux-graphics#limits) |
+
+## An AI agent can't do its work
+
+| What you see | Where to go |
+|---|---|
+| Your agent isn't listed in OSMates | [If your agent isn't listed](/docs/agents#if-your-agent-isnt-listed) |
+| The agent doesn't list OSMates | [If an agent doesn't list OSMates](/docs/agent-policies#if-an-agent-doesnt-list-osmates), when your organization limits MCP servers |
+| It can't control the machine | [If an agent can't take control](/docs/agent-control#if-an-agent-cant-take-control) |
+| OSMates asks you again for every command | [If each command opens a new question](/docs/agent-cli#if-each-command-opens-a-new-question) |
+| Its sandbox locks or goes dark | [If the screen locks or sleeps](/docs/agent-sandbox#if-the-screen-locks-or-sleeps) |
+| It misses controls in a Linux app | [Linux controls have no position](/docs/known-issues#linux-controls-have-no-position) and the entries after it |
+| A cloud client doesn't connect | [If a client doesn't connect](/docs/cloud-clients#if-a-client-doesnt-connect) |
+| `osmates run` doesn't start, or leaves a clone | [If a run doesn't start](/docs/run#if-a-run-doesnt-start) |
+| Hermes leaves a clone | [If a clone stays](/docs/hermes#if-a-clone-stays) |
+
+## Another Mac or a store doesn't work
+
+| What you see | Where to go |
+|---|---|
+| The Mac isn't in the list | [Mac isn't found when pairing](/docs/known-issues#mac-isnt-found-when-pairing) |
+| A paired Mac doesn't answer | [Keep the other Mac reachable](/docs/remote#keep-the-other-mac-reachable) |
+| The pairing key can't be used | [If a Mac can't use its pairing key](/docs/remote#if-a-mac-cant-use-its-pairing-key) |
+| A roaming machine is still on the other Mac | [If you forgot to park it](/docs/roaming#if-you-forgot-to-park-it) |
+| A move or checkpoint was cut off | [If the connection dropped in the middle](/docs/roaming-status#if-the-connection-dropped-in-the-middle) |
+| A new store fails its test | [If OSMates doesn't accept the store](/docs/roaming-store#if-osmates-doesnt-accept-the-store) |
+| A store that worked can't be used | [If a store can't be used](/docs/roaming-status#if-a-store-cant-be-used) |
+| **No Pointer in Its Store** | [If the store lost track of a machine](/docs/roaming-status#if-the-store-lost-track-of-a-machine) |
+
+If you manage the Macs of an organization, look at [wrong values in a profile](/docs/organization-policy#if-a-key-has-a-wrong-value), [an inventory script without an answer](/docs/mdm-inventory#if-the-script-prints-osmates-didnt-answer), [missing audit exports](/docs/audit-export#if-an-export-is-missing), or [a Mac that doesn't ask to join the team](/docs/team-macs#if-a-mac-doesnt-ask).
+
+## A Linux machine's kernel panics
+
+When the kernel stops and doesn't recover, the machine shows as failed. Read what it said in the console log:
+
+```sh
+osmates vm logs dev --source console
+```
+
+A panic in the first second, with `free_initmem` in the log, is [a known bug](/docs/known-issues#linux-machine-panics-at-start) that depends on how much memory the machine has. Changing that fixes it.
+
+If the panics began with a kernel or driver update, [revert to a snapshot](/docs/snapshots#take-and-revert-snapshots) from before it.
+
+If the log has nothing from the kernel, the machine may not be sending it. On Apple Virtualization, a machine made from a disk image does so only from its second start, so start it again and look once more. [Linux console log has no kernel messages](/docs/known-issues#linux-console-log-has-no-kernel-messages) covers the systems that need a kernel option for it.
+
+## An older Linux desktop has no lock screen
+
+If OSMates didn't ask you for a password when you created the desktop, its account has none, and the lock screen is off because you couldn't unlock it again. So give the account a password first:
+
+```sh
+osmates ssh dev
+sudo passwd "$USER"
+```
+
+Then turn on the lock screen for your desktop.
+
+**Debian 13 Desktop** needs a screen locker, which OSMates had kept out. Install it in the machine, then log out and in again:
+
+```sh
+sudo rm /etc/apt/preferences.d/osmates-desktop
+sudo apt-get install light-locker
+```
+
+**Omarchy** has one that's turned off:
+
+1. In the machine, run `omarchy plugin enable omarchy.lock`.
+2. In `~/.config/hypr/bindings.lua`, remove the line `hl.unbind("SUPER + CTRL + L")`.
+3. In `~/.config/omarchy/extensions/omarchy-menu.jsonc`, remove the `"system.lock"` entry.
+
+From then on, [lock the screen](/docs/linux-desktop#lock-the-screen) as on a new desktop.
+
+## If your problem isn't here
+
+Look through the [known issues](/docs/known-issues), which have the problems we can't fix yet, and [what doesn't work yet](/docs/not-yet), for things that aren't meant to work today. If it's in neither, [report it](/docs/report-a-problem). For a machine that's still running, collect the diagnostics before you shut it down, because some of its logs are gone afterwards.

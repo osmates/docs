@@ -1,0 +1,22 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+  name: string;
+  alt: string;
+  width?: number;
+}
+
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/screens/*.webp", { eager: true });
+const { name, alt, width } = Astro.props;
+const [light, dark] = ["light", "dark"].map((theme) => {
+  const file = files[`../assets/screens/${name}-${theme}.webp`];
+  if (!file) throw new Error(`src/assets/screens/${name}-${theme}.webp is missing`);
+  return file.default;
+});
+const style = width ? `max-width: min(100%, ${width}px)` : undefined;
+---
+
+<Image src={light} alt={alt} class="screenshot dark:sl-hidden" style={style} />
+<Image src={dark} alt={alt} class="screenshot light:sl-hidden" style={style} />

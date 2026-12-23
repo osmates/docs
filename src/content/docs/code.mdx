@@ -1,0 +1,118 @@
+---
+title: Run Claude Code or Codex inside a machine
+description: Give a coding agent a copy of your project in its own Linux machine, and get the changes back as a patch.
+---
+
+Let a coding agent run whatever it wants, in a machine where your Mac's files and keys aren't. It works on a copy of your project, and you take back the changes you like.
+
+## Open a project
+
+```sh
+cd ~/Projects/shop
+osmates code .
+```
+
+The first time takes a few minutes. OSMates makes a Linux machine named `shop-code`, copies your folder into it, installs Claude Code, and opens it in the copy. After that, the same command opens it in seconds.
+
+The machine has 4 CPUs, 4 GiB of memory, and a 32 GiB disk. It keeps running after you quit the agent, so stop it when you're done:
+
+```sh
+osmates vm stop shop-code
+```
+
+For a shell in it, run `osmates ssh shop-code`.
+
+To use Codex, add `--agent codex`. OSMates remembers the last one you used. Anything after `--` goes to the agent itself, such as `osmates code . -- --resume`.
+
+### What the agent can reach
+
+It gets a copy of the folder, not a share. It can't see the rest of your Mac or your clipboard, and your later edits on the Mac don't reach the copy.
+
+On the network it reaches package registries, GitHub, and the model APIs, but not your Mac or your local network. When a build needs another host, allow it:
+
+```sh
+osmates vm egress shop-code --allow registry.example.com
+```
+
+It can send your code to any host on that list, as it could from your Mac. The machine protects everything you didn't copy in.
+
+## Keep your API key on your Mac
+
+The agent needs a way to sign in. The best one is a [credential](/docs/credentials): the key stays in your Keychain, and the machine only gets a placeholder. This needs [OSMates Pro](/docs/editions#what-pro-adds).
+
+Add the key once. For Claude Code:
+
+```sh
+osmates credential add anthropic --host api.anthropic.com --header x-api-key --variable ANTHROPIC_API_KEY
+```
+
+For Codex:
+
+```sh
+osmates credential add openai --host api.openai.com --header Authorization --prefix "Bearer " --variable OPENAI_API_KEY
+```
+
+From then on, each `osmates code` grants the key to the machine for another 24 hours. When Claude Code says it found an API key and asks whether to use it, say yes. If you'd put a key in the machine's `~/.profile` earlier, remove it.
+
+Until the grant ends, anything in the machine can use the key with that API. To end it now, run `osmates credential revoke anthropic shop-code`. The next `osmates code` grants it again, unless you also run `osmates credential remove anthropic`.
+
+## Sign in without a credential
+
+Without Pro, or with a subscription instead of a key, the sign-in lives in the machine. Anything that runs there can read it.
+
+For an API key, add it to the account's profile. Codex reads `OPENAI_API_KEY` instead:
+
+```sh
+osmates ssh shop-code
+echo 'export ANTHROPIC_API_KEY=<key>' >> ~/.profile
+```
+
+A Claude or ChatGPT subscription signs in through hosts the machine can't reach yet. `osmates code` prints the `osmates vm egress` command that allows them, so run that first. For Claude Code, then sign in as it asks. For Codex, turn on device code sign-in in ChatGPT's security settings, then run `codex login --device-auth` in the machine.
+
+## Take the changes back
+
+Nothing the agent writes reaches your folder until you apply it:
+
+```sh
+osmates workspace diff shop-code
+git apply shop-code-*.patch
+```
+
+The first command writes two files: the patch, and a report beside it that ends in `.json`. Read the report before you apply the patch. It lists the changed files that could run on your Mac, such as Git hooks, `CLAUDE.md`, CI files, and build scripts. Those are where a bad change would do its harm.
+
+Each patch has every change since the folder first went in, so a later one includes the earlier ones.
+
+## Undo a session
+
+OSMates takes a snapshot each time you open the project. If the agent made a mess, go back to the start of its latest session:
+
+```sh
+osmates code --undo .
+```
+
+This takes back everything in the machine since then, including packages it installed and a sign-in. Files on your Mac and granted credentials stay as they are. OSMates saves the current state first, so you can change your mind. A running machine restarts.
+
+You can go back up to 5 sessions, or as many as the machine's [Keep setting](/docs/snapshots#schedule-automatic-snapshots) says, from its Snapshots view.
+
+## Use a machine you already have
+
+```sh
+osmates code . --vm agents
+```
+
+This uses your Linux machine `agents`, or makes one with that name. The machine keeps the network access and shared folders you gave it, so check those first. OSMates refuses a template, a temporary machine, or a machine that already holds another folder.
+
+## Work on a copy of a repository
+
+You can use the copy and patch without `osmates code`, for any running machine and any agent, or for your own work:
+
+```sh
+osmates workspace push dev ~/Projects/app
+osmates workspace diff dev
+```
+
+The copy goes into the account's home folder. `--to` puts it somewhere else.
+
+From a Git repository, OSMates copies the tracked files, the new ones Git doesn't ignore, and the history. It leaves out credentials and your Mac's own Git settings. Files such as `.env` stay behind if Git ignores them, so the project may need some setup in the machine. A folder that isn't a repository goes in whole.
+
+A machine holds one such copy. To start over with another folder, add `--replace`. If you haven't taken the old one's changes yet, do that first.

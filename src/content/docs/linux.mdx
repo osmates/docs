@@ -1,0 +1,98 @@
+---
+title: Create a Linux server
+description: Create a Debian, Ubuntu, or Fedora server from its cloud image, or install one from the distribution's own server ISO.
+---
+
+import { TabItem, Tabs } from "@astrojs/starlight/components";
+
+A server is the quickest Linux machine to get. It starts from the image the distribution publishes for clouds, has no desktop, and is ready for SSH when it comes up.
+
+## Create a server
+
+<Tabs>
+<TabItem label="In the app">
+
+1. Choose **File > New Machine**.
+2. Select **Debian**, **Ubuntu**, or **Fedora**, and set **Edition** to **Server**.
+3. Enter a **Name**, then click **Create**.
+
+</TabItem>
+<TabItem label="In Terminal">
+
+```sh
+osmates vm create dev --image debian-13 --start
+```
+
+Use `ubuntu-26.04` or `fedora-44` for the others.
+
+</TabItem>
+</Tabs>
+
+The first machine downloads its image: 303 MB for Debian, 928 MB for Ubuntu, and about 630 MB for Fedora. Later ones reuse it.
+
+When it's running, open a shell or run a command:
+
+```sh
+osmates ssh dev
+osmates vm exec dev -- uname -a
+```
+
+The account has your Mac's user name and takes the public keys in your `~/.ssh`. It can use `sudo` without a password. To name it something else, add `--user`. To choose which keys it takes, look under **Public Keys** in **Customize**, or name one with `--ssh-key ~/.ssh/id_ed25519.pub`.
+
+The language, time zone, and keyboard come from your Mac. [Set up Linux with a password, language, or user-data](/docs/cloud-init) covers changing them.
+
+## Give the account a password
+
+You don't need one to use SSH or `sudo`. Set one if you want to sign in at the machine's console or answer an administrator prompt: open **Customize** and fill in **Password** and **Verify** under **Account**. [Set a password](/docs/cloud-init#set-a-password) has the Terminal command, and what to do for a machine you already have.
+
+## Add your own user-data
+
+If you have a cloud-init file, the server can run it at its first boot. Give it `--user-data setup.yaml`, or choose it in **Customize**, as [Run your own user-data](/docs/cloud-init#run-your-own-user-data) explains.
+
+## Choose the engine
+
+Servers run on Apple Virtualization, which is what you want for [Rosetta and Secure Boot](/docs/linux-use). Choose the OSMates engine if the server needs 3D on macOS 26, sound, or your Mac's battery level. You can't switch later.
+
+In New Machine, click **Customize** and set **Engine** to **OSMates**. In Terminal:
+
+```sh
+osmates vm create dev --image debian-13 --engine hypervisor
+```
+
+[What each system supports](/docs/engines) compares the two.
+
+## Add a display
+
+A server has a text console and no screen, so its Display reads None (headless). That's fine for SSH, but not for a graphical program or an installer that draws. Give it a display when you create it, under **Display** in **Customize** or in Terminal:
+
+```sh
+osmates vm create dev --display 1600x900
+```
+
+That adds a screen, a keyboard, and a pointer, not a desktop. If a desktop is what you're after, [create one](/docs/linux-desktop). For Retina and 3D, see [3D and Retina in Linux](/docs/linux-graphics).
+
+## Install from a server ISO
+
+The cloud image suits most servers. Use the ISO when you want what the distribution's own installer sets up, or when you want CentOS Stream or openSUSE Leap, which OSMates has only as ISOs.
+
+Create it as above, but choose the edition **Server ISO** for Ubuntu or Fedora, or select **CentOS Stream** or **openSUSE Leap**. The installer runs without asking you anything and takes the whole disk.
+
+| System | `--image` | Download | Installs from |
+|---|---|---|---|
+| Ubuntu Server 26.04 LTS | `ubuntu-26.04-server-iso` | 3.1 GB | The ISO, plus security updates when online |
+| Fedora Server 44 | `fedora-44-server-iso` | 3.7 GB | The ISO, no network needed |
+| CentOS Stream 10 | `centos-stream-10-iso` | 1 GB | CentOS's mirrors, so it needs a network |
+| openSUSE Leap 16.0 | `opensuse-leap-16.0-iso` | 4.6 GB | The ISO, no network needed |
+
+You get the same account, keys, and optional password as on a cloud image. These differ:
+
+- They take no user-data, always run on Apple Virtualization, and are created with Secure Boot off.
+- Fedora Server comes in every language. Fedora's cloud image has only English.
+- openSUSE takes only the first of your keyboard layouts. It sets up Btrfs with snapshots, and no swap.
+- Fedora Server and openSUSE wait 60 seconds at their boot menu, so an unmoving screen at first is normal.
+
+OSMates checks each ISO against the checksum its vendor signed. CentOS doesn't sign its checksum, so OSMates reads it from CentOS over HTTPS.
+
+## Make one from any disk image
+
+For Alpine, or another system that publishes an Arm64 disk image, see [Install another Linux from an ISO or disk image](/docs/linux-iso#start-from-a-disk-image).

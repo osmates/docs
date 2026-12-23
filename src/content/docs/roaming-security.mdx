@@ -1,0 +1,89 @@
+---
+title: Keys and security of a store
+description: Who can read what in a store, how to replace a leaked key, and how to take a Mac out.
+banner:
+  content: This needs OSMates 0.9.0, which isn't out yet.
+sidebar:
+  badge: "0.9.0"
+---
+
+Your roaming machines sit on somebody else's servers, so it's fair to ask who can get at them. Three things give access, and they aren't equal:
+
+- **An access key**, from your provider, reads and writes objects in the bucket. The objects are encrypted, so the key alone doesn't open a machine. It can do damage, though.
+- **A Mac of the store** can open every machine in it. Each one has its own key, which stays on that Mac.
+- **The recovery key** also opens every machine, and lets any Mac join the store without asking.
+
+To read a machine, someone needs an access key and one of the other two.
+
+## What others can see
+
+A Mac encrypts everything before it sends it: disks, files, the lists of what's in each checkpoint, and the names of your machines and Macs. When it parks a Windows machine, it also deletes the TPM from its own copy.
+
+Your provider, and anyone with an access key, still sees that the store exists. That means the size and time of each object, under a random name, the public key of each Mac, and when a Mac asks to join.
+
+## What a leaked access key can do
+
+Someone with an access key can't read your machines or make up a checkpoint, because the Macs sign what they write. But they can delete objects, hold them back, or put old ones back:
+
+- **Deleting** can cost you a parked machine, if no Mac's copy has all of it.
+- **Putting back an old state** can mislead a Mac. A Mac refuses a checkpoint older than one it has seen, but one that hasn't seen the newer one could take a machine that's running elsewhere. You'd have two copies until the first Mac reads the store.
+
+If a key leaks, or stops working, replace it.
+
+### Replace an access key
+
+Make a new key for that Mac at your provider. On the Mac, choose **OSMates > Settings**, click **Roaming**, then **Replace Access Key**, enter the new one, and click **Replace**. Or:
+
+```sh
+osmates roam store credential home --access-key-id <id>
+```
+
+OSMates only accepts the key if it opens the same store. Once it does, delete the old key at your provider.
+
+## Remove a Mac
+
+Do this when you sell a Mac, or lose one. The order matters:
+
+1. At your provider, delete that Mac's access key. Without this step, the Mac can still delete everything in the store.
+2. On another Mac of the store, choose **OSMates > Settings**, then click **Roaming**.
+3. Click **Remove** beside the Mac, and confirm.
+
+```sh
+osmates roam devices remove <device>
+```
+
+`osmates roam devices` lists the IDs. From then on, new checkpoints are sealed with keys that the removed Mac doesn't have, so the next checkpoint of each machine sends it whole. The Mac's own keys still open what was stored before, which is why its access key has to go.
+
+If the Mac still had a machine, [take the machine](/docs/roaming#if-you-forgot-to-park-it) on another Mac.
+
+To remove the Mac you're using, change the order. Park its machines first, then run the command with its own ID, and delete its access key last. After that you can [remove the store](#remove-a-store-from-a-mac) from its settings.
+
+## Replace the store's recovery key
+
+Replace it if it leaked, or if you can't find it anymore. In **Roaming** settings, click **Replace Recovery Key**, confirm, and save the new key in your password manager.
+
+```sh
+osmates recovery-key create --replace --store home
+```
+
+The old key can't be taken back from checkpoints that are already stored. It opens those until the store deletes them to make room for newer ones. If you're worried that somebody has both the old key and an access key, replace the access keys too, then send a checkpoint of each machine. It's sent whole the first time.
+
+## Use the store's recovery key on this Mac
+
+Windows machines that don't roam need a [recovery key](/docs/recovery-key) too, if you ever want to start them on another Mac. If this Mac doesn't have a key for that, it can use the store's, and you have one key less to keep.
+
+When you typed the store's key on this Mac, that's already done. If another Mac made the key, OSMates offers it: click **Use Store's Key**, or **Create My Own** if you'd rather keep them apart.
+
+```sh
+osmates recovery-key use --store home
+```
+
+## Remove a store from a Mac
+
+First park the store's machines on this Mac, or stop roaming them. Then, in **Roaming** settings, click **Remove Store** and confirm, or run:
+
+```sh
+osmates roam store remove home
+```
+
+This only disconnects the Mac. What's in the bucket stays there for your other Macs, and copies that were parked here stay parked. If you're done with the store altogether, delete the bucket at your provider afterward. That deletes every machine that's parked in it.

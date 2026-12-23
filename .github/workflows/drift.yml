@@ -1,87 +1,28 @@
 name: Drift
 
-# Not on pull requests: it reads the app's main, so an app change would turn unrelated pull requests red.
+# Checks the pages against the app's main every night. Not on pull requests, which an app change would turn red.
 on:
   schedule:
     - cron: '23 5 * * *'
   workflow_dispatch:
 
-# Queued, not canceled: two runs at once could each open an issue.
-concurrency:
-  group: drift
-  cancel-in-progress: false
-
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   drift:
-    name: Check the guide against the app's main
+    name: Check the docs against the app's main
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: read
-      issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '26'
-
-      - name: Copy the reference from the app's main
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: node scripts/update-reference.ts --commit main --out "$RUNNER_TEMP/reference"
-
-      - name: Check the guide
-        id: check
-        run: |
-          echo "commit=$(jq -r .commit "$RUNNER_TEMP/reference/reference.lock.json")" >> "$GITHUB_OUTPUT"
-          set +e
-          node scripts/check-guide.ts --reference "$RUNNER_TEMP/reference" > "$RUNNER_TEMP/output.txt" 2>&1
-          echo "status=$?" >> "$GITHUB_OUTPUT"
-          cat "$RUNNER_TEMP/output.txt"
-
-      - name: Open, update or close the issue
-        env:
-          GH_TOKEN: ${{ github.token }}
-          STATUS: ${{ steps.check.outputs.status }}
-          COMMIT: ${{ steps.check.outputs.commit }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          TITLE: The guide drifts from the app's main
-        run: |
-          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 100 \
-            --json number,title --jq 'map(select(.title == env.TITLE)) | first | .number // empty')
-
-          if [ "$STATUS" = 0 ]; then
-            if [ -n "$number" ]; then
-              gh issue close "$number" --repo "$GITHUB_REPOSITORY" \
-                --comment "Passes against osmates/osmates@$COMMIT: $RUN_URL"
-            fi
-            exit 0
-          fi
-
-          body="$RUNNER_TEMP/body.md"
-          {
-            echo "\`scripts/check-guide.ts\` fails against osmates/osmates@$COMMIT: $RUN_URL"
-            echo
-            echo '```text'
-            head -n 300 "$RUNNER_TEMP/output.txt"
-            echo '```'
-            echo
-            echo "Fix the guide and run \`npm run update-reference\` in one pull request. The next passing run closes this issue."
-          } > "$body"
-
-          if [ -n "$number" ]; then
-            gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body-file "$body"
-          else
-            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$body"
-          fi
-
-      - name: Fail on drift
-        if: steps.check.outputs.status != '0'
-        run: |
-          echo "::error::The guide drifts from osmates/osmates@${{ steps.check.outputs.commit }}"
-          exit 1
+          cache: npm
+      - run: npm ci
+      - run: scripts/update-reference.sh main
+      - run: npm run check
+      - run: npm run build

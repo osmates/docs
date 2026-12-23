@@ -1,0 +1,61 @@
+---
+title: Run tests on several systems
+description: Run one script in a clone of each machine you name, and get a JUnit report for your CI server.
+---
+
+A test matrix answers "does this work everywhere?" with one command. It clones each machine you name, runs your script in the clones, deletes them, and writes one report.
+
+It needs [OSMates Pro](/docs/editions#what-pro-adds). To do the same for one machine at a time in Free, use [`osmates run`](/docs/run). If you haven't got machines to test on yet, start with the [tutorial](/docs/tutorial-test).
+
+## Run a matrix
+
+```sh
+osmates matrix win11 ubuntu fedora macos-26 macos-15 --script test.sh --script test.ps1
+```
+
+The names are your own machines or, better, [templates](/docs/templates), so every run starts from the same disks. You need at most two scripts:
+
+- A `.ps1`, `.cmd`, or `.bat` file runs on Windows.
+- Anything else runs on Linux and macOS, always with `/bin/sh`. If you need bash, call it from the script.
+
+If a machine has no script for its system, OSMates tells you before it starts anything.
+
+While it works, a line in Terminal says what each machine is doing. A failure on one doesn't stop the others, since you run a matrix to see every result. The command exits with 0 when every script did, and with 1 otherwise. Check that your script passes on the status of the program that matters: a script that ends with a successful `echo` counts as passed.
+
+Scripts run as root, or as LocalSystem in Windows. For tests that open windows, add `--desktop`, and they run as the account at the screen.
+
+Control-C stops the matrix. It deletes the clones and still writes the report before it exits with 130, so give it a moment.
+
+## Copy files in and out
+
+Your script probably needs the code it tests, and you want something back:
+
+```sh
+osmates matrix ubuntu fedora --script test.sh --copy-in ./src --copy-out results.xml
+```
+
+`src` lands beside the script, and the script starts in that folder, so `cd src` works on every system. The folder is `/tmp` on Linux and macOS, and `C:\Users\Public` in Windows. `results.xml` comes from the same place, also when the script failed.
+
+You can name another path on either option, such as `--copy-in ./src:/opt/src`. It has to make sense on all the machines in the matrix, so with Windows among them the short form is easier.
+
+## Read the report
+
+Each run makes a folder named `matrix-<date>-<time>` where you are. To choose the name, add `--to` with a new or empty folder.
+
+- `junit.xml` is for your CI server. Each machine is a test suite, and each step, such as the clone, the start, and your script, is a test case in it.
+- `<machine>/stdout.txt` and `<machine>/stderr.txt` are what the script printed, in full. The report has only the last MiB of it.
+- `<machine>/artifacts/` has the files from `--copy-out`.
+
+In the report, a failure is a script that exited with something other than 0. An error means the machine never got that far, for example because its clone didn't start, so your tests said nothing about that system. The steps after an error are marked as skipped.
+
+To use the result in a program of your own, add `--json`.
+
+## What runs at the same time
+
+OSMates runs as many clones as fit. It adds up the memory each machine is set to, keeps 4 GiB for your Mac, and takes off what running machines already use. On a 24 GB Mac with nothing else running, that leaves 20 GiB: two machines with 8 GiB and one with 4 GiB. The others wait.
+
+It goes by the memory setting, not by what a guest really uses. If your tests don't need 8 GiB, [lower the machine's memory](/docs/settings) and more of them run at once. A machine that's too large for this rule still runs, alone.
+
+Only two macOS clones run at a time, which is Apple's limit. To run fewer of everything, for example while you work on the same Mac, add `--parallel 2`.
+
+The [command reference](/docs/cli/matrix) lists every option.

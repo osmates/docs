@@ -1,0 +1,79 @@
+---
+title: Find your way around
+description: "The parts of the OSMates app: the library, a machine's overview, the menu bar item, settings, and notifications."
+---
+
+OSMates has one main window, the library, and one window for each machine you have open. Closing any of them doesn't stop a machine. Machines run in the background until you suspend them or shut them down.
+
+## Find a machine
+
+The library's sidebar lists your machines. Double-click one to start it, or to open its window if it's running. A machine without a display, such as a Linux server, opens in Terminal instead.
+
+Other sections show up in the sidebar when there's something in them:
+
+- **Templates** are machines you make copies of. See [Make templates](/docs/templates).
+- **Temporary** machines are deleted when they stop. `osmates run` makes these, and so can agents.
+- **Not in Library** holds machines running from a file of their own.
+- **Remote Macs** are the ones you [paired](/docs/remote).
+
+**Agents** has a page each for **Permissions**, **Credentials**, **Activity**, and **Recordings**. A number beside **Permissions** means an agent is waiting for your answer.
+
+With a lot of machines, use the search field. It matches more than names: try a system, a host name, `running`, or the agent that's using the machine.
+
+For everything you can do with the selected machine, look in the **Machine** menu, where whatever isn't possible right now is dimmed. Control-click the machine for only the actions that work at the moment.
+
+**Machine > Delete Machine** deletes the disk and the snapshots with it, and there's no way back. If all you want is to [free some space](/docs/storage), there are gentler ways.
+
+## Read the overview
+
+Select a machine, and its overview shows the last screen, whether it's running, and one button for the likely next step: **Start**, **Resume**, or **Open**. If the machine has a problem, it's explained here with a button that helps. When an agent is using the machine, you see which one. For a running machine, **Connect** has the `ssh` command and the addresses.
+
+Press Command-2 for the machine's [snapshots](/docs/snapshots) and Command-1 to come back. The toolbar's **Inspector** adds the details: how much CPU, memory, and storage the machine uses, the system in it, and what it was cloned or imported from.
+
+What you can do in the machine's own window has [a page of its own](/docs/window).
+
+## Use the menu bar
+
+If you keep machines running all day, add OSMates to the menu bar. Choose **OSMates > Settings**, click **General**, and turn on **Show OSMates in the menu bar**.
+
+Its menu lists what's running, with the actions for each machine, and a menu to start another. Questions from agents come first, so you can answer without opening the library.
+
+It also changes what closing the library does. Normally, OSMates quits when you close it, and your machines keep running. With the menu bar item on, OSMates stays open.
+
+## Change OSMates settings
+
+Choose **OSMates > Settings**, or press Command-Comma. These settings are about the app and your Mac. A machine has its own, in **Machine > Machine Settings**, and [Change a machine's settings](/docs/settings) covers those.
+
+| Settings | What's there |
+|---|---|
+| **General** | The menu bar item, what happens when you quit a machine, the recovery key, the background service |
+| **Account** | [Sign in](/docs/account) for Pro or Team |
+| **Agents** | [Connect AI agents](/docs/agents) and set what they can do |
+| **Command Line** | [The `osmates` command](/docs/install#add-the-command-line), and `ssh` by machine name |
+| **Remote** | [Other Macs](/docs/remote) and [browsers in your tailnet](/docs/tailnet) |
+| **Roaming** | The stores that let a machine [move between Macs](/docs/roaming), from OSMates 0.9.0 |
+| **Storage** | Time Machine backups and downloaded images |
+| **Updates** | [Update checks and betas](/docs/update) |
+| **Privacy** | [Crash reports and usage statistics](/docs/privacy) |
+
+If you don't know where a setting is, press Command-F and type part of its name. Command-[ and Command-] go back and forward between the panes you've visited, and Settings opens on the last one next time.
+
+## Choose what notifies you
+
+OSMates notifies you when something needs you or finished while you were away: an agent's question, a long machine setup, low space or memory, a machine that stopped responding or didn't start at login, shared files that a machine changed, or an update. It won't repeat the same notification within 30 minutes.
+
+To change how they appear, open **System Settings > Notifications > OSMates**. Think twice before turning them off if you use agents, because that's how you find out one is waiting for an answer.
+
+## If a message replaces the library
+
+The library needs the background service. When it can't reach the service, a message says why, and its button is the thing to try:
+
+| Message | What to do |
+|---|---|
+| **Background Service Is Off** | Click **Turn On**. |
+| **Allow OSMates in System Settings** | Click **Open Login Items Settings** and turn on **OSMates**. |
+| **Background Service Didn't Start** | Click **Try Again**. |
+| **Background Service Isn't Responding** | Click **Try Again**. If it comes back, click **Collect Diagnostics** and [send us the archive](/docs/report-a-problem). |
+| **OSMates Is Missing a Part** | Click **Open Download Page** and install OSMates again. Your machines stay. |
+
+For anything else, the **Help** menu has this documentation, the known issues, a place to ask questions, and **Report a Problem**.

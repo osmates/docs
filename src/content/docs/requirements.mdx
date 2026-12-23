@@ -1,0 +1,35 @@
+---
+title: Requirements
+description: Which Macs run OSMates, what needs macOS 27, and which installation files you bring yourself.
+---
+
+You need a Mac with Apple silicon and macOS 26.4 or later. To check yours, choose **Apple menu > About This Mac**: the chip should be an Apple M-series one, not Intel.
+
+The other thing to check is free space, on the volume that holds your home folder. How much depends on what you want to run. Debian is the smallest system to download, at 303 MB, while Windows and macOS each need tens of gigabytes once they're installed. You don't have to work it out beforehand: New Machine tells you before it creates anything if there isn't enough room, and **Customize** shows how much the machine needs. [What each system supports](/docs/engines) lists the CPUs, memory, and disk each kind of machine starts with.
+
+Leave some room after that too, because machines grow as you use them. When the volume gets below 14 GiB, OSMates notifies you. Below 6 GiB, it won't start or clone a machine or take a snapshot. [Keep room on your Mac](/docs/storage#keep-room-on-your-mac) shows what to clear.
+
+## What needs macOS 27
+
+Windows, Linux, macOS, and FreeBSD machines all work on macOS 26, and so do snapshots, networks, and agents. Update your Mac to macOS 27 if you want one of these:
+
+- [USB devices](/docs/usb) in a machine.
+- [macOS set up for you](/docs/macos), without clicking through Setup Assistant, and the ready-made [machine for Xcode](/docs/macos-xcode).
+- [Secure Boot](/docs/linux-use#use-secure-boot) for Linux, and 3D acceleration for Linux on Apple Virtualization. Linux desktops run on the OSMates engine unless you choose otherwise, and there 3D works on macOS 26 too.
+- The CPU time a guest itself uses, in the inspector's **Usage**, for machines on the OSMates engine.
+
+Two limits come from macOS itself. To run macOS 27 in a machine, your Mac needs macOS 26.6 or later. And if a macOS machine [breaks after you update it](/docs/known-issues#macos-machine-breaks-after-an-update), the fix is in macOS 27.2 on your Mac.
+
+## Get an installation file
+
+For most systems there's nothing to get. OSMates downloads the Linux systems it lists, FreeBSD, and the newest macOS your Mac can run. To see them with their sizes, run `osmates vm images`.
+
+You bring the file yourself in these cases:
+
+| To install | Get |
+|---|---|
+| Windows 11 | Microsoft's [ISO for Arm64](https://www.microsoft.com/software-download/windows11arm64), and a license for each machine |
+| Another macOS version | Its restore image, an IPSW file |
+| Another Linux | An Arm64 ISO or disk image. A disk image can also be an HTTPS address with a checksum. |
+
+Whatever you bring has to be for Arm64, also called AArch64. A system made for Intel or AMD PCs won't start. Programs are a different matter: Windows 11 for Arm runs x64 programs by itself, and Linux can run x86_64 ones [with Rosetta](/docs/linux-use#run-x86_64-programs-with-rosetta).

@@ -1,0 +1,88 @@
+---
+title: Collect agent trajectories
+description: Let an agent try one task in many clones, and keep each attempt as a trajectory for training or evaluation.
+---
+
+One attempt at a task tells you little about an agent. With `osmates trajectory`, the agent tries the same task in as many clones as you want, each starting from the same state. For every attempt you get a trajectory: what the agent did, what it saw, and whether it succeeded.
+
+This needs [OSMates Pro](/docs/editions#what-pro-adds).
+
+## Run a task
+
+You need two things:
+
+- A machine or [template](/docs/templates) in the state where the task begins, such as an Ubuntu desktop with the right app open or installed.
+- A program that runs your agent once and ends when it's done. It drives the machine through [`osmates agent`](/docs/agent-cli), MCP, or an [SDK](/docs/sdk).
+
+[Allow that program](/docs/agent-access#give-access-before-the-agent-asks) on the source machine before you start. The clones then allow it too, and you aren't asked for each one.
+
+```sh
+osmates trajectory run ubuntu --task "Make a folder named done on the desktop" --count 4 -- ./agent.sh
+```
+
+`agent.sh` runs on your Mac, once for each clone. It reads the clone's name from `OSMATES_MACHINE` and the task from `OSMATES_TASK`. It has 30 minutes, or what you set with `--timeout <seconds>`.
+
+Each clone is deleted when the program ends, when something fails, or when you press Control-C. How many run at a time follows [the same rule as a test matrix](/docs/matrix#what-runs-at-the-same-time).
+
+The command exits with 0 when every clone gave you a trajectory. It says nothing about the task: an agent that failed four times is still four good recordings.
+
+## Decide what counts as success
+
+Unless you say otherwise, the task passed if your program exited with 0. That's the agent's own opinion of its work. It's better to look at the machine:
+
+```sh
+osmates trajectory run ubuntu --task "Make a folder named done on the desktop" --count 4 \
+    --check check.sh -- ./agent.sh
+```
+
+`check.sh` runs inside each clone after the agent is done, as an administrator, and its exit status decides: 0 is a pass. For this task it could test that the folder exists. In Windows, write it for PowerShell.
+
+## What you get
+
+The run makes a folder named `trajectories-<date>-<time>`, or the one you name with `--to`. In it, each clone has a folder:
+
+| File | What it holds |
+|---|---|
+| `entry.json` | The task, whether it passed, and the size and SHA-256 of every file |
+| `trajectory.json` | Each tool call and its result, in the ATIF format |
+| `events.jsonl` | Every click, key, and text the agent sent, with its time in the video |
+| `video/` | The screen while the agent had the machine |
+| `images/`, `trees/` | The screen, and the list of controls on it, after each step |
+| `agent/` | What your program printed |
+
+Start with `trajectory.json`, which other tools can read. `events.jsonl` is for training on raw input: positions are in the screen's own pixels, and times match the video. All the files have [schemas](/docs/api#validate-results-with-schemas).
+
+:::caution
+Trajectories contain everything that was on the screen, and every text the agent typed, passwords included. OSMates doesn't upload them anywhere. Look through them before you do.
+:::
+
+## Pack trajectories for training
+
+To gather the attempts that passed into one folder:
+
+```sh
+osmates trajectory export trajectories-2027-01-15-080000 --to dataset --outcome passed
+```
+
+Without `--outcome`, the failed ones come along, which you'll want for evaluation.
+
+OSMates checks each file against its SHA-256 while it copies. A trajectory that was changed since it was recorded is left out, and the command exits with 1 to tell you. The folder also gets `manifest.json`, a list of the attempts with their tasks and outcomes, and `SHA256SUMS`. Whoever receives the data can run `shasum -a 256 -c SHA256SUMS` to see that nothing changed on the way.
+
+## Keep one of your own sessions
+
+A session doesn't have to come from `trajectory run`. If you're working with an agent anyway, record that:
+
+1. Choose **Machine > Machine Settings**, then click **Agents**.
+2. Set **Record Agent Sessions** to **Trajectory**. In Terminal, that's `osmates vm set ubuntu --record trajectory`.
+3. Let the agent work.
+
+Afterwards, find the recording and save it as a trajectory. You say what the task was and how it went, because OSMates can't know:
+
+```sh
+osmates recordings list ubuntu
+osmates trajectory capture <recording> --task "Make a folder named done on the desktop" --outcome passed
+```
+
+With one of the other recording settings, you still get a trajectory, but without `events.jsonl`. The agent's inputs weren't kept.
+
+The [command reference](/docs/cli/trajectory/run) lists every option.

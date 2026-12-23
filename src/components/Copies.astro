@@ -1,0 +1,45 @@
+---
+const kinds = [
+  { name: "Snapshot", text: "A moment you can go back to" },
+  { name: "Clone", text: "A copy that goes its own way" },
+  { name: "Template", text: "One setup, many machines" },
+  { name: "Sandbox", text: "A clone that's deleted when it stops" },
+];
+---
+
+<figure class="diagram copies">
+  <div>
+    <svg viewBox="0 0 240 110" aria-hidden="true">
+      <path class="line" d="M20 74H214"></path>
+      <circle class="dot" cx="20" cy="74" r="6"></circle><circle class="dot accent" cx="96" cy="74" r="8"></circle><circle class="dot" cx="214" cy="74" r="6"></circle>
+      <path class="line accent" d="M208 62C184 22 126 22 102 58" marker-end="url(#copies-arrow)"></path>
+      <defs><marker id="copies-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="head accent" d="M0 0L8 4L0 8z"></path></marker></defs>
+    </svg>
+    <p><strong>{kinds[0].name}</strong><span>{kinds[0].text}</span></p>
+  </div>
+  <div>
+    <svg viewBox="0 0 240 110" aria-hidden="true">
+      <path class="line" d="M20 78H214"></path>
+      <path class="line accent" d="M84 78C112 78 104 34 134 34H214"></path>
+      <circle class="dot" cx="20" cy="78" r="6"></circle><circle class="dot" cx="84" cy="78" r="6"></circle><circle class="dot" cx="214" cy="78" r="6"></circle><circle class="dot accent" cx="214" cy="34" r="8"></circle>
+    </svg>
+    <p><strong>{kinds[1].name}</strong><span>{kinds[1].text}</span></p>
+  </div>
+  <div>
+    <svg viewBox="0 0 240 110" aria-hidden="true">
+      {[23, 55, 87].map((y) => <path class="line" d={`M72 55C120 55 110 ${y} 162 ${y}`} />)}
+      <rect class="box accent" x="20" y="33" width="58" height="44" rx="8"></rect>
+      {[23, 55, 87].map((y) => <rect class="box" x="162" y={y - 12} width="50" height="24" rx="6" />)}
+    </svg>
+    <p><strong>{kinds[2].name}</strong><span>{kinds[2].text}</span></p>
+  </div>
+  <div>
+    <svg viewBox="0 0 240 110" aria-hidden="true">
+      <path class="line" d="M20 78H214"></path>
+      <path class="line accent dashed" d="M84 78C112 78 104 34 134 34H186"></path>
+      <circle class="dot" cx="20" cy="78" r="6"></circle><circle class="dot" cx="84" cy="78" r="6"></circle><circle class="dot" cx="214" cy="78" r="6"></circle>
+      <path class="line accent" d="M190 26L206 42M206 26L190 42"></path>
+    </svg>
+    <p><strong>{kinds[3].name}</strong><span>{kinds[3].text}</span></p>
+  </div>
+</figure>

@@ -1,0 +1,66 @@
+---
+title: Export the audit trail
+description: Send the record of what agents and people did with your machines to a log collector, and prove that it's complete.
+---
+
+OSMates keeps [an audit trail](/docs/agent-history) on each Mac for 90 days. If you need it for longer, or in one place for many Macs, have OSMates write it to a folder every day, where your log collector picks it up.
+
+Exports need [OSMates Team](/docs/editions#what-team-adds), which goes on sale with OSMates 1.0. Until then, the export commands are refused, but you can read and check the trail on the Mac itself:
+
+```sh
+osmates audit show --json
+osmates audit verify
+```
+
+## Export every day
+
+Set the folder in your [configuration profile](/docs/organization-policy#deploy-the-profile) with `AuditExportFolder`. Use a full path, or start it with `~/` to have it in each person's own folder. We recommend a profile over a setting on each Mac, because then nobody can change the folder or turn the export off.
+
+On a single Mac without a profile, do it in Terminal:
+
+```sh
+osmates audit schedule ~/Library/Logs/OSMates\ Audit
+```
+
+Either way, the first file has the whole trail, and each one after it has what's new since the one before. They're named `osmates-audit-<time>.jsonl`. A file appears in the folder only once it's complete, so your collector can take whatever it finds.
+
+OSMates keeps the last 30 files and removes its own older ones. If your collector may be away for longer, raise the number with `AuditExportKeep` in the profile, or with `--keep`. To see when the last export ran and when the next is due, run `osmates audit schedule` without a folder. `--off` stops it.
+
+## Export a time range
+
+For a question about one week or one machine, write a single file:
+
+```sh
+osmates audit export --since 2026-11-01 --machine dev --to audit.jsonl
+```
+
+`--until` sets the end, and `--client` picks one agent. With `--to -`, the export goes to standard output. The [command reference](/docs/cli/audit) has the rest.
+
+## Check that nothing is missing
+
+Each record contains a hash of the one before it, so a change or a gap shows. To compare a folder of exports with the trail on the Mac:
+
+```sh
+osmates audit verify --against ~/Library/Logs/OSMates\ Audit
+```
+
+It exits with 1 if a record was changed or removed, or if the exports don't match the trail.
+
+This is only as good as the place you keep the files. Any program that runs as the person can also change files in that person's folder, so have your collector move them somewhere the person can't write.
+
+### Check a file without OSMates
+
+An export is JSON Lines, one object per line, so your collector can check it where it arrives:
+
+- The first line names the [schema](https://osmates.com/schemas/0/files/audit-export.json). The last line counts the records, and if it's missing, the file was cut short.
+- Every line between them is a record, exactly as OSMates stored it.
+- `hash` is the SHA-256 of the record's line without the `hash` member.
+- `prev` is the `hash` of the record before. For the first record in a file, that's the last one in the file before.
+
+## If an export is missing
+
+Run `osmates audit schedule` on the Mac first. It shows the last export and what went wrong with it.
+
+- **The Mac was off, or nobody was logged in.** The export runs in the person's login session. It catches up after they log in, with everything the trail still holds.
+- **The folder can't be written.** OSMates tries again after an hour. For a folder that macOS protects, such as Documents or a network drive, macOS asks the person once, and they have to allow it.
+- **`AuditExportFolder` isn't a full path.** OSMates ignores it, and `osmates policy` says so. It also refuses a folder inside its own, in `~/Library/Application Support/OSMates`.

@@ -1,0 +1,159 @@
+---
+title: Python and TypeScript SDKs
+description: Drive machines from a program, or hand a machine's desktop to a model's computer-use tool.
+---
+
+import { TabItem, Tabs } from "@astrojs/starlight/components";
+
+The SDKs are for programs that use machines, such as a test harness or an agent you're writing yourself. For a shell script, the [command line](/docs/command-line) is enough. For an agent that already speaks MCP, [connect it](/docs/agents) and skip the SDK.
+
+Underneath, each call runs the `osmates` command, so your program has to run on the Mac that has the machines.
+
+## Install an SDK
+
+You need [the command line](/docs/install#add-the-command-line) and a copy of the [OSMates repository](https://github.com/osmates/osmates). Open the repository's folder in Terminal.
+
+<Tabs syncKey="sdk">
+<TabItem label="Python">
+
+Python 3.9 or later:
+
+```sh
+pip install ./sdk/python
+```
+
+To give a model a desktop, install the extra for its vendor instead. It brings the version of the vendor's SDK that ours is built against:
+
+```sh
+pip install './sdk/python[anthropic]'
+pip install './sdk/python[openai]'
+```
+
+</TabItem>
+<TabItem label="TypeScript">
+
+Node 22.18 or later. Pack the SDK first:
+
+```sh
+cd sdk/typescript
+npm ci
+npm pack
+```
+
+Then install it in your own project, with the path to the repository for `<repository>`:
+
+```sh
+npm install <repository>/sdk/typescript/osmates-sdk-0.1.0.tgz
+```
+
+To give a model a desktop, also install the vendor's SDK, in the version ours is built against: `@anthropic-ai/sdk@1.22.0` or `openai@7.76.0`.
+
+</TabItem>
+</Tabs>
+
+## Run a command in a clone
+
+This clones the machine `dev`, runs the command in the clone, and deletes it:
+
+<Tabs syncKey="sdk">
+<TabItem label="Python">
+
+```python
+from osmates import OSMates
+
+client = OSMates()
+result = client.run(["uname", "-a"], source="dev")
+print(result.exit_code, result.stdout_text)
+```
+
+</TabItem>
+<TabItem label="TypeScript">
+
+```ts
+import { OSMates } from '@osmates/sdk';
+
+const client = new OSMates();
+const result = await client.run(['uname', '-a'], { source: 'dev' });
+console.log(result.exitCode, result.stdoutText);
+```
+
+</TabItem>
+</Tabs>
+
+The first time, it waits at this point, because OSMates asks you on your Mac whether the program may do this.
+
+## Allow your program
+
+To OSMates, your program is an AI agent, even if there's no model in it. It gets the same questions and limits as any other, and that's deliberate: a model's actions shouldn't have more rights because they came through a library.
+
+Click **Allow** in the question window. The SDK keeps repeating the call while you decide, for up to 10 minutes.
+
+The question names the Python or Node that runs your program, not your script, since that's the program macOS can identify. What you allow, you allow for every script that this Python or Node runs. Use one you installed yourself, such as Homebrew's. If OSMates can't identify it, access ends with the session, and you're asked again next time.
+
+For a job that runs while you're away, [allow it beforehand](/docs/agent-access#give-access-before-the-agent-asks). An unsigned Python or Node can have 24 hours at most.
+
+As with other agents, OSMates takes a snapshot before the first change, and you can [take control](/docs/agent-control#take-control) of the machine at any time. Your program waits until you give it back.
+
+## Stop a program that takes too long
+
+Without a time limit, a program in the machine can run for as long as it likes. To set one:
+
+<Tabs syncKey="sdk">
+<TabItem label="Python">
+
+Start the program as a background job, and say how long you'll wait for the result. After 10 seconds, `result` cancels the job:
+
+```python
+job = client.machine("dev").start_exec(["sleep", "60"])
+result = job.result(timeout=10)
+print(result.timed_out)
+```
+
+</TabItem>
+<TabItem label="TypeScript">
+
+```ts
+const result = await client.machine('dev').exec(['sleep', '60'], { timeout: 10 });
+console.log(result.timedOut);
+```
+
+</TabItem>
+</Tabs>
+
+## Give a model a machine's desktop
+
+Anthropic and OpenAI each have a computer-use tool: the model asks for a screenshot, a click, or some text, and your program carries it out. The SDKs come with a driver that does this in a machine, so you don't let a model loose on your own desktop.
+
+| SDK | Anthropic | OpenAI |
+|---|---|---|
+| Python | `OSMatesComputer` in `osmates.anthropic` | `OSMatesComputerDriver` in `osmates.openai` |
+| TypeScript | `OSMatesComputer` in `@osmates/sdk/anthropic` | `OSMatesComputerDriver` in `@osmates/sdk/openai` |
+
+In Python, with Anthropic's SDK:
+
+```python
+import anthropic
+from osmates.anthropic import OSMatesComputer
+
+with OSMatesComputer("win") as desktop:
+    runner = anthropic.Anthropic().beta.messages.tool_runner(
+        model="claude-opus-5-5",
+        max_tokens=16000,
+        tools=[desktop],
+        messages=[{"role": "user", "content": "Open Notepad and type hello."}],
+    )
+    for message in runner:
+        print(message.content)
+```
+
+The machine has to be running. The model gets screenshots that are 1280 pixels on the long side, whatever the size of the display, and OSMates translates its clicks back. If you refuse an action, it doesn't run, and the model is told so.
+
+Close the driver when the task is done, as `with` does here. While it's open, it holds the machine, and no other agent can drive it.
+
+The READMEs have the other three combinations and every method: [Python](https://github.com/osmates/osmates/blob/main/sdk/python/README.md), [TypeScript](https://github.com/osmates/osmates/blob/main/sdk/typescript/README.md).
+
+## Run benchmarks
+
+If you evaluate agents with OSWorld or Harbor, the Python SDK can supply the machines: a provider for OSWorld, and an environment for Harbor. Each task gets a clone that's deleted afterwards. Harbor's Compose tasks don't work. The [Python README](https://github.com/osmates/osmates/blob/main/sdk/python/README.md#osworld) has the setup for both.
+
+To record your own agent's attempts at a task, see [Collect agent trajectories](/docs/trajectories).

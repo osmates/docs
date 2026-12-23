@@ -1,0 +1,86 @@
+---
+title: Create a machine
+description: Pick the system that fits what you want to do, then create it in the app, from a file, or in Terminal.
+---
+
+The part of this worth thinking about is which system you want. After that you fill in a name, and OSMates downloads and installs the rest while you do something else.
+
+## Pick a system
+
+OSMates downloads everything it lists itself. The exception is Windows, which needs an ISO you [get from Microsoft](/docs/requirements#get-an-installation-file) first.
+
+| You want | Choose in New Machine | More about it |
+|---|---|---|
+| A Linux desktop in a window | **Ubuntu**, **Debian**, or **Fedora** with the edition **Desktop** | [Create a Linux desktop](/docs/linux-desktop) |
+| A Linux desktop driven from the keyboard | **Omarchy** | [Create and use an Omarchy desktop](/docs/omarchy) |
+| Linux without a desktop, to run code and services | **Debian**, **Ubuntu**, or **Fedora** with the edition **Server**, or **CentOS Stream** or **openSUSE Leap** | [Create a Linux server](/docs/linux) |
+| Windows programs and games | **Windows 11** | [Install Windows](/docs/windows) |
+| A second Mac to test on | **macOS**, or **IPSW File** for a release you downloaded | [Install and use macOS](/docs/macos) |
+| FreeBSD | **FreeBSD** | [Create a FreeBSD machine](/docs/freebsd) |
+| A distribution that isn't listed | **Disk Image or ISO** | [Install another Linux](/docs/linux-iso) |
+| A machine you already have in another app | **From Another App** | [Import a machine](/docs/import-machine) |
+
+If any Linux will do, take Debian. It's the smallest download, at 303 MB for the server.
+
+Every machine runs an Arm64 system, because your Mac's processor does. That rules out ISOs and disks made for Intel PCs, but not the programs: Windows runs x64 programs itself, and Linux runs them with [Rosetta](/docs/linux-use#run-x86_64-programs-with-rosetta).
+
+If you've made [templates](/docs/templates), they come first in the list. A machine made from one skips the download and the setup.
+
+## In the app
+
+1. Choose **File > New Machine**. It opens on Ubuntu's desktop. For anything else, select it in the list.
+2. If you see **Edition**, choose one. If the system needs a file, click **Choose** beside it, or drag the file there.
+3. Enter a **Name**, such as Build Server. Windows, macOS, and Linux desktops also ask for a **Password**, which is for the account inside the machine. User Name starts at your Mac's user name.
+4. Click **Create**.
+
+The machine appears in the library while it downloads and installs. When it's ready, it starts and opens its window, even if you've quit OSMates in the meantime. If you'd rather start it yourself, turn off **Start when ready** before you click **Create**.
+
+**Uses** shows how many CPUs and how much memory and disk the machine gets. The defaults fit most machines, and you can [change the CPUs and memory](/docs/settings#change-cpus-and-memory) or [grow the disk](/docs/storage#grow-a-disk) later. Click **Customize** to set them now, along with the host name, network access, and shared folders.
+
+Only one choice there is final. Most Linux machines can run on either of OSMates' [two engines](/docs/concepts#two-engines), and a machine never changes engines. The default is right unless you need [Rosetta on a desktop](/docs/linux-desktop#choose-the-engine) or [3D on a server](/docs/linux#choose-the-engine).
+
+## From a description
+
+On a Mac with Apple Intelligence turned on, you can say what you need instead. Select **Describe It** at the top of the list, type something like "a Linux box with 3D for a game engine", and click **Draft**.
+
+The draft is made on your Mac, and nothing you type is sent anywhere. It opens as a filled-in form, with a note on whatever was changed to fit your Mac. Read it before you click **Create**. It can't add the ISO for Windows, a password, or a shared folder, so you fill those in. **Uses** says if a folder is missing, and you choose it under **Customize > Shared Folders**.
+
+## From a file
+
+If you already have an ISO, an IPSW, or a disk image, drag it to the library. New Machine opens with the right system selected and the file in place. **File > Open** does the same, and an ISO or IPSW can also go on the OSMates icon in the Dock.
+
+When you've already changed something in New Machine, a dropped file doesn't overwrite it. The file waits below the form until you click **Open Instead**.
+
+## In Terminal
+
+This creates a Debian 13 server named `dev`, and starts it once it's made:
+
+```sh
+osmates vm create dev --start
+```
+
+For another system, name its image. `osmates vm images` lists them, with the CPUs, memory, and disk each one gets:
+
+```sh
+osmates vm create web --image fedora-44 --start
+```
+
+A file goes in with `--iso` for Windows or another Linux, `--ipsw` for macOS, and `--image` for a Linux disk image. Without `--start`, the machine stays off when it's done. With `--no-window` as well, it starts without a window.
+
+The machine's host name comes from its name, so "Build Server" becomes `build-server`. Use `--host-name` for a different one. The [`vm create` reference](/docs/cli/vm/create) has the rest of the options.
+
+If you press Control-C, the unfinished machine is deleted. The download stays, so the next try is quicker.
+
+## If creating a machine stops
+
+A creation that fails leaves an unfinished machine in the library, and it's still there after you restart your Mac. Select it to see what went wrong.
+
+For a dropped connection or a full disk, fix that and click **Resume**. It continues with what's already downloaded. If the problem is the file you gave it, you see **Choose the File and Resume** instead, and for Windows also **Open Download Page**.
+
+In Terminal, resume by name. Add `--iso`, `--ipsw`, or `--image` if it asks for the file again:
+
+```sh
+osmates vm create dev --resume
+```
+
+If you don't want the machine anymore, click **Delete Machine**, or run `osmates vm delete dev`.

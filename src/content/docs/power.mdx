@@ -1,0 +1,94 @@
+---
+title: Start, stop, suspend, and run at login
+description: Start and stop machines, pick up where you left off, and keep a machine running while you're away from your Mac.
+---
+
+import Screenshot from "../../components/Screenshot.astro";
+
+A machine keeps running until you stop it, whether or not its window is open and even after you quit OSMates. When you're done with one, you can shut it down or suspend it. Suspending is quicker to come back from, because your apps are still open when you resume.
+
+## Start a machine
+
+Select the machine in the library and click **Start**, or run:
+
+```sh
+osmates vm start dev
+```
+
+Its window opens. If you don't need to see it, add `--no-window`. The machine works the same, screenshots and all, and a click on its Dock icon opens the window later.
+
+Apple allows only [two macOS machines](/docs/macos#run-two-macos-machines-at-once) to run at once. If you start a third, click **Wait to Start**, and it starts when one of the others stops. In Terminal, add `--queue`. To stop waiting, click **Cancel Start** or run `osmates vm stop`.
+
+## Stop a machine
+
+Choose **Machine > Shut Down**, or run:
+
+```sh
+osmates vm stop dev
+```
+
+Either way, the guest is asked to shut down, as if you'd chosen it from its own menu. They differ in what happens when it doesn't:
+
+- **From the machine's window**, OSMates asks and leaves the rest to the guest. An app with unsaved work can hold up the shutdown, and you can go and save it.
+- **From the library or Terminal**, the guest has 30 seconds, and then it's turned off. Save your work first.
+
+**Machine > Force Stop**, or `osmates vm stop dev --force`, turns the machine off immediately, like pulling the plug. Whatever wasn't saved is lost, so keep it for a guest that's stuck.
+
+### Stop Windows
+
+Windows may want to finish installing updates first. OSMates recognizes that and waits for up to 2 hours, as long as it makes progress. `osmates vm info win` shows how far it is. Don't force a stop in the middle of it, because that can leave Windows unable to start.
+
+## Suspend or pause a machine
+
+Suspending saves the memory to disk and turns the machine off. It resumes where it was, even after your Mac restarts. Choose **Machine > Suspend**, and click **Resume** when you want it back:
+
+```sh
+osmates vm suspend dev
+osmates vm start dev
+```
+
+It needs free disk space for the machine's memory plus 1 GiB. Some machines can't do it, or do it at a cost:
+
+- One with a [USB device](/docs/usb) from your Mac attached can't. Detach the device first.
+- [Linux with 3D on](/docs/linux-graphics#limits) can't.
+- [Windows with 3D on](/docs/windows-graphics#suspend-with-3d-on) can, but most of your open Windows apps quit.
+
+If you decide that you don't want the saved session after all, throw it away and start from the disk with `osmates vm stop dev --discard`.
+
+**Machine > Pause** is for a short break. It stops the machine's processors, and everything in it stands still, but the memory stays in use on your Mac. While it's paused, it takes no input, commands, or files.
+
+## When you quit, log out, or let your Mac sleep
+
+**Command-Q in a machine's window** asks whether to suspend the machine or shut it down. If you always answer the same, choose it under **When you quit a machine** in **General** settings. Quitting from the library's own menu bar is different. It closes OSMates and leaves the machines running.
+
+**When you log out or restart your Mac**, nothing asks. Machines that can suspend do, and the others shut down. If you set **When you quit a machine** to **Shut Down**, all of them shut down.
+
+**When your Mac sleeps**, running machines pause. They go on when it wakes, with their clocks set right.
+
+## Keep a machine running while you're away
+
+A machine that serves something, or runs an agent overnight, needs a few more settings. Select it, choose **Machine > Machine Settings**, and click **Power**.
+
+<Screenshot name="machine-power" alt="The Power page of a machine's settings, with switches for Keep This Mac Awake While It Runs, Start at Login, and Restart When Not Responding" />
+
+**Keep This Mac Awake While It Runs** stops your Mac from going to sleep by itself. The screen still turns off. It can't stop you from closing the lid or choosing Sleep, and a low battery still puts it to sleep.
+
+**Start at Login** starts the machine, without a window, when you log in. If you see a **Register** button, macOS doesn't have OSMates' login item yet, so click it. After a power cut, two things decide whether the machine comes back by itself. Your Mac has to turn itself on, which `sudo pmset -a autorestart 1` does, and it has to log in without you, which works only with automatic login on and FileVault off. With FileVault, it waits at the login screen for your password.
+
+**Restart When Not Responding** is part of [OSMates Pro](/docs/editions#what-pro-adds). If the [guest agent](/docs/guest-agent) stops answering for 3 minutes, OSMates restarts the machine. A machine that keeps failing isn't restarted forever: after 3 restarts in an hour, the next time it stays off and you get a notification. `osmates vm events dev` lists the restarts.
+
+In Terminal:
+
+```sh
+osmates vm set dev --keep-awake --start-at-login --watchdog
+```
+
+A clone keeps only **Keep This Mac Awake While It Runs**. Turn on the others again if you want them there.
+
+### If a machine didn't start at login
+
+OSMates starts them one at a time, in the order of their names, and tells you in a notification when it leaves one out. It does that when:
+
+- Together with the others, the machine would leave your Mac less than 4 GiB of memory. Give one of them less, or start fewer.
+- It would be a third macOS machine.
+- It failed to start twice.

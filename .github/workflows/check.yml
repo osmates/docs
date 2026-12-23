@@ -15,29 +15,17 @@ permissions:
 
 jobs:
   check:
-    name: Check the guide
+    name: Build the docs
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '26'
-
-      - name: Install lychee
-        env:
-          VERSION: lychee-v0.24.2
-          SHA256: 1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a
-        run: |
-          archive="$RUNNER_TEMP/lychee.tar.gz"
-          curl -fsSL -o "$archive" \
-            "https://github.com/lycheeverse/lychee/releases/download/$VERSION/lychee-x86_64-unknown-linux-gnu.tar.gz"
-          echo "$SHA256  $archive" | sha256sum -c -
-          mkdir -p "$RUNNER_TEMP/bin"
-          tar -xzf "$archive" -C "$RUNNER_TEMP/bin" --strip-components=1 lychee-x86_64-unknown-linux-gnu/lychee
-          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
-
+          cache: npm
+      - run: npm ci
       - run: npm run check
+      - run: npm run build

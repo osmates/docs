@@ -1,0 +1,92 @@
+---
+title: Limit network access
+description: Choose which destinations a machine can connect to, and see what it tried to reach.
+---
+
+import Screenshot from "../../components/Screenshot.astro";
+
+A new machine's network is **Open**: it can connect to anything your Mac can reach, apart from servers that listen only on your Mac's loopback. That's right for a machine you trust. For one that runs an agent, or code you haven't read, you can allow a few destinations and refuse the rest, or block the network altogether.
+
+## Limit what a machine reaches
+
+Choose **Machine > Machine Settings**, click **Network**, and find **Network Access**. In a machine's own window, it's also under **I/O > Network Access**.
+
+- **Allowed Destinations Only** refuses everything that isn't on the machine's list. Click **+** to add a destination, or turn on **Package Registries**, **GitHub**, or **Model APIs** to allow a whole group.
+- **Blocked** refuses everything. You can still use the machine, and [ssh and forwarded ports](/docs/ssh) keep working.
+
+<Screenshot name="machine-network" alt="The Network page of a machine's settings, set to Allowed Destinations Only, with Package Registries turned on and a rule for github.com" />
+
+You can choose this before the machine first starts, too, under **Customize** in New Machine. In Terminal:
+
+```sh
+osmates vm egress dev --mode allowlist --allow example.com --allow preset:github
+osmates vm egress dev --mode blocked
+```
+
+If the machine is running, [the change may need a restart](#apply-a-network-change).
+
+Start with a short list. When something fails, look at [what the machine tried to reach](#review-network-activity) and add what it needs. That's quicker than guessing up front.
+
+An AI agent can narrow a machine's access but never widen it. When it needs a destination that's refused, it asks you and gives a reason, and **Allow** adds just that one. A clone starts with its source's list.
+
+## Write a rule
+
+Most rules are a host name. That allows TCP ports 80 and 443, so `https://example.com` works and ssh to it doesn't. To be more exact, a rule can have a protocol in front and ports behind:
+
+| Rule | Allows |
+|---|---|
+| `example.com` | That name |
+| `*.example.com` | Names under that domain, but not the domain itself |
+| `udp example.com:53` | UDP, which always needs a port |
+| `10.0.0.0/8` | Every port in that range, except your Mac's own addresses |
+| `[2001:db8::/32]:443` | An IPv6 range on one port |
+| `tcp host:8080` | A server on your Mac, unless it listens only on loopback |
+| `preset:packages` | A group. The others are `preset:github` and `preset:models` |
+
+`preset:models` covers the APIs of Anthropic, OpenAI, and Google Gemini. `preset:github` leaves out `*.github.io`, where anyone can publish a page.
+
+A machine can have up to 512 rules. To take one out, use `--remove`. In Terminal, put quotes around a rule with `*`, a space, or brackets.
+
+## Apply a network change
+
+A machine that's off uses the new setting at its next start. For a running one, it depends on how it started:
+
+- **Windows, FreeBSD, and Linux desktops** change at once. So does any machine that started with limited access.
+- **macOS and most Linux servers**, if they started Open, can be **Blocked** at once. For **Allowed Destinations Only**, OSMates has to restart them.
+
+In that second case, the machine's network goes off right away, and OSMates offers **Restart**. If you'd rather finish something first, click **Restart Later**, and choose **Machine > Restart** when you're ready. Until then the library shows **Network Off Until Restart**. Restarting from inside the guest doesn't count: the change is made when OSMates starts the machine again.
+
+The second group is the machines that run on Apple Virtualization. [What each system supports](/docs/engines) has the full list.
+
+## Review network activity
+
+In the machine's window, choose **I/O > Network Access > Show Network Activity**. Each row is a destination the machine tried to reach, newest first, with the result and the reason.
+
+To see what's missing from your list, set **Show** to **Refused**. Click **Allow** beside a row, read the rule it would add, and click **Allow** again.
+
+Two results can puzzle you:
+
+- **A name doesn't seem to exist in the machine.** That's how a name that isn't allowed looks from the inside.
+- **An allowed name is refused as `rebinding`.** It led to a private address, which could be a trick to reach your local network. If the server really is on your network, add its address range too.
+
+A Mac or Linux machine on Apple Virtualization that started Open shows **Traffic Not Shown**, since its traffic doesn't pass through OSMates.
+
+To follow the log in Terminal:
+
+```sh
+osmates vm logs dev --source egress --follow
+```
+
+Logs stay in `~/Library/Application Support/OSMates/Egress` for 14 days. A [recording of an agent's session](/docs/agent-history#record-what-agents-do) keeps the lines from that session for as long as you keep the recording.
+
+## What a limit doesn't do
+
+**It doesn't inspect what's sent.** A program can send your data to any destination you've allowed. That includes GitHub, where anybody can have a repository, so allow only what the machine needs.
+
+**It costs some speed on Apple Virtualization.** Between the machine and your Mac, transfers run at about a sixth of the usual speed, and downloads take more of your Mac's processor. A machine that you set back to Open gets its full speed at the next restart.
+
+**Open isn't quite the same everywhere.** Limited machines, and all machines on the OSMates engine, can't reach your Mac's loopback at all. An Open machine on Apple Virtualization can't connect to `127.0.0.1`, but UDP packets it sends can still get to services that listen on `::1`. If you run something sensitive there, limit the machine.
+
+A machine also can't send to IPv6 multicast groups while its traffic passes through OSMates. Finding devices over IPv4 works while it's Open.
+
+To see everything a machine reaches, not only its network, see [What a machine and an agent can reach](/docs/security).

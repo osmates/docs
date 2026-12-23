@@ -1,0 +1,70 @@
+---
+title: Update and repair Windows
+description: Keep Windows, its drivers, and the machine's firmware current, and get a machine back when Windows won't start.
+---
+
+Windows updates itself in a machine as it does on a PC, through Windows Update. OSMates looks after the parts underneath, the virtual hardware's drivers and firmware. Most of the time you only notice a start that takes a minute longer.
+
+[Take a snapshot](/docs/snapshots#take-and-revert-snapshots) before a big Windows update. If the update goes wrong, reverting is quicker than any repair on this page.
+
+## Update the drivers
+
+You don't have to do anything. When a new version of OSMates brings newer drivers for the display, the network, or shared folders, they're installed at the machine's next start. Those parts drop out for about a minute while that happens.
+
+Before it touches anything, OSMates saves a snapshot named `Before Windows drivers`, followed by the version and the date. If Windows misbehaves afterwards, revert to it. OSMates then leaves the old drivers alone. When you want to try the new ones again, ask for them:
+
+```sh
+osmates vm start win --install-drivers
+```
+
+A machine that you resume keeps its drivers until it starts from its disk, so shut it down now and then if you normally suspend it.
+
+## Update the firmware
+
+The firmware is what starts Windows. It stays as it was when you created the machine until you update it yourself.
+
+1. Shut the machine down.
+2. Choose **Machine > Machine Settings**, then click **Hardware**.
+3. Click **Update Firmware**, then click **Update**.
+
+It takes about 5 minutes, and Windows starts twice without a window. That's for BitLocker. New firmware looks like tampering to it, so OSMates has Windows suspend BitLocker for the change and resume it afterwards. In between, the key to the drive lies unprotected on the machine's disk.
+
+A snapshot named `Before firmware`, followed by the version, comes first here too. In Terminal, the whole thing is `osmates vm update-firmware win`.
+
+### If Windows doesn't answer
+
+When OSMates can't reach the guest agent, it changes nothing. You can still go ahead, but then BitLocker is your job:
+
+1. If the drive is encrypted, start Windows and suspend BitLocker there.
+2. Shut Windows down.
+3. Click **Update Without Asking Windows**, or add `--without-agent` in Terminal.
+
+If you skip the first step on an encrypted drive, Windows asks for its BitLocker recovery key at the next start.
+
+## If Windows won't start
+
+Start with the easy way out: if you have a snapshot from before the trouble, [revert to it](/docs/snapshots#take-and-revert-snapshots).
+
+Otherwise, look at what the window shows.
+
+**A blue recovery screen.** Windows opens its recovery environment after two failed starts, and you can use its repair tools as on a PC. If it asks for the BitLocker recovery key, look in [your Microsoft account](https://aka.ms/myrecoverykey). That's Microsoft's key for the drive, and not OSMates' own [recovery key](/docs/recovery-key).
+
+To have it at hand next time, note it down while Windows works:
+
+```powershell
+manage-bde -protectors -get C:
+```
+
+**A small, coarse picture.** The display driver has stopped, and Windows fell back to 1024 x 768. You can still click, type, and run commands. If it began with a driver update, revert to the snapshot from before it.
+
+**A black or frozen screen.** Start once without the virtual graphics card. In the **Machine** menu, hold Option and choose **Start with Basic Display**, or run:
+
+```sh
+osmates vm start win --basic-display
+```
+
+If that works, the graphics are the cause, and you can [turn 3D acceleration off](/docs/windows-graphics#turn-3d-acceleration-off).
+
+**The machine is off, and OSMates says Windows kept restarting.** After 5 restarts in a row, each within 3 minutes, OSMates turns the machine off and stops trying. `osmates vm info win` shows the stop code, which is what to search for.
+
+**A message about the TPM.** OSMates won't start a machine with a TPM it can't open or whose state is missing, because Windows would lose the keys in it. [Start the machine on another Mac](/docs/recovery-key#start-the-machine-on-another-mac) and [If the TPM state is missing](/docs/recovery-key#if-the-tpm-state-is-missing) say what to do.

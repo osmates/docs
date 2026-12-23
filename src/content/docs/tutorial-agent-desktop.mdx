@@ -1,0 +1,87 @@
+---
+title: "Tutorial: let an AI agent test an app in Windows"
+description: Connect Claude Code, have it test an app in a Windows machine while you watch, then undo what it did.
+---
+
+import Screenshot from "../../components/Screenshot.astro";
+
+In this tutorial, Claude Code opens an app in Windows, clicks through it, and tells you what it found. You'll allow it, watch it, interrupt it, and put Windows back as it was.
+
+You need [Claude Code](https://code.claude.com/docs/en/overview) on your Mac and a Windows machine in OSMates. If you don't have the machine yet, [make one first](/docs/tutorial-windows). Its name is `Windows 11` here. Another agent works too, and only the first step differs.
+
+Keep 6 GiB free on your Mac. OSMates needs it for the snapshot that lets you undo everything at the end.
+
+## 1. Connect Claude Code
+
+1. Choose **OSMates > Settings**, then click **Agents**.
+2. Find Claude Code under **On This Mac** and click **Connect**.
+3. Next to **Tools**, choose **Operator**. With that, it can use your machines but not create or delete any, which is all this needs.
+4. Click **Connect**.
+
+Or run `osmates mcp install claude-code --profile operator` in Terminal.
+
+## 2. Ask for a small test
+
+Start the Windows machine and wait for its desktop. Leave its window open so you can watch. Then start a new Claude Code session and give it something you can check yourself. Calculator is already in Windows, so there's nothing to install:
+
+```text
+Use OSMates and my Windows 11 machine. Open Calculator, work out 12 times 12
+by pressing the buttons, then switch to Scientific mode and work out 2 to the
+power of 10. Take a screenshot after each result and tell me whether both
+are right.
+```
+
+## 3. Allow it
+
+Before Claude Code gets to see anything, OSMates asks you:
+
+<Screenshot name="agent-question" alt="The question window. Claude Code, signed by Anthropic PBC, asks to see the screen, state, and logs of the Windows 11 machine." />
+
+Look at **Signed by** to see that it's really Claude Code. It asks only for what it needs right now, which here is to look. To click and start programs, it would have to ask again, so open **Allow more** and turn on **Type and click** and **Run programs as an administrator or the system**. Leave **This session** selected, then click **Allow**.
+
+If you leave one of these off, nothing breaks. You get another question when Claude Code needs it.
+
+## 4. Watch, and take over
+
+A purple pointer with the agent's name moves in the machine's window. That's Claude Code. Between steps it takes a moment, while it looks at the screen and decides what to do.
+
+Now interrupt it: click in the machine's window. The agent's input stops, and you have Windows to yourself. That click wasn't passed on to Windows, but the next one is. Move Calculator somewhere else, if you like.
+
+To let the agent go on, choose **Machine > Resume Agent**. If it was about to click where Calculator used to be, it may miss, and has to look again.
+
+At the end, Claude Code tells you what it saw. The answers should be 144 and 1024.
+
+## 5. Test an app of your own
+
+Now for the real thing. Stay in the same Claude Code session, and tell it where the installer is, what to try, and what you'd count as a problem:
+
+```text
+Use OSMates and my Windows 11 machine. Download <address of the installer>
+inside the machine and install it. Open the app, create a document, save it,
+close the app, and open the document again. Tell me about any error message,
+any text that's cut off, and anything that didn't come back.
+```
+
+Say "inside the machine", or it may download the file to your Mac first. If the installer is on your Mac already, tell the agent to copy it over. OSMates then asks you about that copy.
+
+The machine's network access has to allow the address. New machines are **Open**, so that only matters if you limited it.
+
+## 6. Check what it did
+
+Select **Activity** in the library. You see each thing the agent did: every screenshot, every click, every program it started, with the outcome. Select one and click **Show This Session** in the inspector to leave out everything else.
+
+## 7. Put Windows back
+
+The app you tested is still installed. Before Claude Code changed anything, OSMates took a snapshot, so you can go back to that:
+
+1. Choose **Machine > Undo Agent Session**.
+2. Click **Undo Session**.
+
+Windows restarts as it was before the test. Anything you did in it yourself since then is gone too. The agent's session has ended, and it'll ask you again next time.
+
+## Where to go next
+
+- Have the agent test in a [clone](/docs/clone) instead, and you can keep using your own Windows meanwhile.
+- [Record its sessions](/docs/agent-history#record-what-agents-do) to see the screen at every step later.
+- [Give it access ahead of time](/docs/agent-access#give-access-before-the-agent-asks), so it can run while you're away.
+- Learn [how agents see and use a machine](/docs/agent-tools) to write better instructions.

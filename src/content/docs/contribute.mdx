@@ -1,0 +1,63 @@
+---
+title: Contribute to OSMates
+description: Where to send a bug, a fix to these pages, or a change to the app, and how the code is laid out.
+---
+
+You don't have to write code to help. A bug report we can reproduce is worth a lot, and so is a correction to a page that sent you the wrong way.
+
+| You have | Take it to |
+|---|---|
+| A bug or a feature request | An [issue](https://github.com/osmates/osmates/issues/new/choose). [Report a problem](/docs/report-a-problem) says what to include |
+| A question | [Q&A](https://github.com/osmates/osmates/discussions/categories/q-a) on GitHub Discussions |
+| An idea, or a thought about the app | `#osmates-feedback` on [Discord](https://osmates.com/discord) |
+| A security problem | A [private report](/docs/report-a-problem#report-a-security-issue), not an issue |
+
+## Fix one of these pages
+
+1. Click **Edit page** at the end of the page. If you can't write to [osmates/docs](https://github.com/osmates/docs), GitHub makes a fork for you.
+2. Make the change. [STYLE.md](https://github.com/osmates/docs/blob/main/STYLE.md) describes how we write.
+3. Open a pull request that says what was wrong.
+
+The [command list](/docs/cli) and the MCP tool pages have no such link, because they're generated from the app. Their text is in the app's repository.
+
+## Change the app
+
+For a small fix, open a pull request. For a feature or anything large, open an issue first and describe the problem, who has it, and what you'd like to happen. That way we can agree on the direction before you spend a weekend on it.
+
+1. [Build OSMates from source](/docs/build-from-source).
+2. Find the part you want to change [in the table below](#find-your-way-in-the-code), and read the [decision records](https://github.com/osmates/osmates/blob/main/docs/adr/README.md) about it. They say why it works the way it does.
+3. Run `make check` before each push.
+4. Sign off each commit with `git commit -s`. This certifies the [Developer Certificate of Origin](https://developercertificate.org), and CI checks for it. There's no contributor license agreement.
+5. Open a pull request that links the issue and says how you tested. If people will see the change, add screenshots from before and after, in light and dark.
+
+You can't run the tests that need our signing or real guests, so a maintainer does that during the review.
+
+If your change makes one of these pages wrong, open a draft pull request in osmates/docs too, and name the first one in it, such as `osmates/osmates#123`. [CONTRIBUTING.md](https://github.com/osmates/osmates/blob/main/CONTRIBUTING.md) has the full rules.
+
+The SDKs, the integrations, and these pages don't need the app to be built. For the SDKs, run `make test-sdk`.
+
+## Find your way in the code
+
+OSMates is several programs. If you know which one does the thing you want to change, you know the folder:
+
+| Program | What it does | Folder |
+|---|---|---|
+| OSMates | The library, New Machine, settings, and updates. It doesn't run machines | `OSMates` |
+| Background service, `osmatesd` | Keeps the library, jobs, networks, permissions, and the audit trail. Everything else goes through it | `OSMatesDaemon` |
+| Worker | One process for each running machine, with its engine, window, display, and input | `OSMatesWorker` |
+| `osmates` | The command line, and the MCP server `osmates mcp` | `OSMatesCLI` |
+| `osmates-remoted` | Connections from your other Macs, the browser view, and MCP over HTTP | `OSMatesRemoteHelper` |
+| Guest agent, `osmates-agent` | Runs programs and copies files inside a guest. Written in Rust | `osmates-agent` |
+
+These programs are thin, and most of what they do is in two packages. `Packages/OSMatesCore` has the rules and the use cases. `Packages/OSMatesKit` has the interface and the engines:
+
+- `Sources/OSMatesHypervisor` is the OSMates engine, a virtual machine monitor in Swift on Apple's Hypervisor framework. It includes its own TPM, camera, and security key. It doesn't contain QEMU, but it follows the memory map of QEMU's `virt` machine, so that existing firmware and Windows drivers run on it.
+- `Sources/OSMatesVirtualization` is the part that uses Apple Virtualization.
+
+Both engines answer the same requests, so the background service doesn't need to know which one a machine has.
+
+The SDKs are in `sdk`, and the Vagrant and other plugins in `integrations` and `plugins`. For the whole picture, read [docs/architecture.md](https://github.com/osmates/osmates/blob/main/docs/architecture.md). If you touch anything that reads data from a guest or the network, read the [threat model](https://github.com/osmates/osmates/blob/main/docs/threat-model.md) too.
+
+## Licenses
+
+What you contribute to the app is under the MIT License, and what you write for these pages is under CC BY 4.0. The name and icon belong to [neither](https://github.com/osmates/osmates/blob/main/TRADEMARKS.md). In issues and reviews, please follow the [Code of Conduct](https://github.com/osmates/osmates/blob/main/CODE_OF_CONDUCT.md).

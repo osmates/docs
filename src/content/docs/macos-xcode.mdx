@@ -1,0 +1,73 @@
+---
+title: Run Xcode tests in a macOS machine
+description: Make a macOS template with your Mac's Xcode and the iOS Simulator, and run xcodebuild in throwaway clones of it.
+---
+
+UI tests take over a Mac: windows open, the pointer moves, and the Simulator wants the screen. In a macOS machine they can do that out of your way, and every run starts from the same clean system.
+
+You make a template once. It holds macOS, a copy of your Mac's Xcode, and the iOS Simulator. After that, each test run is one command that works in a clone and deletes it.
+
+## Make the Xcode template
+
+You need macOS 27 or later on your Mac, Xcode in `/Applications`, and about 90 GB of free space. OSMates downloads macOS and then about 8 GB for the Simulator, so it needs a network connection the whole way.
+
+New Machine doesn't list this template, so make it in Terminal:
+
+```sh
+osmates vm create xcode --image macos-xcode --password-stdin --agree-to-xcode-license
+```
+
+Type a password for the machine's account and press Return. The rest runs by itself, and at the end `xcode` is in your library under **Templates**.
+
+With `--agree-to-xcode-license`, you accept the license that Xcode shows you on your Mac, this time for the copy. It allows copies on Macs you own or control. So use the template on your own Macs, and don't pass it on, or a disk exported from it.
+
+OSMates copies the Xcode you have because downloading one would need an Apple Account in the machine, and every clone would then ask you to sign in again. To copy another version, such as a beta, add `--xcode /Applications/Xcode-beta.app`.
+
+The template's account signs in by itself, so tests that need a desktop run with nobody there.
+
+## Run tests in a throwaway clone
+
+First see which simulators you can test on:
+
+```sh
+osmates run xcode --desktop -- xcrun simctl list devices available
+```
+
+Then, from the folder that holds your project, with one of those names for `<simulator>`:
+
+```sh
+osmates run xcode --desktop \
+    --copy-in ./MyApp:/Users/$USER/MyApp \
+    --copy-out /Users/$USER/MyApp.xcresult:./MyApp.xcresult \
+    -- xcodebuild test -project /Users/$USER/MyApp/MyApp.xcodeproj -scheme MyApp \
+    -destination 'platform=iOS Simulator,name=<simulator>' \
+    -resultBundlePath /Users/$USER/MyApp.xcresult
+```
+
+`--desktop` is what gives the Simulator a screen. `$USER` works for the paths because the account in the template has the same user name as yours.
+
+The command exits with the status of `xcodebuild`. `MyApp.xcresult` comes back to your folder when tests fail too, so you can open it in Xcode and look at the screenshots.
+
+UI tests of a Mac app need one more thing. macOS wants a person to allow Xcode's test runner to control the machine, under **Privacy & Security** in System Settings. [Turn the template back into a machine](/docs/templates), allow it there, and make it a template again. Its clones keep the permission.
+
+Two clones can run at once, because Apple allows two running macOS machines on a Mac. If you start runs from a script, add `--queue` so a third one waits.
+
+## Keep the machine identifier
+
+This is only for apps signed with a provisioning profile, for example because they use a capability such as iCloud. Tests in the Simulator don't need it.
+
+A profile lists the Macs an app may run on, by their provisioning UDID. A clone normally counts as a new Mac with a UDID of its own, so the app doesn't start in it. If the clone keeps the template's machine identifier, it also keeps the UDID, and you register that one with Apple once.
+
+```sh
+osmates vm clone xcode xcode-2 --keep-identifier
+```
+
+In the app, choose **Machine > New Machine from Template** and click **Customize**. Under **Identity**, choose **Keep Its Identifier**, then click **Done** and **Create**.
+
+What you give up is running them side by side. Only one machine with a given identifier runs at a time, because Apple doesn't define what happens with two. When you start the second one, OSMates refuses and names the machine that's running.
+
+The source must have started at least once, since macOS makes the identifier then.
+
+## Use a newer Xcode
+
+The template keeps the Xcode it was made with, whatever you install on your Mac later. When you want the new one, delete the template and create it again. macOS and the Simulator are downloaded and set up again too, so plan for the same wait.

@@ -1,0 +1,58 @@
+---
+title: Allow OSMates in your organization's agent policies
+description: The entries that let Claude Code and Codex run OSMates when your organization limits MCP servers.
+---
+
+AI agents use OSMates through a local MCP server named `osmates`. If your organization decides which MCP servers may run, Claude Code or Codex can leave it out until you add it to the policy. This page has the entry for each.
+
+You need the exact command that's registered on your people's Macs. This prints it without changing anything:
+
+```sh
+osmates mcp install claude-code --dry-run
+```
+
+It's `/Applications/OSMates.app/Contents/Helpers/osmates mcp` in the normal case. If OSMates is in another folder, the path is different, and so are your entries. If someone [picked a profile](/docs/agents#pick-a-profile) other than full, the command ends with `--profile` and its name.
+
+## Claude Code
+
+Add OSMates to `allowedMcpServers` in your [managed settings](https://code.claude.com/docs/en/managed-mcp):
+
+```json
+{
+  "allowedMcpServers": [
+    { "serverCommand": ["/Applications/OSMates.app/Contents/Helpers/osmates", "mcp"] },
+    { "serverCommand": ["/Applications/OSMates.app/Contents/Helpers/osmates", "mcp", "--profile", "read-only"] },
+    { "serverCommand": ["/Applications/OSMates.app/Contents/Helpers/osmates", "mcp", "--profile", "operator"] }
+  ]
+}
+```
+
+Claude Code compares the whole command, arguments included, so each profile needs its own line. Leave out the profiles you don't want people to use. Without the first line, for example, no agent gets full access.
+
+You could allow the server by its name with `serverName`, but we don't recommend it. Anyone can give that name to another program, and Claude Code ignores name entries for local servers as soon as the list has one `serverCommand`.
+
+If your organization uses Anthropic's Enterprise Admin Console, the same list decides what still runs when **Allow local MCP servers** is off there. That applies from Claude Code 2.1.335.
+
+## Codex
+
+If your `requirements.toml` lists MCP servers, Codex runs only those. Add:
+
+```toml
+[mcp_servers.osmates]
+identity = { command = "/Applications/OSMates.app/Contents/Helpers/osmates" }
+```
+
+Codex compares the command without its arguments. One entry covers every profile, which also means you can't use it to limit people to one.
+
+## Servers for another Mac
+
+Someone who [drives another Mac's machines](/docs/agents#drive-another-macs-machines) has a second server, named `osmates-<mac>`, that runs `osmates mcp --mac <mac>`. In Claude Code, it needs a line with those arguments. In Codex, it needs an entry with that name.
+
+## If an agent doesn't list OSMates
+
+- **`claude mcp list` says "Your organization blocks MCP servers that run on this computer unless your admin allows them."** The policy works, and OSMates isn't in it. Add the entries above.
+- **`osmates` is missing from `claude mcp list`.** Compare your entries with what the `--dry-run` command prints on that Mac. One different argument is enough.
+- **Codex leaves out `osmates`.** Check that `requirements.toml` has the entry and that the path is right.
+- **`codex exec` warns that it left out a project's configuration.** From version 0.169, it skips servers in a project's `.codex/config.toml` until the project is trusted. Run `codex exec --trust` with a prompt once in that project. Or register OSMates for the person instead of the project, with `osmates mcp install codex`.
+
+If there's no policy in the way, see [If your agent isn't listed](/docs/agents#if-your-agent-isnt-listed).

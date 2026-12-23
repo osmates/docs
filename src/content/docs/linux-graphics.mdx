@@ -1,0 +1,74 @@
+---
+title: 3D and Retina in Linux
+description: Draw a Linux desktop at Retina resolution and on your Mac's GPU, and know which OpenGL and Vulkan versions programs get.
+---
+
+A Linux desktop that OSMates creates already draws on your Mac's GPU. You need this page to change that, to set up 3D or Retina on another machine, or to find out why a program doesn't get the graphics it wants.
+
+## Draw sharp on a Retina screen
+
+With **Retina** off, a Linux machine draws one pixel for each point on your screen, so text looks large and soft. Turned on, it draws two.
+
+Choose **Machine > Machine Settings**, click **Display**, and turn on **Retina**. In Terminal, set a size and a scale of 2:
+
+```sh
+osmates vm resize dev 2880x1800 --scale 2
+```
+
+At that scale the height has to be even. Widths go in steps of 8, and the largest display is 4088 by 4095 pixels.
+
+Twice the pixels only helps if the desktop also draws everything twice as big. The guest agent asks it to, and it depends on the desktop whether that works:
+
+- **GNOME, KDE Plasma, and Hyprland** do. On Apple Virtualization, GNOME needs 3D acceleration for it. Without 3D it stays small.
+- **Xfce** keeps its own scale, so everything looks tiny. That's why Debian's desktop starts with Retina off.
+
+If GNOME is tiny in a small window, make the window at least 800 by 480 points. [GNOME stays at 100%](/docs/known-issues#gnome-stays-at-100-in-a-small-retina-window) explains why.
+
+## Use 3D acceleration
+
+3D is on from the start in Ubuntu, Debian, Fedora, and Omarchy desktops. A server has it only if you turn it on, and it needs a [display](/docs/linux#add-a-display) first.
+
+On the OSMates engine, 3D works on every macOS that OSMates supports. On Apple Virtualization, it needs macOS 27 or later. With macOS 26 the switch there stays off, and a machine that was made with 3D draws in software.
+
+To turn it on for a machine you have:
+
+1. Shut the machine down.
+2. Choose **Machine > Machine Settings**, then click **Display**.
+3. Turn on **3D Acceleration**, and start the machine.
+
+In Terminal, that's `osmates vm set dev --3d`, and `--no-3d` turns it off. To create a server that has it from the start:
+
+```sh
+osmates vm create dev --display 1600x900 --3d --engine hypervisor
+```
+
+To check, run `eglinfo -B` in the guest. It names `virgl` as the renderer. If the GPU can't start, the machine falls back to drawing in software.
+
+## What programs get
+
+**OpenGL** works without installing anything: OpenGL ES 3.0 and desktop OpenGL 2.1, through Mesa's virgl driver, with S3TC compressed textures. A program that needs a newer desktop OpenGL can still run on the machine's processors, which is slower. Start it with `LIBGL_ALWAYS_SOFTWARE=1`.
+
+**Vulkan** also needs Mesa's Venus driver in the guest. In Debian it's in `mesa-vulkan-drivers`, and for Omarchy see [Add Vulkan](/docs/omarchy#add-vulkan). What else it takes depends on the engine:
+
+- On the OSMates engine, it works with any kernel. With one older than Linux 7.2, the window shows **Vulkan Off Until Restart** at the first start. Choose **Machine > Restart** once, and it's on from then. A restart from inside the guest doesn't do it.
+- On Apple Virtualization, it needs Linux 7.2 and Mesa 26.2.4 or later.
+
+Debian 13 is a special case. Vulkan programs there compute on the GPU, but anything they show in a window is drawn in software. [Vulkan programs fail on Debian 13](/docs/known-issues#vulkan-programs-fail-on-debian-13) has the details and a workaround.
+
+### Memory and shaders
+
+All Vulkan programs in a machine share a memory limit: half of your Mac's memory, or more if the machine itself is small enough to leave more free. When they go over it, the program that holds the most loses the GPU.
+
+Your Mac also keeps the shaders that Vulkan programs have compiled, so they start faster next time. It does that for the 16 machines that used 3D most recently, up to 4 GiB each. A machine that writes more than that loses the GPU for its running programs, and its shaders start again from nothing. Deleting a machine or reverting it to a snapshot clears them too, so expect the first start after a revert to take longer.
+
+## Limits
+
+**With 3D on, a machine can't suspend, and its snapshots don't include its memory.** Automatic snapshots save the disks only. If you need to suspend, turn 3D off. A machine that you suspended while 3D was off, and then turned it on, resumes without 3D and gets it at its next restart.
+
+On Apple Virtualization, 3D also changes how the machine takes input. The keyboard and pointer work only once the guest agent is running, so you can't use the boot menu. If you need the boot menu, turn 3D off first. On the OSMates engine, both work from the firmware's screen on.
+
+## Use more than one display
+
+A Linux machine can have up to 4 displays, each in its own window. [Use several displays](/docs/displays) shows how to add them.
+
+If your screens have different scales, GNOME, KDE Plasma, and Hyprland draw each display at the scale of the screen it's on. Xfce has one scale for all of them, so one display looks too big or too small.

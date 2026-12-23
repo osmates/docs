@@ -1,0 +1,92 @@
+---
+title: Update OSMates and use betas
+description: Install a new version while your machines keep running, try betas, or go back to the version you had.
+---
+
+OSMates checks for a new version once a day, and tells you when there is one. It doesn't install anything until you say so, and your machines can stay running while it does.
+
+## See when an update is out
+
+The library's toolbar gets an **Update** button, and OSMates' Dock icon gets a badge. If the app is closed, the background service still checks, and you get one notification for each version. `osmates status` says it too, for people who live in Terminal.
+
+What you won't get is a window that opens in the middle of your work. The one exception is a release marked as urgent.
+
+To look right now, choose **OSMates > Check for Updates**.
+
+## Install an update
+
+1. Click **Update** in the library.
+2. Read what's new, then click **Install Update**.
+3. Click **Install and Relaunch**.
+
+If you'd rather wait for the version after this one, click **Skip This Version**.
+
+With no machines running, that's all. With machines running, they keep going on the old version, and OSMates has one more question for you.
+
+## Finish an update with machines running
+
+A running machine can't change versions under its own feet, so the update isn't finished until each one has stopped. After the relaunch, **Finish Updating OSMates** lists the machines and jobs that are still on the old version, with a choice for each:
+
+- **Suspend** saves the machine's memory and brings it back where it was. This is the default for most machines, and usually the one you want.
+- **Shut Down** shuts the guest down, then starts it again on the new version.
+- **Wait** leaves the machine alone until you stop it yourself. The update stays unfinished until then.
+
+A job, such as a clone or a download, can only **Wait** or **Cancel**.
+
+Click **Finish Update** when you're ready. Until it's done, no machine can start, and `osmates` commands exit with status 75. If this is a bad moment, click **Later**. **Finish Updating** stays in the toolbar and in the menu bar item.
+
+Now and then **Suspend** isn't offered. The machine may not support it, or your Mac may not have room for its memory plus 1 GiB. It also happens when the update changes the OSMates engine itself, because the new engine can't resume memory that the old one saved. Shut those machines down when it suits you.
+
+### Finish from Terminal
+
+With [Pro](/docs/editions#what-pro-adds), you can finish an update without the window. This uses the default choice for everything:
+
+```sh
+/Applications/OSMates.app/Contents/MacOS/OSMates --finish-update
+```
+
+It lists each item with its ID. To choose something else for one, add `--choose <id>=<choice>`, where the choice is `suspend`, `shutDown`, `wait`, or `cancel`. It exits with 0 once the update is finished and the machines are back, 1 if something failed, and 64 if you asked for a choice that item doesn't have.
+
+Over SSH, the app has to open in the Mac's own login session:
+
+```sh
+open -n -W -a OSMates --args --finish-update
+osmates status
+```
+
+Read the result from `osmates status`, because `open` doesn't pass on the exit status.
+
+## Let updates install by themselves
+
+In **OSMates > Settings > Updates**, turn on **Download and install updates automatically**. OSMates then installs a new version when you quit the app.
+
+It's off by default for a reason: if machines are running at that point, no other machine can start until you finish the update. On a Mac you sit at every day, that's fine. On one that runs machines unattended, we recommend leaving it off and updating when you're around.
+
+The same page has **Check for updates automatically**. If you turn it off, use **Check Now** once in a while.
+
+With Pro, OSMates offers only the releases your [year of updates](/docs/editions#pros-year-of-updates) covers. A copy you [built from source](/docs/build-from-source) never checks at all.
+
+## Choose beta versions
+
+Betas come out before a release, so you can try what it changes. Anyone can use them, without an invite or an account. To get them, turn on **Include beta versions** in the **Updates** settings.
+
+They can break things, and a beta may change how machines are stored. When you'd have to create a machine again, the release notes say so. So before each beta:
+
+1. Read its entry in the [Changelog](https://osmates.com/changelog).
+2. [Take a snapshot](/docs/snapshots) of the machines you'd miss. Skip betas on a Mac whose machines you can't afford to lose.
+
+And if something is off, [tell us](/docs/report-a-problem). That's what betas are for.
+
+When you've had enough, turn the switch off. You keep the beta you have until a newer release replaces it. If you don't want to wait, go back.
+
+## Go back to an earlier version
+
+Before you start, read the Changed section of your version in the [Changelog](https://osmates.com/changelog). It says whether older versions can open the machines this one has started.
+
+1. Choose **OSMates > Settings**, then click **Updates** in the sidebar. Turn off **Download and install updates automatically**, or the new version comes straight back.
+2. Download `OSMates-<version>.dmg` of the version you want from [the releases on GitHub](https://github.com/osmates/osmates/releases).
+3. Replace OSMates in Applications and open it. If machines are running, [finish the update](#finish-an-update-with-machines-running) first.
+4. Revert each machine to `Before OSMates <newer version>`, then start it. Do this after replacing the app: in the other order, the machine starts on the newer version again.
+5. When OSMates offers the newer version, click **Skip This Version**.
+
+If the new version is fine and only one machine broke, leave the app alone and [revert that machine](/docs/snapshots#go-back-to-an-earlier-version).

@@ -1,0 +1,154 @@
+---
+title: Run agents and MCP servers in a sandbox
+description: Run work you don't trust in a clone with a narrow network, which is deleted when it stops.
+---
+
+import { TabItem, Tabs } from "@astrojs/starlight/components";
+
+A sandbox is a clone of a machine for work you don't trust, such as code an AI agent downloaded or an MCP server from someone you don't know. It shares nothing with your Mac, reaches only a few hosts, and is deleted when it stops.
+
+If you want a coding agent to work on a project of yours, [`osmates code`](/docs/code) is the better fit, because it keeps the machine between sessions.
+
+## Make a sandbox
+
+Clone a machine that has what the work needs, and start the clone:
+
+```sh
+osmates vm clone dev scratch --preset agent-sandbox
+osmates vm start scratch
+```
+
+If you don't need anything of yours in it, leave out the source: `osmates vm clone scratch --preset agent-sandbox`. You get a small Debian machine without a desktop, made from the [template for agents](/docs/templates#the-template-for-agents). The first one takes a minute or two, while OSMates makes the template.
+
+An agent can make one itself. Tell it to use the agent sandbox preset, and it calls `vm_clone` with it.
+
+`scratch` has everything that was on the source's disk. If there are keys or private files on `dev`, clone something else.
+
+## What a sandbox can't do
+
+- It has no shared folders, shared clipboard, or [credentials](/docs/credentials), and no drag and drop with your Mac.
+- Its network is never **Open**.
+
+Nobody can turn these on later, you included. If you need them, make an ordinary clone. A sandbox also starts with its sound off.
+
+It also [records](/docs/agent-history#record-what-agents-do) what agents do in it.
+
+### Get files in and out
+
+Push a folder into the running sandbox, and stop the sandbox when the work is done:
+
+```sh
+osmates workspace push scratch ~/Projects/app
+osmates vm stop scratch
+```
+
+Stopping writes the changes to a patch before the sandbox is deleted, and tells you where the patch is. Read the report next to it [before you apply it](/docs/code#take-the-changes-back).
+
+## Network access
+
+What a sandbox reaches depends on its source:
+
+- **The source is Open.** The sandbox gets package registries, GitHub, and the model APIs, and nothing else.
+- **The source is already limited.** The sandbox keeps its mode and rules, except the ones that reach your Mac or a private address. `osmates vm clone` lists the rules it dropped.
+
+To allow one more host:
+
+```sh
+osmates vm egress scratch --allow api.example.com
+```
+
+An agent can't do that itself. It can ask you, or narrow the access further.
+
+The limits work from the first packet. They still leave a way out, though: whatever is in the sandbox can be sent to a host on the list, GitHub included. So don't put anything in it that mustn't leave.
+
+Windows may say it has no internet connection. The allowed hosts work anyway. For more on modes and rules, see [Limit what a machine can reach](/docs/egress).
+
+## Run an MCP server in a sandbox
+
+An MCP server that your client starts runs as you. It can read your SSH keys, your tokens, and your files. Claude Code, for one, runs these servers [outside its own sandbox](https://code.claude.com/docs/en/sandboxing#tools-and-programs-that-run-outside-the-sandbox). In an OSMates sandbox, the server gets a machine with none of that in it.
+
+You install the server once in an ordinary machine, then run it in a fresh sandbox each time.
+
+1. Turn on [ssh by name](/docs/ssh#reach-machines-by-name), if you haven't. The client reaches the server through it.
+2. Make a machine for the server and open a shell in it:
+
+   ```sh
+   osmates vm create mcp-base --image debian-13
+   osmates vm start mcp-base --wait agent
+   osmates ssh mcp-base
+   ```
+
+3. Install the server as its instructions say, then run `exit`.
+4. Stop the machine, and start a sandbox from it:
+
+   ```sh
+   osmates vm stop mcp-base
+   osmates vm clone mcp-base mcp --preset agent-sandbox
+   osmates vm start mcp --wait agent
+   ```
+
+5. Register the server with your client. Replace `<server>` with a name for it, and `<command>` with the command that starts it in the machine:
+
+   <Tabs>
+   <TabItem label="Claude Code">
+
+   ```sh
+   claude mcp add --transport stdio --scope user <server> -- ssh mcp.osmates -- <command>
+   ```
+
+   To share it with everyone on a project, put it in `.mcp.json` at the project's root instead:
+
+   ```json
+   {
+     "mcpServers": {
+       "<server>": {
+         "type": "stdio",
+         "command": "ssh",
+         "args": ["mcp.osmates", "--", "<command>"]
+       }
+     }
+   }
+   ```
+
+   [Claude Code's MCP documentation](https://code.claude.com/docs/en/mcp) has the other settings.
+
+   </TabItem>
+   <TabItem label="Codex">
+
+   ```sh
+   codex mcp add <server> -- ssh mcp.osmates -- <command>
+   ```
+
+   Or in `~/.codex/config.toml`:
+
+   ```toml
+   [mcp_servers.<server>]
+   command = "ssh"
+   args = ["mcp.osmates", "--", "<command>"]
+   ```
+
+   [Codex's MCP documentation](https://learn.chatgpt.com/docs/extend/mcp) has the other settings.
+
+   </TabItem>
+   </Tabs>
+
+Start the sandbox before your client. When it stops, everything the server wrote is gone, so clone `mcp-base` again for the next time.
+
+If the server needs a host of its own, allow it on `mcp-base`, and every sandbox you make from it has it. Name the presets as well, because a source with its own rules passes on only those:
+
+```sh
+osmates vm egress mcp-base --mode allowlist --allow preset:packages --allow preset:github --allow preset:models --allow api.example.com
+```
+
+## If the screen locks or sleeps
+
+An agent can't work on a locked screen, so OSMates turns off sleep, the screen saver, and the lock in a Windows or macOS sandbox once its guest agent connects. If the screen goes dark anyway, look at what happened:
+
+```sh
+osmates vm events scratch
+```
+
+If a setting didn't take, OSMates tries again the next time the guest agent connects. Two cases on Windows need you:
+
+- **A machine inactivity limit from the source** goes away only after a restart. Restart from inside, because stopping the sandbox would delete it: `osmates vm exec scratch -- shutdown.exe /r /t 0`
+- **A Group Policy** wins over OSMates. The event names the policy. Change it in the source machine, then make a new sandbox.
