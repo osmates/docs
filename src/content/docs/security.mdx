@@ -3,6 +3,7 @@ title: What a machine and an agent can reach
 description: What's shut off by default, what isn't, and how to close the rest.
 ---
 
+import Screenshot from "../../components/Screenshot.astro";
 import MachineReach from "../../components/MachineReach.astro";
 
 A machine is a separate computer that happens to run on your Mac. Programs in it can't open your files or see your screen. But a new machine does have a network, and that reaches further than many people expect.
@@ -16,6 +17,8 @@ In the other direction, your Mac can connect to the machine, but other computers
 ## What you've opened yourself
 
 Everything else a machine reaches is something somebody turned on. To see it in one place, choose **Machine > Machine Settings**, click **General**, and read **What It Reaches**. `osmates vm info dev` prints the same list.
+
+<Screenshot name="machine-general" alt="The General page of a machine's settings. What It Reaches lists a shared folder, the clipboard both ways, network access limited to two rules, and a port forward." />
 
 Some entries on it do more than they seem to:
 

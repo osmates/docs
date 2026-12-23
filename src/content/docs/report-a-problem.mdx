@@ -3,6 +3,8 @@ title: Report a problem and send diagnostics
 description: Where to report a bug, a security issue, or an idea, and how to save the logs that help us fix it.
 ---
 
+import Screenshot from "../../components/Screenshot.astro";
+
 First, have a quick look at the [known issues](/docs/known-issues) and [what doesn't work yet](/docs/not-yet). If your problem is there, you may get a workaround today instead of a reply later.
 
 If it isn't, we'd like to know about it. Where to go depends on what you have:
@@ -29,6 +31,8 @@ For a crash, a machine that won't start, or anything that happens only sometimes
 2. In **Machine**, choose the one with the problem, or **None** if it's about the app. If the machine still runs, leave it running, because its own logs can only be collected then.
 3. In **Logs from**, go back far enough to cover the problem. It starts at the last 24 hours.
 4. Click **Save**.
+
+<Screenshot name="diagnostics" width={540} alt="The Collect Diagnostics window with a machine chosen, the last 24 hours of logs, and Hide personal details turned on" />
 
 It can take a few minutes. The file is at most 20 MiB, and it stays on your Mac until you send it.
 

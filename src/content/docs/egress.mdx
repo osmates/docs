@@ -3,6 +3,8 @@ title: Limit network access
 description: Choose which destinations a machine can connect to, and see what it tried to reach.
 ---
 
+import Screenshot from "../../components/Screenshot.astro";
+
 A new machine's network is **Open**: it can connect to anything your Mac can reach, apart from servers that listen only on your Mac's loopback. That's right for a machine you trust. For one that runs an agent, or code you haven't read, you can allow a few destinations and refuse the rest, or block the network altogether.
 
 ## Limit what a machine reaches
@@ -11,6 +13,8 @@ Choose **Machine > Machine Settings**, click **Network**, and find **Network Acc
 
 - **Allowed Destinations Only** refuses everything that isn't on the machine's list. Click **+** to add a destination, or turn on **Package Registries**, **GitHub**, or **Model APIs** to allow a whole group.
 - **Blocked** refuses everything. You can still use the machine, and [ssh and forwarded ports](/docs/ssh) keep working.
+
+<Screenshot name="machine-network" alt="The Network page of a machine's settings, set to Allowed Destinations Only, with Package Registries turned on and a rule for github.com" />
 
 You can choose this before the machine first starts, too, under **Customize** in New Machine. In Terminal:
 
