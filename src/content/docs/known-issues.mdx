@@ -69,6 +69,18 @@ Install Microsoft's OpenCL, OpenGL, and Vulkan Compatibility Pack from the Micro
 
 The pack also adds a Vulkan driver, and Windows lists it before the GPU's own. A Vulkan program that takes the first one it finds, as vkcube does, can then crash. If that's the program you need, remove the pack again under **Settings > Apps > Installed apps**.
 
+### Windows machine can't be suspended with 3D on
+
+Suspending, or taking a snapshot with memory, ends after about 10 seconds with "the guest's 3D driver still uses the GPU, whose state is not saved". Windows keeps running and nothing is lost. OSMates holds on to a piece of graphics memory that no program uses anymore, and then takes it for one in use. We're fixing it.
+
+Until then, shut Windows down instead, and leave **Include memory** off when you take a snapshot. If you need to suspend, shut Windows down and [turn 3D off](/docs/windows-graphics).
+
+### Text in a Windows app turns into other text
+
+With 3D acceleration on, a label in a Windows app can show a piece of another label or an icon, usually right after Windows switches between light and dark. It's only the picture that's wrong. Close the app and open it again.
+
+You can follow this one on [GitHub](https://github.com/osmates/osmates/issues/666).
+
 ### Direct3D 12 or OpenGL runs below 60 fps with vsync on
 
 With 3D acceleration and vsync on, a Direct3D 12 or OpenGL program settles at about 54 fps where Direct3D 11 and 9 reach 60. It happens to programs that draw with two buffers.
