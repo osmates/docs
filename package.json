@@ -1,16 +1,33 @@
 {
   "name": "osmates-docs",
   "private": true,
-  "description": "The OSMates user guide, published at osmates.com/docs",
+  "description": "The OSMates documentation, published at osmates.com/docs",
   "type": "module",
   "engines": {
     "node": ">=26"
   },
   "scripts": {
-    "check": "npm run check:guide && npm run check:links && npm test",
-    "check:guide": "node scripts/check-guide.ts",
-    "check:links": "lychee --offline --include-fragments --no-progress '*.md' 'guide/*.md'",
-    "test": "node --test 'scripts/*.test.ts'",
-    "update-reference": "node scripts/update-reference.ts"
+    "generate": "node scripts/generate-reference.ts",
+    "predev": "npm run generate",
+    "dev": "astro dev",
+    "prebuild": "npm run generate",
+    "build": "astro build && cp _headers _redirects dist",
+    "preview": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/starlight": "0.43.4",
+    "astro": "7.5.3",
+    "sharp": "0.35.6",
+    "starlight-links-validator": "0.27.2",
+    "starlight-llms-txt": "0.12.0",
+    "starlight-page-actions": "0.7.1",
+    "starlight-sidebar-topics": "0.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "typescript": "6.0.3",
+    "wrangler": "4.177.0"
   }
 }

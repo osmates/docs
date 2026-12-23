@@ -1,43 +1,27 @@
 # OSMates docs
 
-The user guide that osmates.com renders at `https://osmates.com/docs/<page>`. The app is
-[osmates/osmates](https://github.com/osmates/osmates).
+The documentation at [osmates.com/docs](https://osmates.com/docs), built with [Starlight](https://starlight.astro.build). The app is [osmates/osmates](https://github.com/osmates/osmates).
 
-Claude Code loads this file through `CLAUDE.md`.
+Read `STYLE.md` before you write. The rule agents break most: write the page whole, as new docs. Don't patch a sentence onto it.
 
-## Repository map
+## Layout
 
-- `guide/`: one Markdown file per page. `navigation.json` lists every page once, in its group.
-- `images/`: screenshots, each a light and dark pair.
-- `reference/`: the app's CLI, MCP, and API reference at the commit `reference.lock.json` names.
-- `scripts/`: `check-guide.ts` and its tests, and `update-reference.ts`.
-- `STYLE.md`: the rules for every page.
+- `src/content/docs/`: one page per file. `cli/`, `cli.md`, and `mcp/` are generated, so don't edit them.
+- `src/sidebar.mjs`: the tabs and the order of pages.
+- `src/components/`, `src/assets/`: diagrams and screenshots.
+- `reference/`: the app's own CLI, MCP, and API reference, at the commit in `reference/VERSION`.
+- `_redirects`: old addresses. Add one when a page moves, because released apps link to the docs.
 
 ## Commands
 
 ```sh
-npm run check                                     # everything CI runs, needs Node 26 and lychee
-npm run update-reference                          # the reference from the app's main on GitHub
-npm run update-reference -- --app ../osmates --commit <commit>
+npm run dev       # write with live reload
+npm run build     # what CI runs, with a check of every link
+npm run preview   # the build, served the way Cloudflare serves it
+scripts/update-reference.sh [ref]   # copy the reference from the app
 ```
 
-## Write a page
+## Pull requests
 
-- Read `STYLE.md` first.
-- Check every fact against the app's source at the `main` the change describes, right before you commit. Not against
-  another page.
-- `npm run check` can't catch a fact that's wrong but well formed: a default, a label, a menu path, or a limit.
-
-## Work with the app repository
-
-- A docs change for an app change opens as a draft pull request whose description names the app pull request
-  (`osmates/osmates#123`). Pin `reference/` at that pull request's head commit. Once it merges, pin the merged commit
-  on `main` and mark the docs pull request ready.
-- Every night, CI copies the reference from the app's `main` and runs `check-guide.ts` against it. While that fails, it
-  keeps an issue open: "The guide drifts from the app's main". Fix the guide and update `reference/` in one pull
-  request.
-
-## Commits and pull requests
-
-- Conventional Commits, one line: `docs:` for pages, `ci:` or `chore:` for tooling.
-- A pull request description lists what changed, as bullets.
+- For a change in the app, open a draft that names the app's pull request. Mark it ready once that merges, with `reference/` at the merged commit.
+- Conventional Commits, one line. The description lists what changed, as bullets.

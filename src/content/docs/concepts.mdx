@@ -1,0 +1,61 @@
+---
+title: How OSMates works
+description: What runs on your Mac, which engine runs which system, and when to use a snapshot, a clone, a template, or a sandbox.
+---
+
+import Copies from "../../components/Copies.astro";
+import HowItRuns from "../../components/HowItRuns.astro";
+
+You don't need this page to use OSMates. It's for when you wonder why a machine keeps running after you quit the app, or whether you want a snapshot or a clone.
+
+## What runs on your Mac
+
+A machine is a virtual computer: it has its own disk, memory, and network address, and it runs a whole operating system. That system is called the guest.
+
+<HowItRuns />
+
+The app is only one way in. The `osmates` command and your AI agents talk to the same background service, so all three see the same machines. A machine you create in Terminal shows up in the library, and you can watch in a window while an agent works.
+
+The service starts a separate process for each machine. That's why quitting the app doesn't stop anything, and why a crash in one machine leaves the others alone. Everything runs as you, in your login session. OSMates has no part that runs as root.
+
+Inside most guests there's also a guest agent, a small program that runs commands and copies files for OSMates. It doesn't use the network, so `osmates vm exec` works even in a machine that has no network at all.
+
+## Two engines
+
+An engine is the part that does the virtualizing. OSMates has two because neither does everything:
+
+| | OSMates engine | Apple Virtualization |
+|---|---|---|
+| What it is | Our own, on Apple's Hypervisor framework | The one built into macOS |
+| Runs | Windows, FreeBSD, Linux desktops, Linux from an ISO | macOS, Linux servers |
+| Choose it for | 3D graphics on every supported macOS, your Mac's camera, security keys | Rosetta, to run x86_64 programs in Linux |
+
+OSMates picks one when you create a machine, and you rarely need to think about it. The exception is Linux: if you need Rosetta on a desktop, choose Apple Virtualization under **Customize**. Decide before you create the machine, because it can't change engines later. [What each system supports](/docs/engines) has the full comparison.
+
+## Snapshot, clone, template, or sandbox
+
+All four save you from setting a machine up twice. They differ in what happens to the original.
+
+<Copies />
+
+**[Snapshot](/docs/snapshots).** Stays with the machine. Take one before an update or a risky install, and revert if it goes wrong. The machine is still one machine.
+
+**[Clone](/docs/clone).** A second machine that starts out the same as the first. Both can run at once, and what you do in one doesn't touch the other. A clone takes almost no disk space until it starts to change.
+
+**[Template](/docs/templates).** A machine you've set up once and then locked. It never starts, so nobody can change it by accident, and every machine you make from it starts the same.
+
+**[Sandbox](/docs/agent-sandbox).** A clone for work you don't trust. It has no shared folders or clipboard, its network is limited, and it's deleted when it stops.
+
+If you're unsure, ask what you'd do afterwards. Going back means a snapshot. Keeping both means a clone. Doing it again next week means a template. Throwing it away means a sandbox.
+
+## What a machine can reach
+
+A machine can't browse your Mac's files. It sees the folders you [share with it](/docs/files), and what you copy or drag in.
+
+The network is different. A new machine can reach the internet, much like any computer on your desk. To change that, [limit what it reaches](/docs/egress), or start from a sandbox, where the limits are already on.
+
+An AI agent needs your permission for each machine it uses. [Control what an agent can do](/docs/agent-access) covers what it asks for and how to take it back.
+
+## Go deeper
+
+The code is open, and so are the reasons behind it. [Architecture](https://github.com/osmates/osmates/blob/main/docs/architecture.md) follows a request through the processes, the [decision records](https://github.com/osmates/osmates/blob/main/docs/adr/README.md) say why it's built this way, and the [threat model](https://github.com/osmates/osmates/blob/main/docs/threat-model.md) lists where untrusted data comes in.

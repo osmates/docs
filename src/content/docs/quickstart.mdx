@@ -1,0 +1,84 @@
+---
+title: Set up OSMates and your first machine
+description: Install OSMates, answer its welcome window, and have a machine running at the end.
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+import Screenshot from "../../components/Screenshot.astro";
+
+By the end of this page you'll have a machine running on your Mac: a desktop to use yourself, a small Linux machine for your AI agents, or both.
+
+You need a Mac with Apple silicon and macOS 26.4 or later. For Windows, you also need Microsoft's ISO and a license, and the ISO is a large download, so [start it now](/docs/requirements#get-an-installation-file) if that's what you're here for.
+
+## Install OSMates
+
+Download it from [osmates.com/download](https://osmates.com/download), open the disk image, and drag **OSMates** to **Applications**. Or use Homebrew:
+
+```sh
+brew install --cask osmates
+```
+
+Then open OSMates from **Applications**. If macOS warns you that the app came from the internet, click **Open**.
+
+## Choose what it's for
+
+The first time, OSMates opens a welcome window that asks what you want to use it for. The answer decides which machine you get first. It doesn't lock you into anything: you can create any other kind later.
+
+<Screenshot name="welcome-start" width={520} alt="The Welcome to OSMates window, asking what you want to use OSMates for, with Both selected" />
+
+| Choose | You get |
+|---|---|
+| **A desktop for me** | Linux, Windows 11, or macOS in a window |
+| **Machines for my AI agents** | Debian 13 for Agents, a small Linux machine without a window. Agents work in copies of it, so their code runs there and not on your Mac. |
+| **Both** | A desktop, and the machine for agents |
+
+## Let machines run in the background
+
+On **Run Machines in the Background**, click **Continue**. Your machines run in a background service, which is why they carry on after you close OSMates or quit it. Without the service nothing runs, so you can't skip this page.
+
+macOS may show a notification saying that OSMates can run in the background. If the page shows **Open Login Items Settings** instead of moving on, macOS wants you to approve it: click the button, turn on **OSMates**, and come back. The page continues by itself.
+
+## Create the machine
+
+If you chose only machines for agents, there's nothing to fill in. Click **Create Machine**.
+
+For a desktop, pick a system:
+
+- **Linux** starts at Ubuntu with GNOME. Debian with Xfce is the smallest download, if your connection is slow. [Choose a desktop](/docs/linux-desktop#choose-a-desktop) compares them all.
+- **Windows 11** needs the ISO. Click **Choose ISO**, or drag the file to the page. Setup then takes about 20 minutes and answers its own questions.
+- **macOS** comes from Apple, in the newest version your Mac can run. On a Mac with macOS 26, you go through [Setup Assistant](/docs/macos#set-up-macos-yourself) yourself in the machine's window.
+
+Enter a password if the page asks for one. You'll use it to sign in to the machine and to unlock its screen. Then click **Create Machine**.
+
+The defaults suit most first machines. If you want more memory or a bigger disk, click **Customize** before you create it.
+
+## Answer the last questions
+
+The download runs while you go through the remaining pages. You might not see all of them:
+
+- **Sign In for OSMates Pro** is only for people who bought Pro. Click **Sign In Later** to go on with OSMates Free, which needs no account.
+- **Help Improve OSMates** offers crash reports and usage statistics. Both are off unless you select them.
+- **Connect Your AI Agents** lists the agent apps on your Mac. Click **Connect** beside the ones you use, or **Set Up Later**.
+
+On the last page, click **Done**. The library opens with your machine selected. A desktop opens its own window as soon as it's ready, even if you quit OSMates in the meantime.
+
+## Next steps
+
+<CardGrid>
+  <LinkCard title="Find your way around" description="The library, the menu bar, and settings." href="/docs/app" />
+  <LinkCard title="Save and restore a machine" description="Take a snapshot before you try something risky." href="/docs/snapshots" />
+  <LinkCard title="Connect an agent" description="Let Claude Code, Codex, or another agent use your machines." href="/docs/agents" />
+  <LinkCard title="How OSMates works" description="Machines, engines, snapshots, clones, and templates." href="/docs/concepts" />
+</CardGrid>
+
+With an agent connected, try this in a new session:
+
+```text
+Use OSMates to run uname -a in a new machine.
+```
+
+## If the machine isn't created
+
+Click **Try Again** first. It resumes where it stopped and keeps what's already downloaded. To pick something else, click **Choose Another System**, which deletes the unfinished machine. [If creating a machine stops](/docs/create-machine#if-creating-a-machine-stops) goes through the causes.
+
+If you closed the welcome window too early, choose **Help > Welcome to OSMates**. Your earlier answers are still there, and a page you leave alone changes nothing.

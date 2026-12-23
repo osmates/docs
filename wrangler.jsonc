@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "osmates-docs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  // A route wins over the site's custom domain on the same host name, so this Worker answers /docs and the site the rest.
+  "routes": [{ "pattern": "osmates.com/docs*", "zone_name": "osmates.com" }],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

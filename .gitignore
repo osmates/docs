@@ -1,0 +1,8 @@
+.astro/
+.wrangler/
+dist/
+node_modules/
+src/content/docs/cli.md
+src/content/docs/cli/
+src/content/docs/mcp/
+*.log

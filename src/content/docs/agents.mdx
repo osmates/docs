@@ -1,0 +1,100 @@
+---
+title: Connect an agent
+description: Let Claude Code, Codex, Cursor, or another AI agent create machines and work in them.
+---
+
+import AgentCall from "../../components/AgentCall.astro";
+import Screenshot from "../../components/Screenshot.astro";
+
+Once it's connected, an AI agent can create machines, run programs in them, and use their screens the way you do. It works there instead of on your Mac, and it asks you before it uses a machine for the first time.
+
+## Connect an app on this Mac
+
+1. Choose **OSMates > Settings**, then click **Agents**.
+2. Find your agent under **On This Mac** and click **Connect**.
+3. Choose which **Tools** it gets. If you're not sure, see [Pick a profile](#pick-a-profile).
+4. Click **Connect**.
+5. Start a new session in the agent, or restart it. The sheet tells you which.
+
+<Screenshot name="agents-settings" alt="The Agents pane in Settings, listing Claude Code, Claude Desktop, Codex, and other apps, each with a Connect button" />
+
+Connecting adds one entry for OSMates to the agent's own settings file and leaves the rest alone. If you'd like to see the exact lines first, open **What changes** in the sheet. OSMates keeps a copy of the old file next to it, named `<file>.osmates-backup`. Claude Code is the exception: OSMates connects it through the `claude` command, so there's no file to copy.
+
+The same in Terminal, where `--dry-run` shows the change without making it:
+
+```sh
+osmates mcp clients
+osmates mcp install codex --dry-run
+osmates mcp install codex
+```
+
+To check that it works, ask the agent for something small:
+
+```text
+Use OSMates to run uname -a in a new machine.
+```
+
+To disconnect, Control-click the agent in **Agents** settings and choose **Disconnect**, or run `osmates mcp uninstall codex`.
+
+## Answer its first question
+
+The first time an agent wants to use one of your machines, OSMates opens a window and asks you.
+
+<Screenshot name="agent-question" alt="A window asking whether to allow Claude Code to use the Windows 11 machine, with one switch, a choice of This session, 24 hours, or Always, and the Don't Allow and Allow buttons" />
+
+Check who signed the program, turn off anything it shouldn't do, and choose how long the answer lasts. A machine that the agent created itself doesn't need a question.
+
+Some agents run without anyone watching, such as `claude -p` in a script. They can't wait for you, so [give them access first](/docs/agent-access#give-access-before-the-agent-asks).
+
+## Pick a profile
+
+A profile decides which tools the agent has at all. Your permission then decides which machines it may use them on. A call has to pass both:
+
+<AgentCall />
+
+| Profile | In Terminal | The agent can |
+|---|---|---|
+| Read Only | `read-only` | Look at machines and read their files, without changing anything |
+| Operator | `operator` | Use the machines you have, but not create or delete any |
+| Full | `full` | Also create, clone, and delete machines |
+
+You get Full unless you choose another one. That's what an agent needs to make itself a machine for each task. Choose Operator when it should stay in the machines you set up, or Read Only when it should only look.
+
+To change the profile later, click **Change** beside the agent. In Terminal, add `--profile operator` to `osmates mcp install`. The profile covers this one connection. To hold a program to a limit in every session, set an [access limit](/docs/agent-access#limit-every-session-of-an-agent).
+
+## If your agent isn't listed
+
+OSMates knows Claude Code, Claude Desktop, Codex, Gemini CLI, Antigravity, Grok Build, Cursor, VS Code, Devin, Cline, Zed, OpenCode, Xcode, and Hermes Agent. Any other MCP client works too, but you [add the server by hand](/docs/other-clients).
+
+If yours is one of these and still shows under **Not Found**, it may be installed somewhere OSMates doesn't look. For Claude Code, OSMates looks for `claude` on your PATH, then in `~/.local/bin`, `/opt/homebrew/bin`, and `/usr/local/bin`. When it's elsewhere, or you moved its settings with `CLAUDE_CONFIG_DIR` or `CODEX_HOME`, copy the command from the sheet and run it in Terminal, where your own environment applies.
+
+**Settings Can't Be Read** means OSMates found the agent's settings file but couldn't make sense of it. Fix the file, then connect again.
+
+For Hermes Agent, OSMates uses the profile that `hermes profile use` selected. To connect another one, replace `<name>` with it:
+
+```sh
+HERMES_HOME=~/.hermes/profiles/<name> osmates mcp install hermes
+```
+
+## Drive another Mac's machines
+
+An agent on this Mac can also use machines on another one, such as a Mac mini that's always on. [Pair the two Macs](/docs/remote#pair-your-macs), then register the other Mac by name:
+
+```sh
+osmates mcp install claude-code --mac studio
+```
+
+The agent gets a second server, `osmates-studio`, next to the local one. The other Mac still decides what's allowed. Its questions appear here too, so you don't have to walk over to answer them.
+
+The agent can't reach installation files on the other Mac, so create or import machines there yourself. If the connection drops, the other Mac keeps the session for 2 minutes.
+
+When two Macs share a name, use an identifier from `osmates remote devices` instead, such as `--mac mac-3fa29c01b2d4`. To remove the server, run `osmates mcp uninstall claude-code --mac studio`.
+
+## Other ways to connect
+
+- **An agent that only runs shell commands** can use the [`osmates agent` commands](/docs/agent-cli).
+- **A script or test harness on this Mac** can [use MCP over HTTP](/docs/mcp-http) with a token.
+- **ChatGPT, Claude on the web, and other cloud clients** connect [through a public address](/docs/cloud-clients).
+- **If you'd rather chat in OSMates**, [open the agent in a window](/docs/agent-window) beside the machine.
+
+Claude Code 2.1.331 and later also get a skill from OSMates, `/osmates:osmates`, which updates along with the app. It loads in interactive sessions only. For `claude -p` and the Agent SDK, [install the plugin](/docs/agent-cli#set-up-claude-code).

@@ -1,0 +1,65 @@
+:root {
+  --sl-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --sl-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sl-content-width: 46rem;
+
+  --sl-color-accent-low: #14264a;
+  --sl-color-accent: #1e6cf2;
+  --sl-color-accent-high: #a9c8ff;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #dfeafe;
+  --sl-color-accent: #1a63e0;
+  --sl-color-accent-high: #0f3f94;
+}
+
+.screenshot {
+  border: 1px solid var(--sl-color-hairline-light);
+  border-radius: 0.75rem;
+}
+
+.diagram {
+  max-width: 35rem;
+  margin-block: 1.5rem;
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  font-size: 14px;
+}
+
+.diagram text { fill: var(--sl-color-white); }
+.diagram .strong { font-weight: 600; }
+.diagram .small, .diagram .label { fill: var(--sl-color-gray-2); font-size: 12.5px; }
+.diagram .frame { stroke: var(--sl-color-gray-5); }
+.diagram .box, .diagram .pill { fill: var(--sl-color-bg-nav); stroke: var(--sl-color-gray-5); }
+.diagram .box.accent { fill: var(--sl-color-accent-low); stroke: var(--sl-color-accent); }
+.diagram .dashed { stroke-dasharray: 5 4; }
+.diagram .box.dashed { fill: none; }
+.diagram .line { stroke: var(--sl-color-gray-3); stroke-width: 1.75; }
+.diagram .line.accent { stroke: var(--sl-color-accent); stroke-width: 2.25; }
+.diagram .head { fill: var(--sl-color-gray-3); }
+.diagram .head.accent { fill: var(--sl-color-accent); }
+.diagram .dot { fill: var(--sl-color-gray-3); }
+.diagram .dot.accent { fill: var(--sl-color-accent); }
+
+.copies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  max-width: none;
+}
+
+.copies > div {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--sl-color-hairline-light);
+  border-radius: 0.75rem;
+}
+
+.copies p { margin: 0.5rem 0 0; font-size: var(--sl-text-sm); }
+.copies strong, .copies span { display: block; }

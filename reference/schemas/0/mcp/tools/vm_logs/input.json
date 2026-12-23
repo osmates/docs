@@ -1,0 +1,31 @@
+{
+  "$id": "https://osmates.com/schemas/0/mcp/tools/vm_logs/input.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "max_bytes": {
+      "description": "Default 16384.",
+      "maximum": 32768,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "source": {
+      "description": "Default console.",
+      "enum": [
+        "console",
+        "worker",
+        "events",
+        "egress"
+      ],
+      "type": "string"
+    },
+    "vm": {
+      "description": "Name, host name or ID.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "vm"
+  ],
+  "type": "object"
+}

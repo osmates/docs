@@ -1,0 +1,35 @@
+---
+const boxes = [
+  { y: 8, name: "Your agent calls a tool", note: "for example, vm_exec on dev" },
+  { y: 104, name: "Is the tool in its profile?", note: "you picked it when you connected the agent", no: "Refused" },
+  { y: 200, name: "Is it allowed on this machine?", note: "you answer once, for a session, a day, or always", no: "Asks you" },
+];
+---
+
+<figure class="diagram">
+  <svg viewBox="0 0 560 360" role="img" aria-labelledby="agent-call">
+    <title id="agent-call">A tool call passes two checks before it reaches the machine: the agent's profile, then your permission for that machine.</title>
+    {boxes.map(({ y, name, note, no }) => (
+      <g>
+        <rect class="box" x="8" y={y} width="368" height="60" rx="10" />
+        <text class="strong" x="192" y={y + 26} text-anchor="middle">{name}</text>
+        <text class="small" x="192" y={y + 46} text-anchor="middle">{note}</text>
+        <path class="line" d={`M192 ${y + 60}V${y + 90}`} marker-end="url(#call-arrow)" />
+        {no && (
+          <>
+            <text class="small" x="206" y={y + 81}>yes</text>
+            <path class="line" d={`M376 ${y + 30}H440`} marker-end="url(#call-arrow)" />
+            <text class="small" x="406" y={y + 22} text-anchor="middle">no</text>
+            <rect class="box dashed" x="446" y={y + 10} width="106" height="40" rx="10" />
+            <text x="499" y={y + 35} text-anchor="middle">{no}</text>
+          </>
+        )}
+      </g>
+    ))}
+    <rect class="box accent" x="8" y="296" width="368" height="56" rx="10"></rect>
+    <text class="strong" x="192" y="329" text-anchor="middle">The machine</text>
+    <defs>
+      <marker id="call-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M0 0L8 4L0 8z"></path></marker>
+    </defs>
+  </svg>
+</figure>
