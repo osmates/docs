@@ -93,7 +93,7 @@ function help(value = ""): { body: string; examples: string } {
   const commands: string[] = [];
   let carried = false;
   for (const line of lines) {
-    const command = /^\s*\$ (.*)$/.exec(line)?.[1] ?? (carried || /^\s*#/.test(line) ? line.trim() : undefined);
+    const command: string | undefined = /^\s*\$ (.*)$/.exec(line)?.[1] ?? (carried || /^\s*#/.test(line) ? line.trim() : undefined);
     if (command !== undefined) commands.push(carried ? `  ${command}` : command);
     carried = command?.endsWith("\\") ?? false;
   }

@@ -1,0 +1,136 @@
+---
+title: Install and use macOS
+description: Create a macOS machine, with or without Setup Assistant, then update it, start it in Recovery, and sign in to iCloud.
+---
+
+import { TabItem, Tabs } from "@astrojs/starlight/components";
+
+A macOS machine is a second Mac inside yours, for trying a beta, testing an app, or letting an AI agent work somewhere that isn't your own desktop. OSMates downloads macOS from Apple.
+
+How much you do yourself depends on versions. With macOS 27 or later both on your Mac and in the machine, OSMates creates the account for you, and that's the next section. With anything older, you [go through Setup Assistant](#set-up-macos-yourself).
+
+## Install macOS
+
+1. Choose **File > New Machine**, and select **macOS**. The form names the newest version your Mac can run.
+2. Enter a **Name**, then a **Password** and **Verify** for the account.
+3. Click **Create**.
+
+OSMates starts the machine once out of sight to make the account and install the [guest agent](/docs/guest-agent). Then it starts it again with its window open, and the account is already signed in.
+
+Your new account has to follow the password rules of your own Mac, which your organization may have made stricter. If the password doesn't meet them, New Machine says what's missing before it downloads anything.
+
+The language, region, time zone, and keyboard come from your Mac. To change them, click **Customize** and look under **Language & Region**. **Remote Login** is there too, under **Account**, if you want to use SSH.
+
+In Terminal, with the password in `$PASSWORD`, this makes a machine in British English with a Dvorak keyboard:
+
+```sh
+printf '%s\n' "$PASSWORD" | osmates vm create dev --image macos --password-stdin --start \
+    --language en-US,en-GB --region GB --time-zone Europe/London --keyboard Dvorak
+```
+
+Add `--remote-login` for SSH, and `--ipsw` with a path to install from a restore image you have.
+
+If you want the machine for Xcode, see [Run Xcode tests in a macOS machine](/docs/macos-xcode).
+
+## Set up macOS yourself
+
+If your Mac or the version you're installing is older than macOS 27, New Machine doesn't ask for a password. You make the account in the machine instead, as on a new Mac.
+
+1. Choose **File > New Machine**, and select **macOS**. For an older release, select **IPSW File** instead and choose the restore image you downloaded.
+2. Click **Create**.
+3. When the machine starts, finish Setup Assistant in its window.
+4. In the machine, open `/Volumes/My Shared Files` in Finder and install `OSMates Agent.pkg`.
+
+Don't skip the last step. Without the guest agent, you can't copy files, run commands from your Mac, or let an agent read the screen's controls.
+
+macOS 12 doesn't show that folder. On your Mac, find `OSMates Agent.pkg` inside the app, at `OSMates.app/Contents/Resources/MacGuestTools`, and send it to the machine another way, such as AirDrop.
+
+A macOS 27 machine also needs macOS 26.6 or later on your Mac. If you have 26.4 or 26.5, New Machine refuses the restore image. Update your Mac, or install macOS 26 in the machine.
+
+## Sign in
+
+A machine whose account OSMates made signs in by itself at every start. If you find its screen locked, this types the saved password for you:
+
+```sh
+osmates vm sign-in dev --locked
+```
+
+`--locked` is how you tell OSMates that you see the lock screen, because macOS doesn't report it. If you made the account yourself, save its password first with `osmates vm password dev`.
+
+## Run two macOS machines at once
+
+Two is Apple's limit for one Mac. It counts running macOS machines in every app, so one in another app takes a place too. A machine that's off doesn't count, even with its window open.
+
+When you start a third, OSMates offers to [wait until one stops](/docs/power#start-a-machine). There's no such limit on Windows or Linux.
+
+## Update macOS inside a machine
+
+You can let OSMates do the update, so there's a way back if it goes wrong:
+
+1. Start the machine, and select it in the library.
+2. Choose **Machine > Update macOS**.
+3. Check which update it found, then click **Update**. If it asks for a password, it means the one for the account in the machine.
+
+It takes 30 minutes or more. OSMates saves a snapshot named `Before macOS <version>` first, and doesn't install anything if it can't.
+
+In Terminal, save the password once, then update:
+
+```sh
+osmates vm password dev
+osmates vm update-macos dev
+```
+
+This installs updates within a major version. For the next major version, use **System Settings > General > Software Update** in the machine. OSMates watches for that case as well: while Software Update has something to offer, it saves the machine every 6 hours for the first day, and once a day after that.
+
+### Undo an update
+
+[Revert](/docs/snapshots) to the snapshot from before it. Then turn off automatic updates in the machine, or macOS installs the same update again.
+
+If the machine shows a black screen after an update, see [macOS machine breaks after an update](/docs/known-issues#macos-machine-breaks-after-an-update).
+
+## Use iCloud
+
+iCloud works in a machine that was installed as macOS 15 or later. One that was installed as an older version and then updated doesn't count. Sign in to your Apple Account yourself, in the machine.
+
+Apple ties that sign-in to the machine's identity. You have to sign in again when the identity changes, which happens when:
+
+- you clone the machine, or copy it to another Mac
+- you start a second copy while the first one is running
+
+You can [keep the identity in a clone](/docs/macos-xcode#keep-the-machine-identifier), but then only one of the two can run at a time. Apple describes the rules in [Using iCloud with macOS virtual machines](https://developer.apple.com/documentation/virtualization/using-icloud-with-macos-virtual-machines).
+
+A machine can also be too new for another Mac. Each one has a hardware model, set when it was installed, and it starts only on a Mac that supports that model.
+
+## Let agents read the controls
+
+An AI agent can always see a machine's screen and click on it. To read the names of buttons and fields as well, the guest agent needs a permission that only you can give, in the machine:
+
+1. Choose **Apple menu > System Settings**, then click **Privacy & Security**.
+2. Click **System & App Protection Override**. In macOS 27 to 27.2 it's called **Device Control and Data Access**, and before macOS 27 **Accessibility**.
+3. Turn on **OSMates Agent**. If it isn't in the list, click **+** and choose it in `/Library/Application Support/OSMates`.
+
+Clones keep the permission, so do this before you make a template or a set of copies.
+
+## Start in macOS Recovery
+
+macOS Recovery is where you find Disk Utility, Terminal, and Reinstall macOS. The machine has to be shut down first.
+
+1. Select the machine in the library.
+2. Hold Option and choose **Machine > Start in Recovery**.
+3. In the machine's window, click **Options**, then **Continue**.
+
+Or in Terminal:
+
+```sh
+osmates vm start dev --recovery
+```
+
+If the machine is suspended, first run `osmates vm stop dev --discard`, which throws away what it had in memory.
+
+When you're done, choose **Apple menu > Shut Down** in the machine. The next start is a normal one. **Machine > Shut Down** works too, but macOS Recovery ignores the request, so OSMates turns the machine off after 30 seconds.
+
+The guest agent isn't running in macOS Recovery. An AI agent can still use the screen, keyboard, and pointer there, and nothing else.
+
+## What a macOS machine can't do
+
+It has one display, because that's all Apple Virtualization gives it. **Displays** in Machine Settings says so. You can still put its window in full screen on any screen your Mac has.

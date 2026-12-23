@@ -1,0 +1,46 @@
+---
+title: Limits and unsupported features
+description: What OSMates can't do yet, and what Apple or Microsoft don't allow, so you know before you build on it.
+---
+
+Read this before you plan something around OSMates that would be hard to change later. It lists what doesn't work and has no way around it inside OSMates. Problems that do have a workaround are in [Known issues](/docs/known-issues), and differences between systems and engines are in [Features and sizes by system](/docs/engines).
+
+The biggest limit comes first: OSMates runs Arm64 systems only. An x64 edition of Windows or Linux doesn't start. Many x64 *programs* do run, since Windows for Arm has its own emulation and Linux can use [Rosetta](/docs/linux-use#run-x86_64-programs-with-rosetta).
+
+## Windows
+
+- **Windows 11 only.** Windows Server doesn't install.
+- **One display,** with 3D acceleration on or off.
+- **Some games refuse to start** because their anti-cheat doesn't accept a virtual machine or an Arm processor. The international version of Ragnarok Online is one: its Easy Anti-Cheat says it doesn't support an ARM64 processor.
+- **No TPM attestation.** The virtual TPM works, but it has no certificate that Microsoft trusts, so a service that asks for proof of a genuine TPM doesn't get it. You'll also see TPM-WMI events 1040 and 1041 in the event log at every start. Ignore those.
+
+## Linux
+
+- **The clipboard shares plain text only,** no images or files.
+- **You can't drag files** to or from the window. Use a [shared folder](/docs/files#share-a-folder-of-your-mac).
+- **With 3D acceleration on, no suspend,** and no memory in snapshots. If you suspend often and don't need 3D, turn it off.
+- **Not every desktop comes ready-made.** You can choose GNOME on Ubuntu or Fedora, Xfce on Debian, and Hyprland in Omarchy. For another, install it yourself or with [your own user-data](/docs/cloud-init#run-your-own-user-data). Omarchy and the server ISOs don't take user-data.
+- **Xfce doesn't adjust to a Retina display,** and neither does GNOME on Apple Virtualization without 3D. You can [set the scale by hand](/docs/linux-graphics#draw-sharp-on-a-retina-screen).
+- **No kernels built for 64 KiB pages.** Apple silicon can't run them. OSMates still makes a machine from such an image, but its console stays empty and it never finishes starting. Choose the image with the 4 KiB kernel.
+- **No images without `\EFI\BOOT\BOOTAA64.EFI`,** the file an Arm64 machine starts from. OSMates refuses those before it makes the machine.
+
+## macOS
+
+These come from Apple, so we can't change them:
+
+- **Two running macOS machines on a Mac.** A third [waits for one to stop](/docs/macos#run-two-macos-machines-at-once).
+- **One display** for each machine.
+- **No serial number of your choice.**
+- **iCloud only in some machines.** It depends on the version that was first installed and on the Mac it runs on, as [Use iCloud](/docs/macos#use-icloud) explains.
+
+## FreeBSD
+
+There's no guest agent for FreeBSD. Without it you can't share folders or a clipboard, or run commands from your Mac except over SSH. [FreeBSD](/docs/freebsd) says what does work.
+
+## Displays and network
+
+- **No HDR** in Windows and Linux.
+- **Several displays stay on the Mac that runs the machine.** Remote views and recordings show only the first.
+- **No bridged network.** A machine can't appear on your office or home network as a device of its own. It shares your Mac's connection, and machines can reach each other on a [shared network](/docs/network#put-machines-on-the-same-network).
+
+If something here stops you, [tell us what you need it for](https://github.com/osmates/osmates/issues/new/choose).

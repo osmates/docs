@@ -1,0 +1,92 @@
+---
+title: Install or uninstall OSMates
+description: Install OSMates with the disk image or Homebrew, add the osmates command, and remove it all again.
+---
+
+There's one app for Free, Pro, and Team. It runs as Free until you sign in, so you can install it now and decide about [editions](/docs/editions) later.
+
+Download the disk image from [osmates.com/download](https://osmates.com/download), open it, and drag **OSMates** to **Applications**. If you use Homebrew, this does the same and also gives you the `osmates` command:
+
+```sh
+brew install --cask osmates
+```
+
+Open OSMates from **Applications**, and click **Open** if macOS warns that it came from the internet. A welcome window helps you create your first machine, and [Set up OSMates and your first machine](/docs/quickstart) goes through it page by page. To skip it, choose **Window > Library**.
+
+If an alert says **Move OSMates to Applications** instead, you opened the app from its disk image, or macOS is running a temporary copy of it. OSMates can't run machines or update itself from there. Click **Show in Finder**, then drag the app to **Applications**. Use Finder for this, because a copy made in Terminal shows the same alert again.
+
+## Check the download
+
+macOS already checks that the app is signed and notarized when you open it. If you also want proof that the disk image was built from the public source on GitHub, use the [GitHub CLI](https://cli.github.com), signed in with `gh auth login`:
+
+```sh
+gh attestation verify OSMates-<version>.dmg -R osmates/osmates
+```
+
+It prints `Verification succeeded!` for a genuine file.
+
+## Start the background service
+
+Machines run in a background service, so they carry on when you close the app. The welcome window starts it when you click **Continue** on **Run Machines in the Background**.
+
+macOS can ask you to approve it first. Click **Open Login Items Settings**, find **OSMates** under **App Background Activity**, and turn it on. OSMates notices and continues.
+
+If you skipped the welcome window, or turned the service off, choose **OSMates > Settings**, click **General**, and click **Turn On** next to **Background Service Status**. While it's off, no machine can start.
+
+## Add the command line
+
+If you installed with Homebrew, you have `osmates` already. Otherwise, choose **OSMates > Settings**, click **Command Line**, and turn on both switches:
+
+- **osmates in Terminal** links the command at `~/.local/bin/osmates`. It keeps working through updates. If you move the app, open it once to repair the link.
+- **Add ~/.local/bin to the PATH** lets your shell find it.
+
+Open a new Terminal window and try it:
+
+```sh
+osmates status
+```
+
+The second switch adds two lines to your shell's startup file: `~/.zprofile` for zsh, the login file you already have for bash, or `~/.config/fish/conf.d/osmates.fish` for fish. It saves a backup next to the file first, ending in `.osmates-backup`, and turning the switch off takes out only those lines. If you use another shell, or moved its settings with `ZDOTDIR` or `XDG_CONFIG_HOME`, add `~/.local/bin` to the `PATH` yourself.
+
+Those switches cover your account. To give the command to everyone who uses the Mac:
+
+```sh
+sudo mkdir -p /usr/local/bin
+sudo ln -sfn /Applications/OSMates.app/Contents/Helpers/osmates /usr/local/bin/osmates
+```
+
+[Use the command line](/docs/command-line) is the place to go next.
+
+## Uninstall OSMates
+
+Moving the app to the Trash leaves your machines on disk, along with the connections OSMates made to other apps. Undo those first, while OSMates is still there to do it:
+
+1. Shut down your machines.
+2. Disconnect each AI agent you connected. `osmates mcp clients` lists them, and `osmates mcp uninstall <client>` disconnects one.
+3. In **OSMates > Settings**, click **Command Line** and turn off **ssh by Name**, **osmates in Terminal**, and **Add ~/.local/bin to the PATH**. With Homebrew, only the first is there.
+4. If you have Pro or Team, [sign out](/docs/account#sign-out) and remove this Mac from your account, so another Mac can have its place.
+5. Click **General**, then **Turn Off** next to **Background Service Status**, and confirm.
+6. Quit OSMates and move it to the Trash, or run `brew uninstall --cask osmates`.
+
+You can stop here. Install OSMates again someday and your machines are still in the library.
+
+### Delete the machines too
+
+:::caution
+This deletes every machine in your library with its disk and snapshots. You can't undo it. If you want to keep one, [back it up](/docs/backup) first.
+:::
+
+```sh
+chflags -R nouchg,nouappnd ~/Library/Application\ Support/OSMates/Audit
+rm -rf ~/Library/Application\ Support/OSMates ~/Library/Caches/OSMates
+```
+
+The first command unlocks the record of what agents did. OSMates locks those files against changes, and `rm` can't delete them until they're unlocked.
+
+A few things can be elsewhere:
+
+- Machines you moved to another drive are in its **OSMates Machines** folder.
+- Downloaded images are in the folder you chose, if you changed it in the **Storage** settings.
+- Mac apps that open Windows programs are in `~/Applications/OSMates`.
+
+Homebrew's `--zap` option clears caches and preferences, and never touches machines.

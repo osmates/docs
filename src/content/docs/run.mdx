@@ -1,5 +1,91 @@
 ---
-title: "Run a command in a throwaway machine"
+title: Run a command in a throwaway machine
+description: Clone a machine, run one command in the clone, get its files back, and leave nothing behind.
 ---
 
-PLACEHOLDER
+import RunSteps from "../../components/RunSteps.astro";
+
+`osmates run` is for a command you want to run once in a clean system: a test suite, an installer you want to see on a fresh system, a build that shouldn't depend on what's on your Mac. It clones a machine, runs the command in the clone, and deletes the clone.
+
+```sh
+osmates run -- uname -a
+```
+
+You see the command's output, and afterwards there's nothing to clean up. The first time takes a minute or two longer, because without a machine's name OSMates uses the [template for agents](/docs/templates#the-template-for-agents), a small Debian without a desktop, and has to make it first.
+
+<RunSteps />
+
+The clone is deleted if the command fails too, and when you press Control-C. The machine it came from never changes, even if it's running at the time.
+
+## Use your own machine
+
+The template for agents has little installed. For real work, set up a machine with the tools you need and name it:
+
+```sh
+osmates run dev -- make --version
+```
+
+This clones the machine as it is now. We'd make it a [template](/docs/templates), so that every run starts from the same disk and nobody changes it by accident. Or keep using the machine and run from one of its snapshots with `--snapshot clean`.
+
+A clone keeps its source's [network access](/docs/egress), so a source that can't reach the internet gives you runs that can't either. It gets no shared folders, clipboard, or forwarded ports, so copy in what it needs.
+
+## Copy files in and out
+
+```sh
+osmates run dev \
+    --copy-in ./src:/srv/src \
+    --copy-out /srv/src/report.xml:./report.xml \
+    -- make -C /srv/src test
+```
+
+Both options take the source first, then the destination, and you can repeat them. `--copy-out` also runs when the command failed, which is when you most want the report. It doesn't run after Control-C.
+
+Files that come out are [quarantined](/docs/files#open-files-copied-from-a-guest), like a download, so macOS checks an app or a script among them before it first opens.
+
+### Bring changes back as a patch
+
+If the command edits your code, copying a whole folder back over your own is risky. Send it in as a workspace, and you get a patch to read first:
+
+```sh
+osmates run dev --workspace .:/home/$USER/app --user $USER --workdir /home/$USER/app \
+    --diff changes.patch -- make format
+```
+
+A Git repository goes in without the files it ignores and without your credentials. Your own folder isn't touched until you apply the patch. OSMates writes a report beside it that flags changes that could run code on your Mac, so [read that](/docs/code#take-the-changes-back) before `git apply`.
+
+## Run it on the desktop
+
+The command runs as root, or as LocalSystem in Windows. To test something with a window, or anything that needs your account's settings, add `--desktop`:
+
+```sh
+osmates run win --desktop --copy-in './ui-tests:C:\Users\Public\ui-tests' -- cmd.exe /c 'C:\Users\Public\ui-tests\run.cmd'
+```
+
+If the clone stops at its login screen, OSMates signs in with the password it saved when you created the machine. Without a saved password, the run ends and says so. Save one with `osmates vm password win`.
+
+`--user`, `--workdir`, `--env`, and `--arch` work as they do for [`osmates vm exec`](/docs/command-line#run-a-program).
+
+## Use it in a script
+
+`osmates run` exits with the command's own status, so a failed test fails your script. Two others are worth knowing: 124 means the command ran out of the time you gave it with `--timeout`, and 125 means the run itself failed, for example because the clone didn't start. [Read the exit status](/docs/api#read-the-exit-status) has the rest.
+
+Apple allows two running macOS machines on a Mac. A run that would be the third is refused, unless you add `--queue` to make it wait.
+
+For the same script on several systems with one report, use a [test matrix](/docs/matrix). For jobs from GitHub or GitLab, see [CI runners](/docs/ci-runners).
+
+## Keep a temporary machine for longer
+
+`osmates run` is one command and gone. If you want to look around, or run several commands, make a clone that deletes itself when it stops:
+
+```sh
+osmates vm clone dev scratch --ephemeral
+osmates vm start scratch
+```
+
+A Windows source also needs [`--tpm`](/docs/clone#clone-a-windows-machine) here. `osmates run` doesn't: its clones always get a copy of the source's TPM.
+
+## If a run doesn't start
+
+Below 6 GiB of free space on the volume that holds the machine, OSMates doesn't clone or start anything. [Keep room on your Mac](/docs/storage#keep-room-on-your-mac) shows what to clear.
+
+A clone can also stay behind on purpose. If you took control of it from an agent, it stays until you give control back. If a workspace's patch couldn't be made, the clone keeps the work, and the error names it.

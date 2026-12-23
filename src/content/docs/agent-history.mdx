@@ -1,0 +1,103 @@
+---
+title: Agent activity and recordings
+description: Look up what an agent did in a machine, and record its sessions so you can watch them later.
+---
+
+When you want to know what an AI agent did while you were away, there are two places to look. **Activity** lists its actions and is always on. **Recordings** show you the screen at each step, for machines where you turned that on beforehand.
+
+## See what agents did
+
+Select **Activity** in the library. It starts with today, and each row has the action, who did it, the machine, the outcome, and the time.
+
+To find something, start with **Problems Only**, which leaves the failed and refused actions. **Range** goes back further, **From** separates agents from you and from OSMates itself, and **Machine** narrows it to one machine. For a machine you've deleted, choose **Other Machine** there.
+
+Select a row to see its details in the inspector. From there, **Show This Session** leaves only the actions of that agent session, and **Show in Recording** jumps to the same moment in the recording, if there is one. **All Sessions** in the toolbar brings the rest back.
+
+In Terminal:
+
+```sh
+osmates audit show dev --since 2026-10-28
+osmates audit show --newest-first --limit 50
+```
+
+`osmates audit machines` lists the machines that have records, deleted ones included.
+
+## What the audit trail keeps
+
+What you see in **Activity** is the audit trail. It has every call an agent made, the changes you made to machines, and when each machine was created, started, stopped, and deleted. It doesn't have your own typing in a machine's window.
+
+It's a list of what happened, not of what was said. Passwords, typed and pasted text, clipboard contents, and command arguments are left out. For a command you see the program and how many arguments it had, and for a copied file its size and SHA-256.
+
+Records stay for 90 days, even after the machine is gone. If the trail grows past 1 GiB, OSMates removes files older than 14 days. If you need more, [export it](/docs/audit-export).
+
+If OSMates can't write the trail, for example because the disk is full, agents' calls stop until it can. Your own actions go on.
+
+### Verify the audit trail
+
+An agent has no tool that reads or changes the trail. But a program running as you, including an agent with a shell on your Mac, could rewrite the files. **Verify Trail** in Activity's toolbar looks for that. It names the file and line of each record that was changed, rewritten, or removed.
+
+A check on the same Mac is only as good as what it has to compare with. For a stronger one, compare against a copy from somewhere else, such as a Time Machine backup or your exports. Terminal needs Full Disk Access for this:
+
+```sh
+osmates audit verify --against /Volumes/Backup/OSMates-Audit
+```
+
+The command exits 1 when it finds a problem.
+
+## Record what agents do
+
+Recording is off until you turn it on for a machine:
+
+1. Choose **Machine > Machine Settings**, then click **Agents**.
+2. Set **Record Agent Sessions**.
+
+| Choice | In Terminal | What it adds |
+|---|---|---|
+| Screens and Output | `on` | The screen after each step, what the agent looked at, program output, and [network log](/docs/egress#review-network-activity) lines |
+| Screens, Output and Video | `video` | A video of the screen, without sound |
+| Trajectory | `trajectory` | What the agent typed and pasted, and the window controls after each step |
+
+**Screens and Output** is enough to see what went wrong. Choose **Trajectory** when you want to [score the run or train on it](/docs/trajectories).
+
+```sh
+osmates vm set dev --record on
+```
+
+A recording can hold whatever was on the screen, private things included. It covers the time an agent has the machine, not the time you've taken control. A clone keeps its source's setting, and an [agent sandbox](/docs/agent-sandbox) always starts with recording on. An agent can't change the setting.
+
+## Watch a recording
+
+Select **Recordings** in the library and click a session. The steps are in a list beside the screen. Click one, or use **Previous Step**, **Next Step**, or the slider to move through them.
+
+Besides the screen, a step can show its video, its output, the **Tree** of window controls the agent read, and **Details** with the call and its outcome. **Info** in the toolbar tells you which machine, agent, and session it was.
+
+To delete a recording, Control-click it in the list, choose **Show in Finder**, and move it to the Trash.
+
+`osmates recordings list dev` lists a machine's recordings, and `osmates recordings show` with an identifier prints one's steps.
+
+## Export a recording
+
+This needs [OSMates Pro](/docs/editions#what-pro-adds). Click **Export** in the recording's toolbar, or use the identifier from `recordings list`:
+
+```sh
+osmates recordings export rec-0123456789ab --to ~/Desktop/dev-session
+```
+
+The folder has to be new or empty. You get a `trajectory.json` in [ATIF](https://github.com/harbor-framework/harbor/blob/main/rfcs/0001-trajectory-format.md) v1.6, with its files beside it:
+
+- `images/`, `video/`, and `trees/`: what the screen showed
+- `casts/`: program output, as terminal recordings
+- `egress.jsonl`: the network log
+- `inputs/`: typed and pasted text, for a **Trajectory** recording
+
+Open casts in asciinema's web player, not with a tool that plays them in your terminal. They hold what programs in the machine printed, and that can include terminal control codes.
+
+The export exits 1 while the session is still being recorded, or if a file is missing, changed, or doesn't match the audit trail. If you only want the JSON, `osmates recordings show --json` prints it, also with Pro.
+
+## Where recordings go
+
+They're in `~/Library/Application Support/OSMates/Recordings`, readable only by your account and left out of Time Machine. An agent can't read them through OSMates, but any program that runs as you can.
+
+OSMates deletes recordings after 14 days, and the oldest ones earlier when all of them together pass 10 GiB. Export what you want to keep.
+
+One recording holds up to 1 GiB of screens and trees, 1 GiB of video, 512 MiB of program output, and 64 MiB of network log. Recording needs 6 GiB free on your Mac. If it fails, the agent carries on, so check that a recording exists before you rely on it.

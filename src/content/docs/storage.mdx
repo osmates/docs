@@ -1,0 +1,140 @@
+---
+title: Disk size, free space, and other drives
+description: Give a machine a bigger disk, get space back on your Mac, and keep machines or downloads on another drive.
+---
+
+A machine's disk is a file that grows as the machine fills it, up to the size you chose. So there are two ways to run out: the machine's own disk is full, or your Mac's is. For the first, [grow the disk](#grow-a-disk). For the second, start with [what machines take](#see-what-machines-take).
+
+## Grow a disk
+
+You can make a disk bigger but not smaller again, so grow it in steps if you're not sure how much you need.
+
+1. Shut down the machine.
+2. Choose **Machine > Machine Settings**, then click **Storage**.
+3. Click **Grow Disk**, enter the new size, and click **Grow**.
+4. Start the machine.
+
+Or in Terminal, with the machine off:
+
+```sh
+osmates vm set dev --disk 96G
+```
+
+Windows, Linux, and macOS extend their system volume to fill the disk during that start. In FreeBSD, run `service growfs onestart` as root yourself.
+
+If the machine still shows the old size, look at **Storage** settings or `osmates vm info dev`. Both say whether the growth is waiting and why. When it failed, click **Try Again at Next Start**.
+
+A snapshot keeps the size its disk had. If you revert to one from before, the disk is small again.
+
+## See what machines take
+
+Select a machine and click **Inspector** in the toolbar. Under **Storage**, Total on This Mac is everything the machine takes: its disk, snapshots, saved memory, and firmware. `osmates vm list` and `osmates vm info` show it too.
+
+Don't add the totals up. Clones and snapshots share blocks with the disk they came from, and each one counts the shared blocks in full, as Finder does. Deleting a machine can therefore free much less than its total.
+
+While the machine runs, Usage in the inspector shows what it takes of your Mac's processor, power, and memory. If it goes over its memory budget for about a minute, you get a notification.
+
+## Keep room on your Mac
+
+Machines need free space on the drive that holds them, and not only for new ones: a running machine writes all the time. As space runs out, this is what you'll see:
+
+| Free space | What happens |
+|---|---|
+| Under 14 GiB | A notification warns you. It watches your startup disk only. |
+| Under 6 GiB | Starts, clones, snapshots, and `osmates run` are refused. The message says how much to free. |
+| About 4 GiB | Machines on Apple Virtualization pause. Those are macOS and most Linux servers. |
+| None left | Machines on the OSMates engine pause. Those are Windows, FreeBSD, and Linux desktops. |
+
+macOS doesn't tell Apple Virtualization's machines when a write fails, which is why they stop early. The OSMates engine notices the failed write itself, so its machines can wait until the end.
+
+Either way, a paused machine keeps its programs open and continues by itself once there's room, about 6 GiB for a machine on Apple Virtualization. **Resume** can't end this kind of pause, but **Shut Down** still works.
+
+Finder may show more free space than OSMates does. Finder counts purgeable space, which macOS hasn't given back yet.
+
+### Get space back
+
+Delete what you don't need, starting with old snapshots and clones, because they hold on to blocks that the machine itself no longer uses. Or [move a machine](#move-a-machine) to another drive.
+
+When you delete files inside a Windows machine, the space returns to your Mac by itself, once no snapshot or clone shares those blocks. On a drive formatted as exFAT or FAT, it doesn't.
+
+## Compact a fragmented disk
+
+After months of use, a machine's disk can end up in very many pieces on your Mac. You'd notice when you take a snapshot or a clone: the machine pauses while its disk is copied, and for such a Windows disk that can take up to 20 seconds. The machine's Overview tells you when it's in that state.
+
+Shut the machine down and choose **Machine > Compact Disk**, or run:
+
+```sh
+osmates vm compact dev
+```
+
+This writes the disk again in larger pieces. It takes several minutes, and if you click **Cancel**, the disk stays as it was. You need room for a second copy of the disk's data. If that would leave less than 20 GiB free, OSMates warns you that the new copy may end up fragmented too.
+
+Compacting doesn't save space. Snapshots and clones keep the old blocks, so the machine can take more than before until you delete them.
+
+If a busy Windows machine stalls even with a compact disk, see [Windows stalls around snapshots](/docs/known-issues#windows-stalls-around-snapshots).
+
+## Create a machine on another drive
+
+The drive has to be attached and formatted as APFS. If it isn't APFS, you can reformat it in Disk Utility, which erases it.
+
+In **File > New Machine**, select a system and click **Customize**. Under **Storage**, choose the drive in **Volume** and compare **Needed** with **Available**. Click **Done**, then **Create**.
+
+In Terminal, name the drive:
+
+```sh
+osmates vm create dev --volume "Samsung T7"
+```
+
+If two drives have the same name, use the UUID that `osmates vm volumes` prints. That command also says why OSMates can't use a drive.
+
+Your machines are in `~/Library/Application Support/OSMates/Machines`, and on other drives in a folder named `OSMates Machines`. The download still goes to your startup disk first, unless you [move the downloaded images](#keep-downloaded-images-on-another-drive) too.
+
+## Move a machine
+
+1. Shut down the machine. A suspended or temporary one can't move.
+2. Choose **Machine > Move to**, choose the drive, and click **Move**.
+
+```sh
+osmates vm move-to dev "Samsung T7"
+```
+
+OSMates copies the machine, reads the copy back, and compares it before it removes the original. If anything goes wrong, or you click **Cancel**, the machine is still where it was. To bring it back to your Mac later, move it to your startup disk the same way.
+
+The machine can need more room on the new drive than it took on the old one. Its snapshots don't share blocks with other machines there.
+
+Use this instead of dragging the machine in Finder. **Machine > Show in Finder** shows you the file, but OSMates ignores copies you make of it. For a second machine, [clone it](/docs/clone).
+
+### Before you unplug the drive
+
+Shut down its machines, then eject it. They show as **Offline** until the drive is back, and you can't start, change, or delete them.
+
+If you unplug a drive under a running machine, the machine can't read or write its disk anymore. Shut it down, then attach the drive again.
+
+Another Mac doesn't pick up the machines on a drive you plug into it. To use a Windows or Linux machine on several Macs, [let it roam](/docs/roaming).
+
+## Keep downloaded images on another drive
+
+Installers and disk images download once and stay in `~/Library/Caches/OSMates/Images`, so the next machine starts sooner. They can take a lot of room. To keep them elsewhere:
+
+1. Choose **OSMates > Settings**, then click **Storage**.
+2. Under **Downloaded Images**, click **Change**.
+3. Choose an empty folder on an APFS drive, outside iCloud Drive, and click **Move Here**.
+
+```sh
+osmates settings image-cache move "/Volumes/Samsung T7/OSMates Images"
+```
+
+You can't create a machine while the images move. To bring them back, click **Use Default Folder**, or run the command with `--default` instead of a folder.
+
+When the drive isn't attached, new downloads go to your startup disk. Once it's back, **Storage** settings offer to move them over.
+
+## If OSMates can't read a drive
+
+macOS asks before an app may use a removable or network drive, and it can ask more than once, because OSMates has several parts. Click **Allow** each time.
+
+If you clicked **Don't Allow**, you'll see a message that says "macOS keeps OSMates from reading". To change your answer:
+
+1. Choose **Apple menu > System Settings**, then click **Privacy & Security**.
+2. Click **Files & Folders**.
+3. Under each OSMates item, turn on **Removable Volumes** or **Network Volumes**.
+4. Try again.

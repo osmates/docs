@@ -64,7 +64,7 @@ Workaround: update the machine to macOS 27.3 in Software Update, or create it fr
 
 Smart App Control can block the Windows guest agent, which isn't signed.
 
-Workaround: follow [Allow the Windows guest agent](/docs/windows-guest-agent). It also covers domain and Intune policies.
+Workaround: follow [Allow the Windows guest agent](/docs/guest-agent). It also covers domain and Intune policies.
 
 ## Windows program needs a newer OpenGL
 

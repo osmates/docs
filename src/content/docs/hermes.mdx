@@ -1,0 +1,74 @@
+---
+title: Run Hermes Agent tasks in clones
+description: Set up Hermes Agent so the commands of each task run in a fresh clone of a machine.
+---
+
+Hermes Agent normally runs its commands on your Mac. With the OSMates backend, each task runs them in a new clone of a machine you prepared, and the clone is deleted afterwards. A task that breaks something breaks only its own clone.
+
+This is different from [connecting Hermes as an AI agent](/docs/agents), which gives it tools to drive your machines. Here Hermes' own terminal and file tools run in the clone.
+
+## Install the plugin
+
+You need Hermes Agent 0.23.1 or later, the [`osmates` command](/docs/install#add-the-command-line), and a copy of the [OSMates repository](https://github.com/osmates/osmates).
+
+The plugin uses OSMates' Python SDK, which isn't on PyPI, so you build it from the same copy. In the repository's folder, run:
+
+```sh
+python3 -m pip wheel --no-deps -w ~/.cache/osmates-wheels ./sdk/python
+UV_FIND_LINKS=~/.cache/osmates-wheels hermes plugins install "file://$PWD#integrations/hermes" --enable --yes-deps
+```
+
+Keep the folder, because Hermes updates the plugin from it. Put the same `UV_FIND_LINKS` in front of `hermes update` and `hermes plugins update`.
+
+## Choose the machine each task clones
+
+Prepare a machine with the tools your tasks need, such as `dev`, then tell Hermes to use it:
+
+```sh
+hermes config set terminal.backend osmates
+hermes config set terminal.container_persistent false
+hermes config set plugins.entries.osmates.settings.machine dev
+```
+
+The second line matters: with `container_persistent` on, Hermes wants to keep one environment for a whole session, and the backend refuses to run. `hermes doctor` checks the setup.
+
+Hermes needs bash in the machine. Linux and macOS have it.
+
+There are four settings, all under `plugins.entries.osmates.settings`:
+
+| Setting | What it does |
+|---|---|
+| `machine` | The machine or template to clone. If it's empty, Hermes gets the [template for agents](/docs/templates#the-template-for-agents). |
+| `snapshot` | Clone this snapshot of the machine, not its current state. |
+| `user` | The account that runs commands. If it's empty, that's root. |
+| `sandbox` | `true` makes each clone an [agent sandbox](/docs/agent-sandbox), with a narrow network. |
+
+## Allow Hermes before an unattended run
+
+The first task makes OSMates ask you whether to allow it. The window names Python, because that's what Hermes runs on.
+
+Before you leave it alone with a cron job, give it access ahead. Find its key in the list, then allow it to make clones and to use `dev`. A clone gets the access Hermes has on its source:
+
+```sh
+osmates agents list
+osmates agents allow <key> --new-machines --scope lifecycle --for 24h
+osmates agents allow <key> --vm dev --scope observe,lifecycle,exec_admin --for 24h
+```
+
+This access belongs to that Python, so any other script it runs has it too. That's a reason to keep the time short.
+
+## What a task gets
+
+A task is one turn: one message in a chat, one `hermes chat -q`, or one run of a cron job. Subagents work in the same clone as the task that started them.
+
+The clone starts without a window. It's deleted when the task ends, fails, or you stop it, even if Hermes itself is killed. A command that times out is cancelled, and the clone stays for the rest of the task.
+
+It has the same processor, memory, and network access as its source, so set those on the source. Hermes' `container_cpu`, `container_memory`, and `container_disk` have no effect.
+
+Hermes' credential files stay on your Mac. If a task needs a token, [grant a credential](/docs/credentials#grant-a-credential-to-a-machine) to the source with **Clones keep it** turned on, and leave `sandbox` off, since a sandbox never gets one.
+
+Hermes still asks before a dangerous command, as it does on your Mac. In `hermes chat -q` nobody can answer, so it blocks the command unless you change `approvals.single_query_mode`.
+
+## If a clone stays
+
+When OSMates can't delete a clone, Hermes' log names it, with the `osmates vm delete` command that removes it. Run that in Terminal.

@@ -1,0 +1,46 @@
+---
+title: Chat with your agent in OSMates
+description: Open the coding agent you already use in an OSMates window, next to the machine it works on.
+---
+
+If you'd rather not switch between a terminal and a machine, you can talk to your AI agent in an OSMates window. It's the same agent, with the account you already have. OSMates only shows the conversation.
+
+## Get your agent ready
+
+The window works with agents that speak version 1 of the Agent Client Protocol (ACP). Gemini CLI, goose, and OpenCode do so themselves. Claude Code and Codex each need an adapter, `claude-agent-acp` or `codex-acp`, which you install first.
+
+Then sign in to the agent in Terminal. OSMates can't do that for you, and never sees the agent's keys. If the window says the agent isn't signed in, that's the step to go back to. Click **Start** again afterwards.
+
+## Start a conversation
+
+1. Choose **Machine > Ask Your Agent** to work on the selected machine. For work that isn't about one machine, choose **Window > Agent**.
+2. Next to **Agent**, pick yours. If you installed it a moment ago, click **Look Again**. If it's still missing, use **Choose Program**.
+3. Next to **Tools**, choose what it may do with machines. [Pick a profile](/docs/agents#pick-a-profile) explains the choices.
+4. Click **Choose Folder** and select the folder it works in.
+5. Click **Start**, type what you want, and press Command-Return.
+
+When you opened the window from a machine, the agent is told which machine you mean.
+
+:::caution
+The agent itself runs on your Mac, as you, not in the machine. The folder is where it starts, not a limit on what it can open. If it shouldn't run on your Mac at all, [run it inside a machine](/docs/code).
+:::
+
+As it works, you see its messages, its plan, and each tool call. Click a call to see the details. Changes to files show as added and removed lines, which you can read but not edit.
+
+## Answer its questions
+
+Two different things can ask you.
+
+**The agent** asks before some of its own steps, such as running a command on your Mac. That question opens in the Agent window, with choices such as **Allow Once**, **Always Allow**, and **Don't Allow**. The agent decides what **Always Allow** covers, so read the wording. Escape doesn't allow.
+
+**OSMates** asks before the agent uses a machine, in [its own window](/docs/agent-access#allow-an-agent). So for one step, you may be asked twice.
+
+## Stop or come back later
+
+Click **Stop** or press Command-Period to end the current request. The conversation stays, and you can write the next message.
+
+**Quit Agent** in the toolbar ends the agent, and so does closing the window. To pick up an old conversation, choose it from **Conversations > Earlier Conversations**. The menu lists what the agent kept for this folder, and not every agent keeps conversations.
+
+## What the window can't do
+
+You can send text, but no images or files. You see that the agent ran a command, but not what the command printed. Links in its messages don't open. When you need any of that, use the agent in its own app.

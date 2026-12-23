@@ -1,0 +1,139 @@
+---
+title: Allow, limit, or revoke an agent's access
+description: Answer an agent's question, set up access before it asks, and take access away again.
+---
+
+import Screenshot from "../../components/Screenshot.astro";
+
+An AI agent can't use a machine until you say so. You give access to one program, for one machine, for a set time, and you can take it back whenever you like.
+
+## Allow an agent
+
+The first time an agent wants to use a machine, OSMates asks you in a window like this one:
+
+<Screenshot name="agent-question" alt="The question window for Claude Code, which asks to see the screen, state, and logs of the Windows 11 machine. The choices are This session, 24 hours, and Always." />
+
+If you're working in another app, the OSMates icon bounces once in the Dock, and you get a notification if you've turned them on. The question is in front when you switch to OSMates.
+
+1. Check who's asking. **Signed by** comes from the program's signature. **Calls itself** is only what the program says about itself.
+2. Under **It asks to**, turn off anything it shouldn't do. If you already know it'll need more, open **Allow more** and turn that on now, so it doesn't have to ask again.
+3. Next to **For**, choose **This session**, **24 hours**, or **Always**.
+4. Click **Allow**.
+
+Return does nothing in this window, so you can't allow something by typing on. Escape means **Don't Allow**. After that, OSMates refuses the agent on that machine for 10 minutes without asking you again. The same goes for a switch you turned off.
+
+If you'd rather answer later, close the window. The question waits for 10 minutes under **Waiting for You** in **Permissions**, where you click **Answer**. Some agents also show a link to the question. It only brings the window forward on the Mac where the agent runs, and the agent can't answer for you.
+
+### What each switch allows
+
+Most switches say what they mean. These are the ones to think about:
+
+- **Run programs as an administrator or the system** is full control of the machine. The accounts OSMates creates are administrators.
+- **Take and revert snapshots** lets the agent put the machine back to an earlier state, not only save the current one.
+- **Start, stop, clone, rename and delete it, and grow its disk** still asks you before the agent deletes a machine it didn't make.
+- **Copy files between it and this Mac** still asks you for each copy, unless you allowed the folder.
+
+If the machine has shared folders, the window lists them. An agent that can work in the machine can change what's in them, and undoing its session doesn't bring those files back.
+
+### Questions you get every time
+
+Some requests reach out of the machine, or can't be taken back. OSMates asks about each of them, whatever you allowed before:
+
+- Copying between your Mac and a machine. You can answer for that copy, or for any copy with that folder.
+- Using an installation file or disk image on your Mac, or importing a machine from it.
+- Opening a new forwarded port on your Mac.
+- Reaching a destination that the machine's [network access](/docs/egress) refuses. The window shows the agent's reason, and **Allow** adds the destination to the machine's list.
+- Deleting a machine the agent didn't make. The button then says **Delete**.
+
+## Give access before the agent asks
+
+Do this when nobody will be there to answer, or when you'd like to decide everything at once:
+
+1. Select **Permissions** in the library, then click **Allow an Agent** in the toolbar.
+2. Next to **Agent**, pick the program. If it has never asked before, pick **Choose Program** and find it.
+3. Next to **Machine**, pick one. **New Machines** lets the agent create and clone machines and run throwaway ones, and nothing else.
+4. Turn on what it may do, and choose how long.
+5. If it'll copy files, click **Add Folder** under **Folders whose copies don't ask**. Turn on **Read only** if it should only take files from there.
+6. Click **Allow**.
+
+In Terminal, name the program by its path:
+
+```sh
+osmates agents allow ~/.local/bin/claude --vm dev --scope observe,input --for 24h
+```
+
+These are the names for `--scope`:
+
+| Scope | The agent can |
+|---|---|
+| `observe` | See its screen, state, and logs |
+| `input` | Type and click |
+| `exec_user` | Run programs as an account that isn't an administrator |
+| `exec_admin` | Run programs as an administrator or the system |
+| `guest_files` | Read and write the machine's files |
+| `host_transfer` | Copy files between it and this Mac |
+| `snapshots` | Take and revert snapshots |
+| `lifecycle` | Start, stop, clone, rename, and delete it, and grow its disk |
+| `network` | Forward this Mac's ports to it, and change its network |
+| `usb` | Attach and detach this Mac's USB devices |
+
+For new machines, use `--new-machines --scope lifecycle` in place of `--vm`. To allow a folder, add `--folder <path>`, and `--read-only` if you want that.
+
+How long you can choose depends on how the program is signed, because that's how OSMates recognizes it next time. A program signed by Apple or a developer team can have **Always**. An unsigned one gets 24 hours at most. If OSMates can't identify the program, access ends with its session.
+
+### Agents that run without you
+
+`claude -p` and `codex exec` can't wait for an answer, so a call that needs one fails. When a saved permission would have helped, the error includes the `osmates agents allow` command to run.
+
+`codex exec` has a second hurdle: it cancels calls that Codex itself would ask about, before OSMates sees them. To let them through, add this line under `[mcp_servers.osmates]` in `~/.codex/config.toml`:
+
+```toml
+default_tools_approval_mode = "approve"
+```
+
+OSMates still checks every call. But Codex now stops asking about OSMates tools in all its sessions, not only in `codex exec`.
+
+## Change or revoke access
+
+**Permissions** lists each program with its machines below it. Select a machine, then click **Edit** or **Revoke** in the toolbar. The change applies from the agent's next call.
+
+To take everything away from a program, select one of its rows and choose **Agent > Revoke Everything for** it in the toolbar. **Allow on Another Machine** in the same menu copies its access to a second machine.
+
+In Terminal, `--replace` swaps the old access for the new:
+
+```sh
+osmates agents list
+osmates agents allow ~/.local/bin/claude --vm dev --scope observe --for always --replace
+osmates agents revoke claude-code --vm dev
+```
+
+If you revoke `host_transfer`, the folders you allowed for copies go with it. If an agent is working right now and you want it to stop first, [take control](/docs/agent-control).
+
+## Access to machines an agent made
+
+An agent doesn't have to ask about a machine it created itself, for as long as it's allowed to create machines. A clone gets the access the agent has on the original, so a clone isn't a way around your answer.
+
+Even there, it asks before it copies files with your Mac, forwards a port, or uses a USB device. To end its access, revoke its right to create machines or, for a clone, its access to the original.
+
+## Limit every session of an agent
+
+Permissions are per machine. An access limit covers one program everywhere, even on machines it makes. Set one when a program should never do more than look, or never create or delete machines:
+
+1. In **Permissions**, select any of the program's rows.
+2. Click **Inspector** in the toolbar and choose a [profile](/docs/agents#pick-a-profile) under **Access Limit**.
+
+Or in Terminal:
+
+```sh
+osmates agents profile ~/.local/bin/claude operator
+```
+
+Without a limit, a program has Full. If its connection has a profile too, the narrower of the two applies. Programs that OSMates can't identify can't have a limit.
+
+## What these permissions don't cover
+
+They cover what an agent does through OSMates' agent tools. They don't stop an agent that can run any command on your Mac, because such an agent acts as you. It could run the ordinary `osmates` command, including `osmates agents allow`. What holds it back there is its own app's approval of shell commands, so read those before you approve them.
+
+OSMates recognizes a program by its executable. When an agent runs on Node or Python, that executable is the interpreter, and access you give it is shared by every script the same interpreter runs. For those, choose a short time over **Always**.
+
+Some things no agent tool can do at all: answer a question, read or change permissions, change a machine's shared folders, see a saved password, or turn recording on or off.

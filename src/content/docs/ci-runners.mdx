@@ -1,0 +1,103 @@
+---
+title: Run GitHub Actions and GitLab jobs in clones
+description: Turn your Mac into a CI runner where every job gets a fresh Linux, Windows, or macOS machine.
+---
+
+A CI runner that runs jobs directly on your Mac collects what they leave behind: caches, installed packages, servers nobody stopped. With OSMates, each job runs in a new clone of a template, and the clone is deleted when the job ends. The next job can't see what the last one did.
+
+GitHub and GitLab work differently here. For GitHub, OSMates keeps a pool of runners ready. For GitLab, you run GitLab's own runner on your Mac, and it asks OSMates for a machine for each job.
+
+## Run GitHub Actions jobs
+
+### Prepare the template
+
+1. Set up a machine with what your jobs need, git included.
+2. Download GitHub's runner for arm64 and unpack it, as GitHub shows under **Settings > Actions > Runners > New self-hosted runner** in your repository. Use the folder `actions-runner` in the account's home, or `C:\actions-runner` in Windows.
+3. Stop before `config.sh`. That step registers one runner, and here each clone gets a registration of its own.
+4. Shut the machine down and make it a template:
+
+```sh
+osmates template make ci-linux
+```
+
+GitHub's runner for Windows on arm64 is still a public preview at GitHub.
+
+### Add the pool
+
+OSMates needs a token to register runners for you. On GitHub, create a fine-grained token for the repository with **Administration** set to **Read and write**. For the runners of an organization, it's **Self-hosted runners** instead.
+
+Save it as a credential. The command asks for the token, and keeps it in your Keychain:
+
+```sh
+osmates credential add github-runners --host api.github.com --header Authorization --prefix "Bearer "
+```
+
+Then add the pool:
+
+```sh
+osmates runner add linux-ci --from ci-linux --github <owner>/<repository> --credential github-runners --slots 2
+```
+
+A slot is one clone with a runner in it, waiting for a job. As soon as a job ends, OSMates deletes the clone and its runner, and puts a new clone in the slot. The token never goes into a machine. A clone only gets a configuration that's good for one job.
+
+Two slots means two jobs at a time, and two running machines even while nothing happens, so choose the number by the memory you can spare. It can be 1 to 16. When all slots are busy, further jobs wait at GitHub.
+
+In the workflow, ask for the runner by its labels:
+
+```yaml
+runs-on: [self-hosted, Linux, ARM64]
+```
+
+It's `Windows` or `macOS` for the other systems. To tell two pools apart, give one a label of its own with `--label`.
+
+If a job needs windows, such as a UI test, add the pool with `--desktop`. The runner then runs as the user signed in at the screen.
+
+### Check on it, or remove it
+
+```sh
+osmates runner list
+osmates runner remove linux-ci
+```
+
+`runner list` shows what each slot is doing, and why if one can't start. After a failure, a slot tries again after 30 seconds, then waits longer each time, up to 5 minutes.
+
+Removing a pool also stops the jobs running in it, and GitHub marks those as failed.
+
+Update the runner in your template now and then. GitHub's runner updates itself when it's behind, and because every clone starts from the old one, it downloads that update again before every job.
+
+## Run GitLab jobs
+
+Here GitLab Runner does the talking to GitLab. For each job, it calls OSMates to make a clone, run the job's scripts in it, and delete it.
+
+1. Install git and `gitlab-runner` in the machine your jobs run in. The second one handles artifacts and caches, and has to be on the `PATH`. In Windows, also install PowerShell 7.
+2. Shut the machine down and [make it a template](/docs/templates).
+3. Install GitLab Runner on your Mac, and register a runner with the `custom` executor.
+4. In its `config.toml`, tell the runner to call OSMates, with your template's name for `<template>`:
+
+```toml
+[[runners]]
+  executor = "custom"
+  builds_dir = "/builds"
+  cache_dir = "/cache"
+  [runners.custom]
+    config_exec = "/Applications/OSMates.app/Contents/Helpers/osmates"
+    config_args = ["runner", "gitlab", "config", "--from", "<template>"]
+    prepare_exec = "/Applications/OSMates.app/Contents/Helpers/osmates"
+    prepare_args = ["runner", "gitlab", "prepare"]
+    run_exec = "/Applications/OSMates.app/Contents/Helpers/osmates"
+    run_args = ["runner", "gitlab", "run"]
+    cleanup_exec = "/Applications/OSMates.app/Contents/Helpers/osmates"
+    cleanup_args = ["runner", "gitlab", "cleanup"]
+```
+
+5. Restart GitLab Runner.
+
+The clone is deleted when the job ends, fails, or is canceled. If GitLab Runner itself quits in the middle, OSMates notices and deletes the clone.
+
+For a macOS template, also set `limit = 2` in the `[[runners]]` section. GitLab Runner then leaves a third job in GitLab's queue and doesn't start one that has to wait for a machine.
+
+## Plan for macOS
+
+Apple allows two running macOS machines on a Mac. That covers all your pools and GitLab jobs together, and any macOS machine you use yourself, so a macOS pool has 2 slots at most. A slot that can't have a place yet waits for one. If macOS jobs are most of what you run, a second Mac helps more than more slots.
+
+For jobs that build with Xcode, start from the [Xcode template](/docs/macos-xcode).

@@ -1,0 +1,149 @@
+---
+title: Set up a store and add Macs
+description: Make a private bucket for your roaming machines, connect your first Mac to it, and let the others join.
+---
+
+A store is where a [roaming machine](/docs/roaming) waits between your Macs. It's a storage bucket in your own account, at a provider that speaks Amazon's S3 protocol. You set it up once: make the bucket, give each Mac a key to it, and add it in OSMates.
+
+You need [OSMates Pro](/docs/editions#what-pro-adds) on each Mac.
+
+## Choose a provider
+
+These providers say in their own documentation that they support what OSMates needs:
+
+- Amazon S3, with a general purpose bucket
+- Cloudflare R2
+- Tigris, with a single-region or multi-region bucket
+- Scaleway
+- OVHcloud
+- IDrive e2
+
+What OSMates needs is that the provider can refuse a write when somebody else wrote first. That's what keeps two Macs from both taking the same machine. OSMates tests it before it accepts a store, so you can try another provider and see. It refuses Google Cloud Storage, DigitalOcean Spaces, and S3 Multi-Region Access Points without a test, because they can't promise this.
+
+:::caution
+All your Macs have to use the same bucket, in one place. Don't use a Tigris global or dual-region bucket, or give two Macs two replicas of one bucket. OSMates can't detect either, and a machine could end up running on both Macs.
+:::
+
+You pay the provider for storage and traffic. We haven't measured yet what that comes to for a machine, or how long a move takes.
+
+## Make the bucket
+
+Make a private bucket and use it for nothing else. Then check three settings:
+
+- **Versioning is off.** Otherwise the provider keeps everything OSMates deletes, and you pay for it. If you can't turn it off, add a lifecycle rule that deletes noncurrent versions.
+- **There's no other lifecycle rule.** One that deletes or archives old objects would take parts of your machines with it.
+- **Encryption is the provider's default.** OSMates encrypts everything itself. With customer-provided keys (SSE-C), or a KMS key that a Mac's access key can't use, your Macs can't read the store.
+
+## Give each Mac an access key
+
+Make a separate access key for each Mac. If you lose one, you can delete its key without touching the others.
+
+### Amazon S3
+
+Make an IAM user for each Mac, with this policy. Replace `osmates-roaming` with your bucket's name, here and below:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::osmates-roaming/*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::osmates-roaming"
+    }
+  ]
+}
+```
+
+If you like, a bucket policy can also stop other tools from overwriting objects by accident. OSMates never writes without a condition, so you can refuse any write that has none:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::osmates-roaming/*",
+      "Condition": {
+        "Null": { "s3:if-none-match": "true", "s3:if-match": "true" },
+        "Bool": { "s3:ObjectCreationOperation": "true" }
+      }
+    }
+  ]
+}
+```
+
+### Cloudflare R2
+
+Make an API token for each Mac with **Object Read & Write**, limited to this bucket. In OSMates, the endpoint is `https://<account-id>.r2.cloudflarestorage.com` and the region is `auto`.
+
+## Add the store on your first Mac
+
+1. Choose **OSMates > Settings**, then click **Roaming**.
+2. Click **Add Store**.
+3. Enter a **Name** you'll recognize, such as `home`, and the bucket's **Endpoint**, **Region**, and **Bucket**. You only need a **Prefix** if the bucket holds another store too.
+4. Enter this Mac's **Access Key ID** and **Secret Access Key**, then click **Add Store**. OSMates tests the store.
+5. Choose **New Recovery Key**, click **Copy Recovery Key**, and save it in your password manager.
+6. Click **Create Store**.
+
+Turn on **Path-Style Addresses** if your provider asks for it, if the bucket's name has a dot in it, or if the endpoint is an IP address.
+
+The recovery key is 56 letters and digits. You see it once, and no Mac keeps it. If you lose every Mac of the store, it's the only way back to your machines, so make sure it's saved somewhere that doesn't depend on them.
+
+If this Mac already has a [recovery key of its own](/docs/recovery-key), you can use that one here too: choose **A Key I Have**.
+
+In Terminal, this asks for the secret access key and then shows the recovery key:
+
+```sh
+osmates roam store add home --endpoint https://s3.eu-west-3.amazonaws.com --region eu-west-3 --bucket osmates-roaming --access-key-id <id>
+```
+
+You can now [start roaming a machine](/docs/roaming#start-roaming).
+
+## Add another Mac
+
+On the new Mac, add the store with the same details, but with that Mac's own access key. This time OSMates finds the store that's already there:
+
+1. Click **Ask to Join**. You see two keys: this Mac's, and the store's.
+2. On a Mac that's already in the store, open **Roaming** settings. The new Mac is under Asks to Join. Click **Approve**.
+3. Compare both keys with the ones on the new Mac. If they match, click **Approve** again. If not, stop: somebody else may be asking.
+4. Back on the new Mac, click **Check Again**.
+
+If you don't have another Mac of the store at hand, click **Join with Recovery Key** instead and type the store's key. That needs no approval.
+
+In Terminal, add the store on the new Mac with `osmates roam store add`, then run:
+
+```sh
+osmates roam join home
+```
+
+On a Mac of the store, find the new Mac under Asking to join, and approve it:
+
+```sh
+osmates roam devices
+osmates roam devices approve <device>
+```
+
+Then run `osmates roam join home` on the new Mac once more. To use the recovery key, add `--recovery-key` to it.
+
+You can now [move a machine](/docs/roaming#move-it-to-the-other-mac) to the new Mac. To take a Mac out again, see [Remove a Mac](/docs/roaming-security#remove-a-mac).
+
+## If OSMates doesn't accept the store
+
+The message says what failed. Fix it, then click **Test Store** in **Roaming** settings, or run `osmates roam store test home`.
+
+| What it says | What to do |
+|---|---|
+| It doesn't check the conditions of its writes | This provider can't be used. Choose one from the list above. |
+| It lets anyone read its objects | Make the bucket private. |
+| This Mac's clock is off | Click **Open Date & Time Settings** and let macOS set the time. |
+| It refused the request | Check the endpoint, region, and bucket, then what the access key may do. |
+| Use path-style addressing | Turn on **Path-Style Addresses**, or add `--path-style`. |
+| It can't be reached | Check the Mac's connection. The endpoint also has to use HTTPS. |

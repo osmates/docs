@@ -1,0 +1,74 @@
+---
+title: Frequently asked questions
+description: Short answers about Macs, systems, licenses, Windows games, and plans, for before you install.
+---
+
+## Before you install
+
+### How is OSMates different from other apps?
+
+It's open source, it uses only public Apple APIs, and AI agents can work in its machines without running anything on your Mac. [Why OSMates](/docs/why-osmates) goes through each, with the trade-offs.
+
+### Does it run on an Intel Mac, or on Linux?
+
+No. It needs a Mac with [Apple silicon and macOS 26.4 or later](/docs/requirements).
+
+### Is OSMates open source?
+
+Yes, under the MIT License, at [osmates/osmates](https://github.com/osmates/osmates). Pro's features are in there too. Only the account sign-in is private. You can [build it yourself](/docs/build-from-source), and if you share your build, give it your own name and icon, as the [trademark policy](https://osmates.com/trademarks) asks.
+
+### What does OSMates collect?
+
+Unless you turn something on or sign in, it only goes online for updates and for the systems you download. [What OSMates sends](/docs/privacy) has the whole list.
+
+## Machines
+
+### Can I run x64 systems?
+
+No. The system in a machine has to be for Arm64. x64 programs often work, though: Windows 11 for Arm runs them by itself, and Linux can with [Rosetta](/docs/linux-use#run-x86_64-programs-with-rosetta).
+
+### Do I need a Windows license?
+
+Yes, [one for each machine](/docs/windows#activate-windows), clones included.
+
+### Can Windows play games and run 3D apps?
+
+Many of them. Direct3D 12, 11, 9, 8, and 7, DirectDraw, and Vulkan all use your Mac's GPU. OpenGL is the weak spot: Windows gets only version 1.1, in software, unless you [add Microsoft's compatibility pack](/docs/known-issues#windows-program-needs-a-newer-opengl). [3D in Windows](/docs/windows-graphics) has the details. Some online games also won't start because their anti-cheat software [refuses a virtual machine or an Arm processor](/docs/not-yet#windows).
+
+### How many machines can I run at once?
+
+As many as your Mac has memory for, in every edition. The exception is macOS: Apple allows [two macOS machines](/docs/macos#run-two-macos-machines-at-once) at a time.
+
+### Does OSMates use QEMU?
+
+No. Windows, FreeBSD, and Linux desktops run on the OSMates engine, which we wrote. macOS and Linux servers run on Apple Virtualization, which is part of macOS. For most Linux machines you can [choose](/docs/engines) when you create them.
+
+### Can I use my machines from another device?
+
+Yes, from [another Mac](/docs/remote) in its own windows, or from [a phone or any browser](/docs/tailnet) in your Tailscale network.
+
+## Plans
+
+### Can I use Free at work?
+
+Yes, in a company of any size, and without an account.
+
+### Can I try Pro first?
+
+There's no trial, but there is a full refund within 14 days. [Prices and what Pro adds](/docs/editions) are on their own page.
+
+### How many Macs can use my plan?
+
+Three for each person with Pro, and three for each Team seat. When you get a new Mac, [free a place](/docs/account#free-a-place-for-another-mac) by removing an old one.
+
+### Can I use Pro on a Mac without internet?
+
+Yes. If it's offline for a few days, nothing changes. If it's never online, use an [activation file](/docs/account#activate-a-mac-without-internet).
+
+### What happens after Pro's year of updates?
+
+You keep Pro, for good, in every version released during that year. Newer versions run as Free unless you [buy another year](/docs/editions#pros-year-of-updates), which you can do whenever you want one.
+
+## Your question isn't here?
+
+Ask in [Q&A](https://github.com/osmates/osmates/discussions/categories/q-a) on GitHub, or choose **Help > Ask a Question** in the app.

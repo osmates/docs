@@ -1,0 +1,52 @@
+---
+title: WSL2, KVM, and nested virtualization
+description: Run WSL2 or Hyper-V in a Windows machine, or KVM in a Linux machine.
+---
+
+WSL2 and KVM start virtual machines of their own. To do that inside one of your machines, they need nested virtualization, which is off until you turn it on.
+
+It takes a Mac with an M3 chip or later, and a Windows or Linux machine. Apple doesn't offer it for macOS machines.
+
+## Turn it on
+
+1. Shut the machine down.
+2. Select it, choose **Machine > Machine Settings**, and click **Hardware**.
+3. Turn on **Nested Virtualization**.
+4. While you're there, check **Memory**. Whatever runs inside the machine shares its CPUs and memory, so there has to be enough for both.
+5. Start the machine.
+
+In Terminal:
+
+```sh
+osmates vm stop dev
+osmates vm set dev --nested-virtualization
+osmates vm start dev
+```
+
+## Install WSL2 in Windows
+
+Open PowerShell in the machine as an administrator and run:
+
+```powershell
+wsl --install
+```
+
+Restart Windows when it asks, and WSL2 finishes setting itself up.
+
+## Use KVM in Linux
+
+If it's on, Linux has a `/dev/kvm`:
+
+```sh
+osmates vm exec dev -- ls -l /dev/kvm
+```
+
+QEMU uses it with `-accel kvm`. For a container, pass the device along with `docker run --device /dev/kvm`. The guests have to be Arm64, like the machine they run in.
+
+## What to expect
+
+Programs inside the inner machine run slower than the ones in the machine itself.
+
+A snapshot with memory remembers whether nested virtualization was on. When you revert to it, the setting goes back to what it was then. A snapshot of the disk alone leaves the setting as it is now.
+
+If you move the machine to a Mac without an M3 chip or later, it won't start there until you turn the setting off, with the same switch or `osmates vm set dev --no-nested-virtualization`.

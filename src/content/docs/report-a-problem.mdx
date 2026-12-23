@@ -1,0 +1,63 @@
+---
+title: Report a problem and send diagnostics
+description: Where to report a bug, a security issue, or an idea, and how to save the logs that help us fix it.
+---
+
+First, have a quick look at the [known issues](/docs/known-issues) and [what doesn't work yet](/docs/not-yet). If your problem is there, you may get a workaround today instead of a reply later.
+
+If it isn't, we'd like to know about it. Where to go depends on what you have:
+
+- **A bug you can repeat, or a feature you're missing**: [open an issue](https://github.com/osmates/osmates/issues/new/choose) on GitHub, after a [search](https://github.com/osmates/osmates/issues) for one that's already there.
+- **A "how do I" question**: ask in [Q&A](https://github.com/osmates/osmates/discussions/categories/q-a). The next person with the same question will find it.
+- **An idea, or a problem you can't pin down**: post in `#osmates-feedback` on [Discord](https://osmates.com/discord). Use one post for each problem, pick a tag, and fill in the template. New versions are announced there in `#osmates-releases`.
+- **Anything you'd rather not post in public**: write to [support@tablepro.app](mailto:support@tablepro.app).
+- **A security issue**: [report it privately](#report-a-security-issue).
+
+## Write a report we can act on
+
+What helps most is the steps that make it happen, from a state we can reach too. Then say what you expected and what you got instead, with the exact words of any message.
+
+Add your OSMates version, your macOS version, your Mac's model, and the system in the machine. Mention it if you built OSMates yourself. The form on GitHub asks for all of these.
+
+Issues are public, so leave out names, addresses, and anything from your machines that you wouldn't post.
+
+## Collect diagnostics
+
+For a crash, a machine that won't start, or anything that happens only sometimes, the logs usually say more than a description can. OSMates can gather them in one zip file:
+
+1. Choose **Help > Collect Diagnostics**.
+2. In **Machine**, choose the one with the problem, or **None** if it's about the app. If the machine still runs, leave it running, because its own logs can only be collected then.
+3. In **Logs from**, go back far enough to cover the problem. It starts at the last 24 hours.
+4. Click **Save**.
+
+It can take a few minutes. The file is at most 20 MiB, and it stays on your Mac until you send it.
+
+In Terminal, this saves the same file in the current folder, here with 6 hours of logs for `dev`:
+
+```sh
+osmates diagnostics dev --last 6h
+```
+
+Add `--list` to see what would be in it without saving. The [command's reference](/docs/cli/diagnostics) has the other options.
+
+### What's in the archive
+
+It's all text, so you can open and read every file. It has the logs of OSMates and the crash reports of its programs, your Mac's panic and memory reports cut down to what concerns OSMates, each machine's settings and events, and the logs of the machine you chose. What agents did is left out unless you add **Agent activity**. Under **Includes**, you can turn off any other part too.
+
+Disks, memory, the clipboard, typed text, and the contents of shared folders are never in it. Neither are the keys and passwords OSMates keeps.
+
+**Hide personal details** is on from the start. It replaces your account's name, the names of your Mac and machines, your folders, and public IP addresses. Turn it off only if the names matter to the problem.
+
+It can't recognize everything. A name that a program in the guest wrote to its own log can still be there, and if the background service doesn't answer, OSMates can't hide the names of your machines. So read through the file before you send it.
+
+If your Mac account isn't an administrator, some logs are missing, because macOS lets only administrators read them. We can often work without them.
+
+### Send the archive
+
+Email it to [support@tablepro.app](mailto:support@tablepro.app), with a link to your issue if you opened one. The form on GitHub accepts the file as well, but anyone can download it from there. We recommend email unless you've read the file and don't mind it being public.
+
+## Report a security issue
+
+Please don't open an issue or post on Discord for this. Click **Report a vulnerability** on the repository's [Security page](https://github.com/osmates/osmates/security), or write to [security@tablepro.app](mailto:security@tablepro.app).
+
+Say what an attacker could gain and give the steps that show it, with your OSMates version, macOS version, and Mac model. Keep it to yourself until a fixed version is out.

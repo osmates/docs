@@ -16,7 +16,8 @@ Read `STYLE.md` before you write. The rule agents break most: write the page who
 
 ```sh
 npm run dev       # write with live reload
-npm run build     # what CI runs, with a check of every link
+npm run build     # the site, with a check of every link
+npm run check     # the osmates commands and options in the pages exist
 npm run preview   # the build, served the way Cloudflare serves it
 scripts/update-reference.sh [ref]   # copy the reference from the app
 ```

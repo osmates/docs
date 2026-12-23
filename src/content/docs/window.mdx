@@ -1,0 +1,77 @@
+---
+title: Machine window, full screen, and discs
+description: Use a machine in its window or in full screen, let a game take the pointer, and put a disc in the DVD drive.
+---
+
+import Screenshot from "../../components/Screenshot.astro";
+
+A machine with a display opens in a window of its own when you start it. Click in it, and you're typing in the guest. Press Control-Option, and the keyboard is your Mac's again.
+
+<Screenshot name="windows-running" alt="The Windows 11 desktop in an OSMates window. The toolbar has buttons for pause, shut down, and snapshot, and menus for keys, clipboard, sound, and camera." />
+
+Closing the window doesn't stop the machine. It keeps running, and a click on its Dock icon brings the window back, as does **Open** in the library. If you do want to turn it off, [shut it down](/docs/power#stop-a-machine).
+
+When the machine is off, suspended, or paused, its window shows the last screen, blurred. Press Return to start or resume it from there. If your Mac paused the machine, for example because the disk is full, the window says what it's waiting for.
+
+## Change the toolbar
+
+The toolbar starts with pausing, shutting down, and taking a snapshot, then a menu each for special keys, the clipboard, sound, and the camera, if the machine has them. To add others, such as **Restart** or **Force Stop**, choose **View > Customize Toolbar**. Your changes apply to every machine with the same system.
+
+You don't have to add anything to use it. Every button is also in the **Machine**, **View**, or **I/O** menu.
+
+## Resize the window
+
+Drag the window's edge, and the guest's desktop takes the new size. A text console can't always do that, so it keeps its own size with bars around it. For an exact size, [set it in pixels](/docs/displays#change-the-display-size).
+
+If you unplug the screen a window is on, the window moves to another one and shrinks to fit. The guest keeps its resolution until you resize the window yourself.
+
+## Use full screen
+
+Choose **View > Enter Full Screen**, or press Control-Command-F. The desktop then takes the size of the screen.
+
+Two things may surprise you there. The menu bar and the Dock don't appear while the guest has the keyboard, so press Control-Option before you reach for them. And the toolbar stays, because it's where the window tells you how to release the keyboard. If you'd rather have the whole screen, turn off **View > Always Show Toolbar in Full Screen**.
+
+A Linux machine can also [fill every screen of your Mac](/docs/displays#fill-every-screen-of-your-mac), with a display on each.
+
+## Let a game take the pointer
+
+Normally the pointer moves in and out of the window freely. That doesn't suit a game that turns the camera with the mouse, because the pointer stops at the edge of the window. Windows and Linux machines on the OSMates engine can hold the pointer instead:
+
+1. Choose **I/O > Capture Pointer**, or press Control-Command-P. Your Mac's pointer disappears.
+2. When you're done, keep the mouse still and press Control-Option. You get both the pointer and the keyboard back.
+
+Control-Command-P again gives back only the pointer. Switching to another app releases it too.
+
+## Insert a disc
+
+Every machine has a DVD drive, for an installer or a set of drivers that comes as an ISO.
+
+In the machine's window, choose **I/O > Disc > Insert Disc** and select an ISO or CDR file. In the library, it's in the **Machine** menu, or you can drag the ISO to **Disc** in the inspector. OSMates won't follow a symbolic link or a Finder alias, so select the file itself.
+
+A running machine sees the disc right away, and one that's off finds it at its next start. OSMates opens the ISO from where it is each time the machine starts. If you move or delete the file, the drive is empty.
+
+Where the disc turns up depends on the system:
+
+- **Windows** shows it in File Explorer, in the DVD drive that was empty.
+- **macOS** mounts it in `/Volumes`.
+- **Linux** sees a read-only disk. A desktop may offer to open it. On a server, find its device and mount it, and do that again after the machine resumes or reverts:
+
+```sh
+osmates vm exec dev -- lsblk -f
+osmates vm exec dev -- mount -o ro /dev/sda /mnt
+```
+
+To take the disc out, unmount it in Linux or eject it in the macOS guest's Finder first. Otherwise macOS complains that the disk wasn't ejected properly. Then choose **I/O > Disc > Eject**. Windows needs no preparation. If a program there still holds the disc, OSMates waits 10 seconds and then offers **Eject Anyway**.
+
+In Terminal, `--force` does the same as **Eject Anyway**:
+
+```sh
+osmates vm disc insert win ~/Downloads/tools.iso
+osmates vm disc eject win
+```
+
+### If a disc won't go in
+
+First check the machine's state. The disc can't change while the machine is paused or suspended.
+
+If that isn't it, the machine probably runs on Apple Virtualization, which has two limits of its own. The ISO must be on the same drive as the machine. And a Linux machine without a display takes a disc while it runs only if it started with one, so shut it down, insert the disc, and start it again.

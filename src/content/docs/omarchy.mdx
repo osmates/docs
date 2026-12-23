@@ -1,5 +1,61 @@
 ---
-title: "Create and use an Omarchy desktop"
+title: Create and use an Omarchy desktop
+description: Install Omarchy, with Hyprland on Arch Linux, and learn what works differently from the other Linux desktops.
 ---
 
-PLACEHOLDER
+Omarchy is Arch Linux with the Hyprland tiling window manager, set up and ready to work in. OSMates installs it from Omarchy's own ISO and answers the installer for you.
+
+## Create the desktop
+
+1. Choose **File > New Machine**, and select **Omarchy**.
+2. Enter a **Name**, then a **Password** and **Verify**.
+3. Click **Create**.
+
+Or in Terminal, with the password in `$PASSWORD`:
+
+```sh
+printf '%s\n' "$PASSWORD" | osmates vm create dev --image omarchy --password-stdin --start
+```
+
+Most of the wait is the ISO, which is 6.1 GB. OSMates checks Omarchy's signed checksum, and the installation then takes a minute or two. If you save the machine on another volume than the one your downloads are on, that volume needs room for a copy of the ISO too.
+
+A new machine gets 4 CPUs, 8 GiB of memory, and a 64 GiB disk. You can go down to 4 GiB and 32 GiB.
+
+Omarchy takes no [user-data](/docs/cloud-init), so install what you need once it's running.
+
+## Size the desktop
+
+Resize the window, and Hyprland takes the new resolution. The machine starts at 2880 by 1800 pixels with [Retina](/docs/linux-graphics#draw-sharp-on-a-retina-screen) on, so text is sharp from the first start.
+
+## Lock, log out, and shut down
+
+Super+Ctrl+L locks the screen, and your password unlocks it. The screen never locks by itself, and the machine never sleeps.
+
+Logging out doesn't leave you at a login screen. Omarchy signs in again, just as it does at every start.
+
+To shut it down, choose **Machine > Shut Down**, or run `osmates vm stop dev`. Omarchy ignores the power button, so both ask through the [guest agent](/docs/guest-agent).
+
+## Run a program on the desktop
+
+`osmates vm exec` runs programs as root, outside your desktop. For anything that opens a window or talks to Hyprland, add `--desktop`. This lists the open windows:
+
+```sh
+osmates vm exec dev --desktop -- hyprctl clients
+```
+
+## Add Vulkan
+
+OpenGL works from the start. Vulkan doesn't, because Omarchy leaves out the driver that passes it to your Mac's GPU. To add it, open a terminal in the guest and run:
+
+```sh
+omarchy update
+sudo pacman -S --needed vulkan-virtio vulkan-tools
+```
+
+Update with `omarchy update` as shown. Omarchy refuses `pacman -Syu`.
+
+To check, run `vulkaninfo --summary`, which should name a Venus device. Vulkan programs and GTK 4 apps that you open from now on draw on the GPU. [3D and Retina in Linux](/docs/linux-graphics) has the limits.
+
+## Use Apple Virtualization instead
+
+Like the other desktops, Omarchy runs on the OSMates engine. If you need Rosetta for x86_64 programs, choose Apple Virtualization when you create the machine. On macOS 26 that costs you 3D, as [Choose the engine](/docs/linux-desktop#choose-the-engine) explains.

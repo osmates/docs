@@ -1,0 +1,73 @@
+---
+title: Change CPUs, memory, or the name
+description: Give a machine more CPUs and memory, rename it, and find the pane for every other setting.
+---
+
+Every machine has its own settings, apart from the ones for OSMates itself. Select the machine and choose **Machine > Machine Settings**, or press Option-Command-Comma.
+
+## Change CPUs and memory
+
+The defaults [depend on the system](/docs/engines). They're enough to get going, and you can raise them later if a build is slow or the guest runs short of memory. Remember that your Mac needs some too, and so do any other machines you run at the same time.
+
+1. Shut the machine down.
+2. In its settings, click **Hardware**.
+3. Set **CPUs** and **Memory**. The pane tells you how much your Mac allows.
+
+```sh
+osmates vm set dev --cpus 4 --memory 8G
+```
+
+On Windows, do this before you activate it if you can. [Windows sees a new processor and memory](/docs/windows#keep-windows-activated) afterwards.
+
+## Rename a machine
+
+Control-click the machine in the library, choose **Rename**, and type the new name. It can be anything you like up to 64 characters, in any language, except that a slash and a colon don't work. You can do this while the machine runs.
+
+```sh
+osmates vm rename dev "Build Server"
+```
+
+An AI agent can rename a machine too, but not change its host name.
+
+### Change the host name
+
+A machine has a second name that you see less often. The host name is what you type after `ssh`, and what a Linux guest calls itself. It has only lowercase letters, digits, and hyphens, so OSMates makes one from the name you choose: "Build Server" becomes `build-server`. Renaming the machine later doesn't change it.
+
+To change it, shut the machine down, click **Edit** beside **Host Name** in **General**, and type a new one. In Terminal:
+
+```sh
+osmates vm rename "Build Server" --host-name build
+```
+
+`ssh build` works right away, and the old host name stops working. Linux takes the new one at its next start. Windows, macOS, and FreeBSD keep the computer name they have, and you change that inside them:
+
+- **Windows:** **Settings > System > About**
+- **macOS:** **System Settings > General > Sharing**
+
+In a command, you can use either name, whichever is easier. Put quotes around one with spaces.
+
+## Rename the processor
+
+On the OSMates engine, the guest sees a processor called OSMates Virtual CPU. If you want another name there, shut the machine down and enter it under **Processor Name** in **Hardware**, or run `osmates vm set win --processor-name "My CPU"`.
+
+## Find any other setting
+
+Press Command-F in Machine Settings and type part of the setting's name. This is where they all are:
+
+| To change | Click |
+|---|---|
+| [Rosetta or Secure Boot](/docs/linux-use) in Linux, [nested virtualization](/docs/nested-virtualization), or [Windows' firmware](/docs/windows-maintain#update-the-firmware) | **Hardware** |
+| [The disk's size](/docs/storage#grow-a-disk) | **Storage** |
+| [Size, Retina, and the number of displays](/docs/displays), 3D in [Windows](/docs/windows-graphics) or [Linux](/docs/linux-graphics) | **Display** |
+| [Speakers and microphone](/docs/camera#turn-on-the-microphone) | **Sound** |
+| [Staying awake and starting at login](/docs/power#keep-a-machine-running-while-youre-away) | **Power** |
+| [The network](/docs/network) and [what the machine may reach](/docs/egress) | **Network** |
+| [Shared folders and the clipboard](/docs/files) | **Sharing** |
+| [Camera and security key](/docs/camera) | **Devices** |
+| [USB devices](/docs/usb) | **USB** |
+| [The snapshot schedule](/docs/snapshots#schedule-automatic-snapshots) | **Snapshots** |
+| [Recordings](/docs/agent-history), [access](/docs/agent-access), and [credentials](/docs/credentials) for AI agents | **Agents** |
+
+If a pane isn't there, the machine doesn't have that part. A server without a display has no **Display**, for example.
+
+Most settings take effect while the machine runs. The ones that change its hardware wait until it's shut down: CPUs, memory, disk size, 3D, the network connection, the security key, Rosetta, Secure Boot, and nested virtualization. A suspended machine isn't shut down. Resume it first, then shut it down.

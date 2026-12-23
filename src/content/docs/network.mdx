@@ -1,0 +1,96 @@
+---
+title: Shared networks, fixed addresses, and VPNs
+description: Let machines reach each other, give one an address that doesn't change, and use your Mac's VPN in a machine.
+---
+
+A new machine is online without any setup. It has a private network of its own behind your Mac, so it reaches your Mac, your local network, and the internet, while other machines and other computers can't reach it. For most machines you never have to change that.
+
+Change it when machines have to talk to each other, such as an app server and its database. And if you want a machine to reach less, that's a different setting: see [Limit network access](/docs/egress).
+
+## Put machines on the same network
+
+Machines find each other once they're on the same named network. It doesn't matter which system they run.
+
+1. Shut down the machine.
+2. Choose **Machine > Machine Settings**, then click **Network**.
+3. Under **Connection**, choose **Shared Network** or **Host-Only Network**.
+4. Pick a network, or click **New Network** to make one, then start the machine.
+5. Do the same for the other machines.
+
+In Terminal, the name makes the network if it doesn't exist yet:
+
+```sh
+osmates vm set dev --network shared:lab
+```
+
+A **shared network** is the normal choice. Machines on it reach each other, your Mac, and the internet. A **host-only network** has no way out to the internet and no DNS server, so machines on it reach each other and your Mac by address:
+
+| Connection | In Terminal | The machine reaches |
+|---|---|---|
+| Shared with the Mac | `nat` | Your Mac, your local network, the internet |
+| Shared Network | `shared:lab` | The same, and machines on `lab` |
+| Host-Only Network | `host-only:lab` | Your Mac and machines on `lab` |
+
+Don't rely on a host-only network to hold a machine in. It isn't a firewall, and a guest that sets its routes on purpose can still send packets out through your Mac. For that, [limit its network access](/docs/egress).
+
+`osmates vm list` shows which network each machine is on. When OSMates' background service restarts, machines on shared and host-only networks lose their connection for a few seconds and get new addresses, unless you've given them fixed ones.
+
+## Give a machine a fixed address
+
+On a shared or host-only network, a machine can keep the same IPv4 address, which saves you from editing configuration files after a restart. Shut down every machine on the network, then set it in Terminal:
+
+```sh
+osmates vm set dev --network host-only:lab --address 10.77.0.10
+```
+
+The first address you set decides the network's range, here 10.77.0.0/24. Choose a private range that your Mac doesn't already use on Wi-Fi or over a VPN.
+
+A clone gets an address of its own. To go back to a changing address, run the command again without `--address`.
+
+## Use your Mac's VPN in a machine
+
+When you turn a VPN on or off on your Mac, machines follow within 30 seconds. Machines on a shared network drop their connections for a few seconds while that happens, and keep their addresses.
+
+In Linux, names that only your VPN's DNS server knows work too, as long as the guest uses systemd-resolved. Debian, Ubuntu, and Fedora do. To check one:
+
+```sh
+osmates vm exec dev -- getent hosts intranet.corp.example
+```
+
+There's one setup where following the VPN goes wrong: the machine runs the VPN server that your Mac connects to. Its traffic would then go into the tunnel it's carrying. Put that machine on a shared network and tie the network to a real interface, with every machine on it shut down:
+
+```sh
+osmates vm set dev --network shared:lab --interface en0
+```
+
+`--interface auto` makes it follow your Mac again.
+
+## If a machine isn't online
+
+Once the guest agent answers, OSMates checks that the machine has an address, can look up names, and has the right time. When something's wrong, the window says **No Internet Connection**. For the details, look at the Network and Clock lines of:
+
+```sh
+osmates vm info dev
+```
+
+On a host-only network it only checks for an address, since there's no internet to reach.
+
+If connections open but then hang, your Mac's own connection may use smaller packets than the machine expects. See [Connections stall when your Mac's MTU is below 1500](/docs/known-issues#connections-stall-when-your-macs-mtu-is-below-1500).
+
+No IPv6 in the machine? It has it when your Mac does. Ubuntu 26.04 LTS Desktop is the exception, with IPv4 only.
+
+<span id="start-a-machine"></span>
+
+## Start a machine whose network doesn't start
+
+A machine gets its network from macOS. When macOS doesn't answer within about 8 seconds, OSMates stops the start and names the step that failed.
+
+If you need the machine now and can do without a network, click **Start Without Network**, or run:
+
+```sh
+osmates vm start dev --no-network
+```
+
+That's for this start only. To fix the cause, follow [Machine has no network after macOS stops sharing it](/docs/known-issues#machine-has-no-network-after-macos-stops-sharing-it).
+
+Bridged networks, where a machine shows up on your local network as a device of its own, aren't available.

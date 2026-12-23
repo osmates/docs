@@ -1,0 +1,132 @@
+---
+title: Keyboard, shortcuts, and layouts
+description: Choose what the Command key does in a machine, send it keys that macOS keeps, and type on another keyboard layout.
+---
+
+Click in a machine's window and the guest gets every key you press, even Command-Q and Command-W. Press Control-Option to give the keyboard back to your Mac.
+
+The window's subtitle tells you which one has it: **Click to type** when it's your Mac, or how to release the keyboard when it's the guest. If the window was opened by Terminal or an AI agent, it takes two clicks. The first brings the window forward, and the second starts typing.
+
+VoiceOver uses Control-Option itself. When it's on, choose **I/O > Release Keyboard** instead.
+
+## Choose what Command does
+
+Your fingers know Command-C, but Windows and Linux expect Ctrl+C. In Mac Style, which is what you get unless you change it, OSMates translates:
+
+| You press | The guest gets |
+|---|---|
+| Command-C, and most other letters | Ctrl+C |
+| Command-Tab | Alt+Tab |
+| Command-Space | The Windows or Super key |
+| Command-Q in Windows | Alt+F4 |
+| Control-click | A right-click |
+
+If you'd rather use the guest's own shortcuts, choose **I/O > Keyboard Shortcuts > PC Style**. Command is then the Windows or Super key, and Control-click stays a Ctrl-click. In Terminal:
+
+```sh
+osmates vm set win --shortcuts pc
+```
+
+A macOS guest always gets your keys unchanged.
+
+## Send keys that macOS keeps
+
+macOS takes some shortcuts before OSMates sees them: Command-Space, the Mission Control keys, and, unless the machine is in full screen, Command-Tab. To have them go to a Windows or Linux machine while it has the keyboard, OSMates needs a permission:
+
+1. Choose **I/O > Keyboard Shortcuts > Allow System Shortcuts**, then click **Continue**.
+2. In **System Settings > Privacy & Security**, open **System & App Protection Override**. macOS 27 to 27.2 calls it **Device Control and Data Access**, and macOS 26 calls it **Accessibility**.
+3. Turn on **OSMates**. If it isn't in the list, click **+** and add it.
+4. Click in the machine's window again.
+
+Think about whether you want this. Any app with that permission can press buttons and type in your other apps, and OSMates is no exception. If you only need one of these keys now and then, use **I/O > Send Keys**, which needs no permission.
+
+**Send Keys** also has the ones your keyboard doesn't, such as Ctrl+Alt+Delete and Print Screen. The same list is under **Keys** in the toolbar.
+
+## Type with another keyboard layout
+
+When you type in the window yourself, the guest's own keyboard setting decides what comes out, as with any keyboard. There's nothing to set in OSMates.
+
+It gets more complicated when OSMates does the typing, for `osmates vm type`, for an AI agent, or to sign in. It then has to know the guest's layout to press the right keys:
+
+- **Windows** tells it, through the guest agent. Accents and AltGr work.
+- **macOS** tells it too, but OSMates can't type while an input method, such as one for Japanese, is on.
+- **Linux** works with the US layout only.
+
+Text that the layout doesn't have is pasted through the guest's clipboard instead. To insist on one way, add `--method keys` or `--method paste` to `osmates vm type`.
+
+A Linux server's console has no clipboard to paste from. If its layout isn't US, change it before you send text:
+
+```sh
+localectl set-x11-keymap us
+```
+
+JIS keyboards work in Windows and macOS machines. On ISO keyboards, each key matches its position.
+
+## Sign in without typing the password
+
+OSMates keeps the password you gave when you created a Windows or macOS machine in your Mac's keychain, and can type it for you:
+
+```sh
+osmates vm sign-in win
+```
+
+In Windows, use this and not `osmates vm type`. It waits until the password box has the keyboard, while `vm type` puts the text in whatever box does, which may be the user name. For a macOS machine that shows its lock screen, add `--locked`.
+
+If you change the password in the guest, tell OSMates the new one with `osmates vm password win`.
+
+Sometimes OSMates refuses because it can't type the password on the layout of the sign-in screen. In Windows, change the keyboard there to one that has the characters, then save the password again. In macOS, sign in by hand in the machine's window.
+
+## Keyboard shortcuts
+
+Shortcuts in a machine's window work once you've released the keyboard. Before that, they go to the guest, apart from Control-Option, Control-Command-P, and Control-Command-A.
+
+### Library
+
+| Shortcut | What it does |
+|---|---|
+| ⌘N | New Machine |
+| ⌘O | Open an ISO, IPSW, disk image, or another app's machine |
+| ⌘F | Search machines |
+| ⌘1, ⌘2 | Overview, Snapshots |
+| ⌃⌘S | Show or hide the sidebar |
+| ⌃⌘I | Show or hide the inspector |
+| ⌘0 | Show the library window |
+| ⌘⌫ | Delete the machine, after asking |
+| ⌘, | OSMates settings |
+
+### Library and machine window
+
+| Shortcut | What it does |
+|---|---|
+| ⌘R | Start or resume |
+| ⌥⌘R | Start Windows with the basic display, or macOS in Recovery |
+| ⇧⌘R | Shut down |
+| ⌥⌘, | Machine Settings |
+
+### Machine window
+
+| Shortcut | What it does |
+|---|---|
+| ⌃⌥ | Release the keyboard and the pointer |
+| ⌃⌘P | Capture or release the pointer |
+| ⌃⌘F | Enter or exit full screen |
+| ⌃⌘A | Show Windows apps only, or the desktop |
+| ⌥⌘T | Show or hide the toolbar |
+| ⌘Q | Suspend or shut down the machine, after asking |
+| Return | Start or resume a machine that's off or suspended |
+
+### Snapshots view
+
+| Shortcut | What it does |
+|---|---|
+| Space | Show the snapshot's screen in Quick Look |
+| Return | Rename the snapshot |
+| ⌘C | Copy its name |
+| ⌫ | Delete it, after asking |
+
+### Settings and Machine Settings
+
+| Shortcut | What it does |
+|---|---|
+| ⌘F | Search settings |
+| ⌘[, ⌘] | Back, forward |

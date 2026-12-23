@@ -1,0 +1,70 @@
+---
+title: Connect Claude or ChatGPT on the web
+description: Add this Mac as a connector in an AI client that runs in the cloud, through your own Tailscale.
+---
+
+An AI client on the web can't reach your Mac by itself. With Tailscale Funnel, you give this Mac a public address, and OSMates lets in only the clients you approved.
+
+If your AI agent can run on this Mac, [connect it there](/docs/agents) instead. That needs no public address at all.
+
+## Before you start
+
+- Set up the [tailnet browser](/docs/tailnet) on this Mac and add a passkey. You approve cloud clients with it.
+- Have a device in your tailnet at hand for that, such as your phone. The approval page doesn't open anywhere else.
+
+## Allow Funnel in Tailscale
+
+Tailscale doesn't let a computer open a public address until you say so. In its admin console, open **Access controls** and give this Mac the `funnel` attribute under `nodeAttrs`. This example gives it to the devices of every member:
+
+```json
+"nodeAttrs": [
+  { "target": ["autogroup:member"], "attr": ["funnel"] }
+]
+```
+
+## Turn on Cloud Clients
+
+1. Choose **OSMates > Settings**, then click **Remote**.
+2. Under **Cloud Clients**, turn on **Let cloud clients connect**.
+3. When **Status** says **Serving**, click **Copy** beside **Connector URL**.
+
+Or run `osmates remote set cloud-clients on`.
+
+The URL looks like `https://studio.tail1234.ts.net:8443/mcp`. It's on the public internet, so anyone can try it. Without your approval, all they get is a refusal.
+
+## Add OSMates as a connector
+
+You approve a client twice: with your passkey, and then on this Mac.
+
+1. In Claude, ChatGPT, or another client, add a custom connector with the URL you copied.
+2. Click **Connect** there. This Mac's page opens.
+3. Sign in with your passkey.
+4. Check where the client's codes go, choose a [profile](/docs/agents#pick-a-profile), and click **Continue**. Operator is the default.
+5. Within 5 minutes, check the same details on this Mac and click **Allow**.
+
+:::caution
+A client picks its own name, so the name proves nothing. The address its codes go to is what counts. It should belong to the service you're adding, and you should have started this yourself.
+:::
+
+To see whether it works, ask the client to list your machines. Before it uses one, OSMates [asks you on this Mac](/docs/agent-access#allow-an-agent), as for any agent.
+
+It can't open files on your Mac. Create machines from an ISO, or import them, in the app.
+
+## Revoke a client
+
+In **Remote** settings, click **Revoke** beside the client under **Cloud Clients**. Its sessions end at once. In Terminal, use the identifier from the list, which starts with `grant-`:
+
+```sh
+osmates remote clients
+osmates remote clients revoke <id>
+```
+
+To close the public address altogether, turn off **Let cloud clients connect**. OSMates takes down only its own funnel, not others you set up in Tailscale. Turning off the tailnet browser closes it too.
+
+## If a client doesn't connect
+
+- **Status asks you to allow Funnel.** Check the `funnel` attribute in Tailscale. OSMates tries again within a minute.
+- **Status says port 8443 already serves something.** Turn that off in Tailscale, then turn Cloud Clients off and on.
+- **The approval page doesn't open.** Open it on a device that's in your tailnet.
+- **It worked before.** Your Mac may be asleep or logged out, so [keep it reachable](/docs/remote). A client that didn't connect for 30 days has to sign in again, and if this Mac's tailnet name changed, every client does.
+- **You already have 32 clients.** That's the most OSMates allows. Revoke one you don't use.

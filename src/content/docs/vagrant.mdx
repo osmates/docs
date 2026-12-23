@@ -1,0 +1,95 @@
+---
+title: Run Vagrant machines
+description: Use an existing Vagrantfile on your Mac, with OSMates as the provider.
+---
+
+If your project already has a `Vagrantfile`, you can keep working with `vagrant up`, `vagrant ssh`, and `vagrant destroy`, and have OSMates run the machines. Each one is a clone of an OSMates template, so a new machine is ready quickly and takes little space.
+
+If you don't use Vagrant yet, you don't need it for this. [Templates](/docs/templates) and the [command line](/docs/command-line) do the same with less to install.
+
+## Install the plugin
+
+You need Vagrant 2.4 or later, [the command line](/docs/install#add-the-command-line), and a copy of the [OSMates repository](https://github.com/osmates/osmates), which has the plugin's source. From the repository's folder:
+
+```sh
+cd integrations/vagrant
+gem build vagrant-osmates.gemspec
+vagrant plugin install ./vagrant-osmates-0.1.0.gem
+```
+
+## Make a machine from a template
+
+Boxes made for other providers don't work here, so you start from a template of your own. For a plain Debian:
+
+```sh
+osmates vm create debian-dev
+osmates template make debian-dev
+```
+
+If your machines need more than that, start it and set it up [before you make it a template](/docs/templates#make-a-template).
+
+Name the template in the project's `Vagrantfile`:
+
+```ruby
+Vagrant.configure("2") do |config|
+  config.vm.provider :osmates do |osmates|
+    osmates.template = "debian-dev"
+    osmates.cpus = 4
+    osmates.memory = "8G"
+  end
+end
+```
+
+`cpus` and `memory` are optional. Without them, the machine has what the template has. If you change them later, `vagrant reload` applies them.
+
+Then start it and open a shell:
+
+```sh
+vagrant up --provider=osmates
+vagrant ssh
+```
+
+To leave out `--provider`, set `VAGRANT_DEFAULT_PROVIDER=osmates` in your shell.
+
+The machine shows up in the library, named after the project folder and the Vagrant machine, such as `web-default-3f9a`. `vagrant halt` shuts it down, and `vagrant destroy` deletes it. If `vagrant up` fails halfway, the machine stays so you can look at what went wrong, and `vagrant destroy` clears it away.
+
+A Vagrant snapshot holds the disk and not the memory, so restoring one restarts the guest.
+
+The [plugin's README](https://github.com/osmates/osmates/blob/main/integrations/vagrant/README.md) lists the other settings and what each Vagrant command does.
+
+## Share folders and forward ports
+
+As usual with Vagrant, the project folder appears at `/vagrant` in the guest. You can add more:
+
+```ruby
+config.vm.synced_folder "data", "/srv/data", osmates__read_only: true
+config.vm.network "forwarded_port", guest: 80, host: 8080
+```
+
+If a folder the guest can write to holds a Git repository, you get a warning. Programs in the guest could change its hooks, and those run on your Mac the next time you use Git there. For a guest you don't fully trust, use `osmates__read_only`.
+
+Synced folders work in Linux and macOS guests. macOS can't have a folder at `/vagrant`, because its system volume is read-only, so give a path in the account's home there.
+
+Forwarded ports open on your Mac only, not to your network, and ports below 1024 are refused.
+
+## Use macOS or Windows guests
+
+Vagrant works over SSH, and those two don't have it on by default. Turn it on in the template:
+
+- **macOS** needs [Remote Login](/docs/ssh). If your provisioners use `sudo`, it also has to work without a password.
+- **Windows** needs [OpenSSH Server](/docs/ssh#add-openssh-server-to-windows), and `config.vm.communicator = "winssh"` in the `Vagrantfile`. The key signs in to administrator accounts only.
+
+Apple allows two running macOS machines on a Mac. A third `vagrant up` fails, unless you set `osmates.queue = true` to have it wait.
+
+## Share a machine as a box
+
+`vagrant package` puts a machine's disk in a box file that you can pass on:
+
+```sh
+vagrant package --output web.box
+vagrant box add --name web web.box
+```
+
+The first `vagrant up` from that box imports the disk as a template, and later machines are clones of it. `vagrant box remove` doesn't delete that template. Delete it yourself with `osmates vm delete`.
+
+This suits Linux. For Windows and macOS, make a box that only names a template, as the [README](https://github.com/osmates/osmates/blob/main/integrations/vagrant/README.md#a-box-that-names-a-template) shows. The template then has to exist on every Mac that uses the box.

@@ -1,5 +1,67 @@
 ---
-title: "What a machine and an agent can reach"
+title: What a machine and an agent can reach
+description: What's shut off by default, what isn't, and how to close the rest.
 ---
 
-PLACEHOLDER
+import MachineReach from "../../components/MachineReach.astro";
+
+A machine is a separate computer that happens to run on your Mac. Programs in it can't open your files or see your screen. But a new machine does have a network, and that reaches further than many people expect.
+
+<MachineReach />
+
+In other words, a server you run on your Mac is within reach of the machine if it listens on every address, and so are the printer and the router on your local network. If you're going to run something you don't trust, [limit the network](/docs/egress) or [isolate the machine](#isolate-a-machine) first.
+
+In the other direction, your Mac can connect to the machine, but other computers can't.
+
+## What you've opened yourself
+
+Everything else a machine reaches is something somebody turned on. To see it in one place, choose **Machine > Machine Settings**, click **General**, and read **What It Reaches**. `osmates vm info dev` prints the same list.
+
+Some entries on it do more than they seem to:
+
+- **Shared Folders.** The machine can change every file in them, and some of those files run on your Mac later, such as Git hooks and build scripts. Share a folder **Read Only** when you can, or give the machine [a copy of the repository](/docs/code#work-on-a-copy-of-a-repository). Files that a machine writes to a shared folder aren't quarantined the way a download is.
+- **Clipboard.** In machines you make, it's shared both ways, so a program in the machine can read what you copy on your Mac. If you copy passwords, change it to one way, or turn it off, in **Sharing** settings.
+- **Port Forwards.** Any program on your Mac can connect to a forwarded port, whichever user runs it. Other computers can't.
+- **Credentials.** The machine can use the key without seeing it. See [what an agent can do with credentials](/docs/credentials#what-an-agent-can-do-with-credentials).
+
+The camera and microphone are off in a new machine.
+
+## Isolate a machine
+
+When you want all of that gone at once, select the machine and choose **Machine > Isolate**, then click **Isolate**. It works while the machine runs, and a program that had a shared folder open loses it on the spot.
+
+```sh
+osmates vm isolate dev
+```
+
+This turns off shared folders, the clipboard, drag and drop, USB devices, and forwarded ports, and blocks the network. If the machine already has a list of allowed destinations, you can keep the list and close the rest: click **Keep Allowed Destinations**, or add `--keep-allowlist`.
+
+Two things stay as they were. Credentials remain granted, though a blocked machine can't send them anywhere. And agents that may use the machine still may. To stop those, [revoke their access](/docs/agent-access#change-or-revoke-access).
+
+If a part couldn't be turned off, the result names it and says why. Fix that and isolate again. Until you do, that part is still open.
+
+Later, turn back on only what you need. The clipboard, folders, and drag and drop are in **Sharing** settings, and the network is in **Network**. Forwarded ports and USB devices are forgotten, so [forward](/docs/ssh#forward-a-port-to-your-mac) or [attach](/docs/usb#attach-a-device) them again.
+
+## What an AI agent can reach
+
+An agent that connects to OSMates can't see or use any machine until you allow it, one machine at a time. [Allow, limit, or revoke an agent's access](/docs/agent-access) goes through the choices.
+
+Once it's in a machine, it reaches what the machine reaches. An agent that can run programs in `dev` can read `dev`'s shared folders and use its network. So decide what the machine may reach, not only what the agent may do.
+
+Some things need you each time, whatever you allowed before: copying files between the machine and your Mac, forwarding a port, reaching a destination that the machine's network access refuses, and deleting a machine the agent didn't make. Others it can't do at all. It can't change shared folders, give a machine more network than it has, isolate a machine, or change your credentials.
+
+### An agent with a shell on your Mac
+
+All of this holds for what an agent does through OSMates' tools. Many coding agents can also run commands on your Mac, and there **they act as you**.
+
+Such an agent can read your files without any machine. It can also type `osmates` commands, including the one that gives an agent access. OSMates has no way to tell whether you or the agent typed it.
+
+What protects you there is the agent's own app, which asks before it runs a command. Read those questions, and be careful with modes that skip them. If you'd like the agent not to have your Mac at all, [run the agent itself inside a machine](/docs/code).
+
+## What we can't promise
+
+A machine is a strong boundary, not a perfect one. A flaw in the code that imitates a machine's hardware could let a program out of it. That code runs as you and isn't in macOS's App Sandbox, so a program that got out would have your access to the Mac.
+
+A list of allowed destinations isn't a guarantee against leaks either. A program can send your data to any destination on the list, so keep the list short.
+
+[OSMates' threat model](https://github.com/osmates/osmates/blob/main/docs/threat-model.md) lists the attacks we've thought about, what stops them, and what's left.

@@ -12,6 +12,7 @@
     "dev": "astro dev",
     "prebuild": "npm run generate",
     "build": "astro build && cp _headers _redirects dist",
+    "check": "node scripts/check-commands.ts",
     "preview": "wrangler dev",
     "deploy": "wrangler deploy"
   },

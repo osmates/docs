@@ -1,0 +1,104 @@
+---
+title: Install another Linux from an ISO or disk image
+description: Bring any Arm64 distribution that New Machine doesn't list, by installing it yourself or by starting a disk image it publishes.
+---
+
+import { TabItem, Tabs } from "@astrojs/starlight/components";
+
+If New Machine doesn't list your distribution, you can still run it. You need its download for Arm64, which some distributions call aarch64. A file for x86_64 PCs won't start, and OSMates refuses it.
+
+Distributions publish two kinds of file:
+
+- **An ISO** runs an installer, and you answer its questions. Take this for a desktop, such as Kali or Pop!_OS.
+- **A disk image** is a system that's already installed. Take this for a server, if there's one with cloud-init: it then gets your account and SSH keys, and you have nothing to install.
+
+Before you go on, check that you need either. The server ISOs of Ubuntu, Fedora, CentOS Stream, and openSUSE Leap [install without questions](/docs/linux#install-from-a-server-iso).
+
+## Install from an ISO
+
+1. Choose **File > New Machine**, and select **Disk Image or ISO**. **From** is already set to **ISO File**.
+2. Click **Choose** beside **Installation File**, select the ISO, and click **Create**.
+3. When the machine starts, go through the installer in its window. The language and the account are up to you here.
+4. When the installer asks you to remove the installation medium, choose **I/O > Disc > Eject**.
+5. Once the new system is up, [install the guest agent](#install-the-guest-agent-by-hand).
+
+In Terminal, the first two steps are:
+
+```sh
+osmates vm create dev --image linux-iso --iso ~/Downloads/distro-arm64.iso --start
+```
+
+The machine runs on the OSMates engine, where the installer's boot menu takes keys from the start. If you need [Rosetta](/docs/linux-use#run-x86_64-programs-with-rosetta), set **Engine** to **Apple Virtualization** under **Customize**, or add `--engine virtualization`. It can't change later.
+
+Keep the ISO where it is until you've ejected it, because the machine reads it from there. That includes an ISO on an external drive. Apple Virtualization can't read one from another drive than the machine's, so there OSMates copies it into the machine first. The copy counts toward **Needed** under **Customize**, and goes away when you eject the disc.
+
+## If the machine has nothing to start from
+
+Until the installer has written a boot loader to the disk, the ISO is the only thing the machine can start from. If you eject, move, or delete the ISO before that, the next start fails with a message that names the file.
+
+Click **Insert Disc** in the message and select the ISO, or put it back where it was. Then start the machine again and finish the installation. In Terminal:
+
+```sh
+osmates vm disc insert dev ~/Downloads/distro-arm64.iso
+osmates vm start dev
+```
+
+## Start from a disk image
+
+<Tabs>
+<TabItem label="In the app">
+
+1. In New Machine, select **Disk Image or ISO**, and set **From** to **Disk Image**.
+2. Click **Choose** and select the image. For one on the web, set **Source** to **URL** and enter its address and checksum.
+3. Enter a **Name**, then click **Create**.
+
+If OSMates finds a checksum file next to the image, you see **Use Checksum File**. Check that the address is the vendor's before you click it.
+
+</TabItem>
+<TabItem label="In Terminal">
+
+A file on your Mac, then an image on the web:
+
+```sh
+osmates vm create dev --image ~/Downloads/alpine.qcow2
+osmates vm create web --image https://download.opensuse.org/distribution/leap/16.0/appliances/Leap-16.0-Minimal-VM.aarch64-Cloud.qcow2 \
+    --checksum https://download.opensuse.org/distribution/leap/16.0/appliances/Leap-16.0-Minimal-VM.aarch64-Cloud.qcow2.sha256
+```
+
+`--checksum` takes `sha256:<hex>`, `sha512:<hex>`, a bare digest, or the address of a checksum file.
+
+</TabItem>
+</Tabs>
+
+A web image needs a checksum, and nothing downloads without one. OSMates doesn't check signatures on images you bring, so the checksum is only as good as the place you got it from.
+
+These formats work:
+
+| Format | Notes |
+|---|---|
+| qcow2 | Not with zstd compression, encryption, a backing file, or an external data file |
+| RAW | Plain, or compressed with xz |
+| tar | Compressed with xz, holding `disk.raw` or a single file |
+| ASIF | Apple's sparse disk image format |
+
+If OSMates refuses a file, it says what the file is and how to convert it.
+
+The machine runs on Apple Virtualization. Its disk is 32 GiB, or the image's own size if that's larger.
+
+### Images that won't start
+
+The image has to hold the boot loader `\EFI\BOOT\BOOTAA64.EFI`. OSMates checks for it and refuses an image without one.
+
+It can't check the kernel's page size, though. Apple silicon doesn't run kernels built for 64 KiB pages, so with such an image the machine is created, but its console stays empty and the guest agent never answers. Look for a 4 KiB or 16 KiB build of the same system.
+
+### Images without cloud-init
+
+With cloud-init in the image, the machine sets itself up with your account, keys, and the guest agent, and you can [give it a password or user-data](/docs/cloud-init). Images published for clouds have it, such as the openSUSE one above.
+
+Without it, you do the first setup on the screen, so the machine needs one. Choose a **Display** under **Customize**, or add `--display 1280x800`. Answer the system's questions in the window. If it asks for a root password, set one, or root stays locked and you can't install anything. Then install the guest agent.
+
+## Install the guest agent by hand
+
+A system you installed from an ISO, or an image without cloud-init, starts out without the [guest agent](/docs/guest-agent). It works in its window, but you can't copy files to it, share folders with it, run programs from your Mac, or use `osmates ssh`.
+
+OSMates shows the command to run once the agent hasn't answered for three minutes. [Install it in Linux](/docs/guest-agent#install-it-in-linux) walks you through it.

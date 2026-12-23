@@ -1,0 +1,40 @@
+---
+title: Why OSMates
+description: What OSMates is built on, what it costs you in trade-offs, and where to check each claim.
+---
+
+There are other ways to run a virtual machine on a Mac. This page is about the decisions we made differently, what they cost, and where you can check them.
+
+## You can read the code
+
+The app is open source under the MIT License, at [osmates/osmates](https://github.com/osmates/osmates). That includes the features you pay for in Pro. The one part that isn't public is the package that signs the official app in to your account.
+
+Free isn't a trial. It has no time limit, needs no account, and you can use it at work, in a company of any size, on as many Macs as you like. It doesn't limit how many machines you run either, though Apple allows only two macOS machines at once. [Free, Pro, and Team](/docs/editions) has the full comparison.
+
+## Only public Apple APIs
+
+OSMates' own code, including the engine that runs Windows, calls only the interfaces Apple documents. It never turns off or works around System Integrity Protection, Gatekeeper, or macOS privacy permissions.
+
+We hold to this because private interfaces can change or disappear in any macOS update, and because you should be able to check a tool that you let agents operate. It has a price: some features arrive later than they would otherwise, and [some aren't there yet](/docs/not-yet). The rule and our reasons are in [ADR-0002](https://github.com/osmates/osmates/blob/main/docs/adr/0002-public-apis-only.md).
+
+There's one exception, in a library we include. DXMT draws Direct3D on your Mac's GPU, and it calls a few Metal functions that aren't in Apple's SDK. [ADR-0087](https://github.com/osmates/osmates/blob/main/docs/adr/0087-open-source-notices-and-sbom.md) names every one.
+
+## Agents work in machines, not on your Mac
+
+An AI agent connected to OSMates runs its commands with [`vm_exec`](/docs/mcp/vm_exec) and [`vm_run`](/docs/mcp/vm_run), and both run them inside a machine. None of the OSMates tools runs a program on your Mac.
+
+You stay in charge of what crosses over. An agent needs your permission before it first uses a machine, and each copy between your Mac and a machine asks you, unless you've allowed that folder. When an agent signs in to a machine, OSMates types the password from your Keychain, and [the agent never sees it](/docs/mcp/vm_sign_in). With Pro, a machine can use an API key while it [holds only a placeholder](/docs/credentials) for it.
+
+Be aware of what this doesn't cover. The agent's own app still runs on your Mac, with whatever access you give that app. If you want it off your Mac too, [run the agent in a machine](/docs/code).
+
+## Agents can read windows, not only look at them
+
+Working from screenshots means guessing where a button is. In Windows, macOS, and Linux desktops, OSMates can give an agent the window's actual [list of controls](/docs/mcp/screen_elements), which it reads through the system's accessibility interface. The agent can then [press a button or fill in a field](/docs/mcp/element_action) by name, without moving the pointer. Some apps describe their controls poorly, and for those there are still [screenshots and clicks](/docs/agent-tools).
+
+## Remote access without our servers
+
+You can use your machines from [another Mac](/docs/remote), or from [a phone or browser in your tailnet](/docs/tailnet). Both connect straight to your Mac, over your own network or VPN. We don't run a server in between, and you don't need an account with us. [ADR-0151](https://github.com/osmates/osmates/blob/main/docs/adr/0151-mac-pairing-and-remote-machine-control.md) describes how pairing works.
+
+## Before you decide
+
+Read [what doesn't work yet](/docs/not-yet) and the [known issues](/docs/known-issues). If the thing you need is on either list, it's better to know now. You can also ask in [Q&A](https://github.com/osmates/osmates/discussions/categories/q-a), where other people answer too.

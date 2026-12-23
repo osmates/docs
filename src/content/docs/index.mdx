@@ -1,0 +1,54 @@
+---
+title: OSMates documentation
+description: Pick what you want to do on your Mac, a desktop, an AI agent's machine, or tests, and start there.
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+import Screenshot from "../../components/Screenshot.astro";
+
+OSMates runs Windows, Linux, macOS, and FreeBSD on a Mac with Apple silicon. You can use a machine yourself in a window, or hand one to an AI agent and keep its work off your Mac.
+
+New here? [Set up OSMates and your first machine](/docs/quickstart) takes you from the download to a machine that runs.
+
+<Screenshot name="windows-running" alt="Windows 11 running in an OSMates window on a Mac, with File Explorer open" />
+
+## Use another desktop
+
+<CardGrid>
+  <LinkCard title="Windows on your Mac" description="From Microsoft's ISO to Windows apps in your Dock." href="/docs/tutorial-windows" />
+  <LinkCard title="A Linux desktop" description="Compare Ubuntu, Debian, Fedora, and Omarchy, then create one." href="/docs/linux-desktop" />
+  <LinkCard title="macOS in a machine" description="A second macOS that you can break and put back." href="/docs/macos" />
+  <LinkCard title="Bring a machine you have" description="Import it from another app, or from its disk." href="/docs/import-machine" />
+</CardGrid>
+
+## Give an AI agent a machine
+
+<CardGrid>
+  <LinkCard title="Connect an agent" description="Claude Code, Codex, and other MCP clients." href="/docs/agents" />
+  <LinkCard title="Run a coding agent in a machine" description="Work on a copy of your project and take back the changes you want." href="/docs/code" />
+  <LinkCard title="Decide what agents can do" description="Permissions, folders, and the questions they ask you." href="/docs/agent-access" />
+  <LinkCard title="Let an agent test an app" description="A tutorial: an agent works in Windows while you watch, and you undo it." href="/docs/tutorial-agent-desktop" />
+</CardGrid>
+
+## Test and build
+
+<CardGrid>
+  <LinkCard title="Run a command in a fresh machine" description="It's deleted when the command ends." href="/docs/run" />
+  <LinkCard title="Test on three systems" description="A tutorial with Windows, Linux, and macOS." href="/docs/tutorial-test" />
+  <LinkCard title="CI runners" description="GitHub and GitLab jobs, each in a clean machine." href="/docs/ci-runners" />
+  <LinkCard title="Use the command line" description="Everything the app does with machines, from Terminal." href="/docs/command-line" />
+</CardGrid>
+
+## Set it up for a team
+
+<CardGrid>
+  <LinkCard title="Manage OSMates with a profile" description="Set what people and agents can do on your organization's Macs." href="/docs/organization-policy" />
+  <LinkCard title="Share a template" description="Push a prepared machine to a registry, and pull it anywhere." href="/docs/registries" />
+</CardGrid>
+
+## Look something up
+
+- [How OSMates works](/docs/concepts) explains machines, engines, snapshots, and clones. The [glossary](/docs/glossary) has the short versions.
+- [What each system supports](/docs/engines) compares Windows, Linux, macOS, and FreeBSD machines.
+- The references list every [command](/docs/cli), every [MCP tool](/docs/mcp), and the [local API](/docs/api).
+- When something breaks, try [troubleshooting](/docs/troubleshooting) and the [known issues](/docs/known-issues), then [report it](/docs/report-a-problem).

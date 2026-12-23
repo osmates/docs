@@ -1,0 +1,63 @@
+---
+title: Use Windows apps in their own windows
+description: Hide the Windows desktop and use each Windows app like a Mac app, with its own windows and Dock icon.
+---
+
+If you use Windows for one or two programs, you may not want its whole desktop. With Apps Only, the desktop goes away and each program gets windows of its own on your Mac, next to your Mac apps, with an icon in the Dock.
+
+## Hide the desktop
+
+Sign in to Windows, then choose **View > Show Apps Only** in the machine's window, or press Control-Command-A.
+
+The machine's window disappears. Whatever was open in Windows is now on your Mac's screen, in the same place it had on the Windows desktop.
+
+To get the desktop back, choose **View > Show Desktop** in the menu bar of any of these apps, or press Control-Command-A again.
+
+If you switch often, you can put a button in the machine's toolbar. Choose **View > Customize Toolbar** and drag **Apps Only** to it. In Terminal:
+
+```sh
+osmates vm apps-only win on
+osmates vm apps-only win off
+```
+
+## Open a Windows app from your Mac
+
+Once you've used Apps Only, everything in the Windows Start menu is also an app on your Mac. Find it with Spotlight or in the Apps view. A small OSMates icon in the corner of its icon tells it from a Mac app.
+
+You don't have to start Windows first. Open the app, and OSMates starts the machine if it's off, hides the desktop, and opens the program. If nobody is signed in, you see the Windows sign-in screen first, and the app opens after you sign in.
+
+The apps are in `~/Applications/OSMates`, in a folder named after the machine. Drag the ones you use most to the Dock.
+
+### Keep them out of Applications
+
+If you don't want all of those in Spotlight, choose **Machine > Machine Settings**, click **Display**, and turn off **Add Apps to the Applications Folder**. In Terminal, that's `osmates vm set win --no-app-launchers`.
+
+Apps Only still works. The windows then belong to the machine's own Dock icon. To open another program, Control-click that icon and choose **Open App**.
+
+## Work in the windows
+
+The windows look like Windows, title bar included, so you move, resize, and close them the Windows way. Around them, your Mac works as usual. Command-Tab switches between apps, Command-` between an app's windows, and Command-M puts a window in the Dock. A maximized window fills the screen between the menu bar and the Dock.
+
+Command-Q quits the Windows program, which may ask you to save. Other shortcuts are translated as in the machine's window: Command-C is Ctrl+C, unless you [chose PC Style](/docs/keyboard#choose-what-command-does). The [clipboard](/docs/files#share-the-clipboard) works between Mac and Windows apps as well.
+
+Now and then the whole desktop comes back by itself, for the lock screen, the sign-in screen, or when a program asks for administrator rights. Once you've dealt with it, the apps return.
+
+## What to expect
+
+Apps Only uses one of your Mac's screens, the one the machine's window was on. You can't drag a Windows app to another.
+
+You won't see the taskbar or the notification area. A program that lives there and has no window is easier to use on the full desktop.
+
+A program that runs as administrator can be moved and resized only by its own title bar and edges. Window tiling and other Mac ways to place a window don't work on it.
+
+Control Panel shows up under File Explorer's icon, because to Windows it's a File Explorer window.
+
+One thing to stay alert to: Windows draws everything inside these windows, and a malicious program could draw something that looks like a Mac dialog. Before you type your Mac's password, look at the menu bar, which always has the name of the app you're in.
+
+## If it doesn't start
+
+OSMates tells you why. It needs the [guest agent](/docs/guest-agent) running and someone signed in to Windows. It also needs a screen with at least 1024 by 720 points between the menu bar and the Dock.
+
+## If typing only makes a beep
+
+Windows didn't switch to the app within a second, for example because the app is busy, so OSMates dropped the key and didn't send it to the wrong window. Click in the app's window and type again.

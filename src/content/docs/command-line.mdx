@@ -1,0 +1,159 @@
+---
+title: Use the command line
+description: Create machines, run programs in them, and use their screens from Terminal or a script.
+---
+
+The `osmates` command does with your machines what the app does, and it works on the same ones. A machine you create in Terminal shows up in the library, and one you made in the app is there for your scripts.
+
+This page covers what you'll use most. Every command and option is in the [command list](/docs/cli), and `--help` after any command prints its own.
+
+## Set up Terminal
+
+[Add the command line](/docs/install#add-the-command-line) in Settings, then open a new Terminal window and check that it answers:
+
+```sh
+osmates --version
+```
+
+If you're setting this up for an AI agent's shell, give the agent [`osmates agent`](/docs/agent-cli) instead. Plain `osmates` commands act as you, so none of the limits you put on agents apply to them.
+
+## Create and start a machine
+
+Without options, `vm create` makes a small Debian server:
+
+```sh
+osmates vm create dev
+osmates vm start dev
+```
+
+For another system, pick one from `osmates vm images` and add `--image`. That list also shows the CPUs, memory, and disk each one gets. Windows, macOS, and Linux desktops need a few more options, which [Create a machine](/docs/create-machine) covers. It also says how to [resume a creation](/docs/create-machine#if-creating-a-machine-stops) that stopped.
+
+A start opens the machine's window. In a script you usually don't want that, but you do want to know when the machine is ready for commands:
+
+```sh
+osmates vm start dev --no-window --wait agent
+```
+
+These show what you have:
+
+```sh
+osmates vm list
+osmates vm info dev
+```
+
+You can refer to a machine by its name, its host name, or its identifier. Put quotes around a name with spaces, such as `"Build Server"`.
+
+To shut a machine down, run `osmates vm stop dev`. To delete it with its disk and snapshots, run `osmates vm delete dev`. It doesn't ask first, and you can't undo it.
+
+## Run a program
+
+Put the program after `--`, so its options aren't taken for options of `osmates`:
+
+```sh
+osmates vm exec dev -- uname -a
+```
+
+You see the output as it comes, and Control-C stops the program. The guest agent runs it, so this needs no SSH key and works without a network. When you want a shell to work in, [`osmates ssh dev`](/docs/ssh) is more comfortable.
+
+No shell reads the command in the guest. For a pipe, a variable, or `&&`, start a shell yourself:
+
+```sh
+osmates vm exec dev -- sh -c 'ls /etc | wc -l'
+osmates vm exec win -- cmd.exe /c "dir C:\Users & ver"
+```
+
+Windows also needs `cmd.exe /c` in front of a `.bat` or `.cmd` file.
+
+`osmates` exits with the program's own status, so `if` and `&&` on your Mac work as if the program ran there. The [few exceptions](/docs/api#read-the-exit-status) have statuses of their own.
+
+### Run it as another account
+
+A program runs as the system unless you say otherwise: root in Linux and macOS, LocalSystem in Windows. That's convenient for installing things, and wrong for anything that should see your files and settings or put a window on the screen.
+
+In Linux and macOS, name the account:
+
+```sh
+osmates vm exec dev --user "$USER" -- sh -c 'echo $HOME'
+```
+
+`$USER` is right if you kept the user name OSMates suggested, which is the one you have on your Mac.
+
+To run the program as whoever is signed in at the screen, on their desktop, use `--desktop`. In Windows, that's the only way to run as a person:
+
+```sh
+osmates vm exec win --desktop -- notepad.exe
+```
+
+Somebody has to be signed in for this. If the machine is at its login screen, `osmates vm sign-in win` types the saved password. The window may open behind the one in front, and the command runs until you close the program.
+
+Windows for Arm picks the Arm code of a program that has both kinds. To run its x64 code, add `--arch x64`.
+
+### Leave a long program running
+
+With `--detach`, the program becomes a job. The command prints the job's identifier and returns:
+
+```sh
+osmates vm exec dev --detach -- make -C /srv
+```
+
+Put that identifier in place of `<job>` to see how it's doing:
+
+```sh
+osmates job output <job> --follow
+osmates job status <job> --wait
+```
+
+`osmates job list` finds an identifier you lost, and `osmates job cancel <job>` stops the program. A job stays in the list for an hour after it ends, so save output you want to keep.
+
+If you want the machine itself to be temporary, [run the command in a throwaway machine](/docs/run) instead.
+
+## See what a machine is doing
+
+```sh
+osmates vm events dev --follow
+osmates vm logs dev --source console
+osmates vm text dev
+```
+
+`vm events` prints changes as they happen: starts and stops, prompts, and whether the guest agent answers. `vm logs` prints the end of the console, which is where a Linux kernel panic leaves its message. If kernel messages are missing there, see [Linux console log has no kernel messages](/docs/known-issues#linux-console-log-has-no-kernel-messages). `vm text` reads the text on the screen and gives the position of each line.
+
+When a script has to wait for a screen to settle, `osmates vm wait dev --until stable` is better than a fixed `sleep`. It gives up after 30 seconds unless you set `--timeout`.
+
+## Click and type in a machine
+
+Take a screenshot, find the spot in it, and click:
+
+```sh
+osmates vm screenshot dev --output screen.png
+osmates vm click dev 250 150 --frame <frame>
+```
+
+Coordinates are pixels in that image, from its top-left corner. The screenshot command prints a frame identifier. Pass it as `<frame>`, and OSMates refuses the click if the display has changed size or the machine has restarted since. Without it, the click lands on whatever is there now. After a refusal, take a new screenshot.
+
+Typing goes to whatever has the keyboard in the guest:
+
+```sh
+osmates vm type dev "hello\n"
+osmates vm key dev ctrl+c
+```
+
+If the machine has [several displays](/docs/displays), add `--display 1` to the screenshot and the click for the second one. They count from 0.
+
+### Use a control by name
+
+Clicking at coordinates breaks when a window moves. In Windows, macOS, and Linux desktops you can often read the controls and act on one directly:
+
+```sh
+osmates vm elements dev --mode interactive
+osmates vm act dev <reference> set-value "hello"
+```
+
+Take `<reference>` from the first command's output, and use it soon: each read gives new ones. On macOS, you have to [allow this in the machine](/docs/macos#let-agents-read-the-controls) once. Some Linux controls [come without a position](/docs/known-issues#linux-controls-have-no-position), but you can still act on them this way.
+
+## If a command fails
+
+Read the end of the error first. It often lists commands that may fix the problem, and for a machine that failed, `osmates vm info dev` lists ways to recover it.
+
+One error looks temporary and isn't: if it names another copy of the app, trying again fails the same way. Run the command it gives. If it mentions an update that isn't finished, `osmates status` says what it's waiting for, and [Finish an update with machines running](/docs/update#finish-an-update-with-machines-running) says what to do.
+
+Before you build a larger script on `osmates`, read [JSON output, exit codes, and schemas](/docs/api). The text these commands print is for people and can change, while the JSON is meant to be parsed.

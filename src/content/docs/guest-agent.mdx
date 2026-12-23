@@ -1,5 +1,149 @@
 ---
-title: "Install and allow the guest agent"
+title: Install and allow the guest agent
+description: Install the guest agent when a machine doesn't have it, and let it through Smart App Control, Defender, or your organization's policy.
 ---
 
-PLACEHOLDER
+The guest agent is a small program inside a machine that does what OSMates can't do from outside: run commands, copy files, share folders and the clipboard, forward ports, and read the controls on the screen. Without it, a machine still starts, and you can use it in its window.
+
+Normally you don't deal with it. OSMates installs it when it sets up Windows, Linux, or macOS for you, and brings it up to date when the machine starts. You're here for one of two reasons: a machine you installed or imported doesn't have it, or something in Windows is blocking it.
+
+## Install it
+
+OSMates tells you when the agent is missing. Once a running machine has gone three minutes without an answer from it, the machine's overview in the library shows **Guest Agent Not Installed** with what to do. `osmates vm info dev` says the same.
+
+### Install it in Linux
+
+This is for a system you [installed from an ISO](/docs/linux-iso), a disk image without cloud-init, or an imported machine.
+
+1. Select the machine in the library, and copy the command it shows.
+2. Open a terminal in the machine, and run the command as root.
+
+For a machine from an ISO or an import, the command looks like this. It mounts a disc that OSMates attaches to the machine, and runs the installer on it:
+
+```sh
+d=$(findfs LABEL=OSMATES) && mount -t iso9660 -o ro "$d" /mnt && sh /mnt/osmates-install; umount /mnt
+```
+
+Use the one that OSMates shows you, since the disc has another label in a machine made from a disk image. The system needs systemd or OpenRC to start the agent.
+
+On a system from an ISO or an import, the installer leaves your accounts and SSH keys alone.
+
+### Install it in macOS
+
+If OSMates didn't create the account for you, open `/Volumes/My Shared Files` in the machine and install `OSMates Agent.pkg`. [Set up macOS yourself](/docs/macos#set-up-macos-yourself) covers macOS 12, where that folder isn't available. For an AI agent to read controls in macOS, you also [give the guest agent a permission](/docs/macos#let-agents-read-the-controls).
+
+### Install it in Windows
+
+Windows Setup installs it for you, so only an imported machine can be without it. Sign in, open the **OSMATES** drive, and run **Install OSMates**. If Windows refuses to run it, read on.
+
+FreeBSD has no guest agent. See [what works without one](/docs/freebsd#what-works-without-a-guest-agent).
+
+## Why Windows may block it
+
+The Windows guest agent isn't signed. Smart App Control, Defender, or a policy from your organization can object to that, and each has its own remedy below.
+
+You'll need to know what to look for. The agent is the service `OSMatesAgent`, and its program is `C:\Program Files\OSMates\osmates-agent.exe`. Windows reports the signature as `NotSigned`. To see its version, open **Properties** for that file and click **Details**, where **Product version** is the OSMates release it came from. Or in PowerShell:
+
+```powershell
+(Get-Item 'C:\Program Files\OSMates\osmates-agent.exe').VersionInfo |
+    Format-List ProductName, ProductVersion, FileVersion, OriginalFilename
+Get-AuthenticodeSignature 'C:\Program Files\OSMates\osmates-agent.exe'
+```
+
+The file changes with every OSMates release, and so does its hash. A rule that allows it by hash stops working at the next update, so allow the folder instead.
+
+When the agent is blocked, commands, file copies, control reading, and the agent's own updates stop in that machine. Windows itself, its display, and the power button keep working.
+
+## Check Smart App Control
+
+In Windows, open **Windows Security**, then choose **App & browser control > Smart App Control settings**.
+
+| State | What it means for the guest agent |
+|---|---|
+| Evaluation | Nothing is blocked. Windows can switch to On or Off by itself later. |
+| On | The guest agent can be blocked. |
+| Off | Smart App Control doesn't block it. Other policies and antivirus software still can. |
+
+In a terminal opened as administrator, `citool.exe -lp` lists it as a policy: `VerifiedAndReputableDesktopEvaluation` is Evaluation, and `VerifiedAndReputableDesktop` is On. Microsoft describes how it decides in its [Smart App Control overview](https://learn.microsoft.com/en-us/windows/apps/develop/smart-app-control/overview).
+
+### Turn Smart App Control off
+
+Smart App Control can't make an exception for one app, so if it blocks the guest agent, the only remedy is to turn it off for the whole machine. OSMates never does that for you.
+
+:::caution
+Whether you can turn it on again depends on your version of Windows, as Microsoft's [Smart App Control FAQ](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions) explains.
+:::
+
+In **Smart App Control settings**, choose **Off**.
+
+## If Defender reports the guest agent
+
+Defender scans the agent when it's written to disk and each time it starts. If it finds something, `Get-MpThreatDetection` in PowerShell shows what. Send the file to [Microsoft Security Intelligence](https://www.microsoft.com/wdsi/filesubmission) as a false positive.
+
+### Add a Defender exclusion
+
+If you can't wait for that, exclude the folder. Defender then stops scanning everything in it, which lowers the machine's protection, though only administrators can write there. OSMates never adds an exclusion itself.
+
+In PowerShell, opened as administrator:
+
+```powershell
+Add-MpPreference -ExclusionPath 'C:\Program Files\OSMates'
+```
+
+Or choose **Windows Security > Virus & threat protection > Manage settings > Exclusions**.
+
+An exclusion applies to Defender only. It does nothing about Smart App Control or App Control for Business.
+
+## Allow it in a domain or with Intune
+
+If you manage Windows machines for others, set this up centrally before you hand them out. Which parts you need depends on what your policies already enforce.
+
+### Turn off Smart App Control on managed machines
+
+Set the DWORD `VerifiedAndReputablePolicyState` to `0` under `HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy`, then run `CiTool.exe -r`. Microsoft documents this in its [Application Control guidance](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol).
+
+### Add an App Control for Business rule
+
+An App Control policy that's enforced needs a rule for the folder, which also covers the copies the agent makes while it updates itself. To add the rule to a policy you have:
+
+```powershell
+$rule = New-CIPolicyRule -FilePathRule '%OSDRIVE%\Program Files\OSMates\*'
+Merge-CIPolicy -PolicyPaths .\policy.xml -OutputFilePath .\policy.xml -Rules $rule
+```
+
+To leave that policy alone and add a supplemental one, use the same `$rule`. The base policy needs rule option 17, which allows supplemental policies:
+
+```powershell
+New-CIPolicy -MultiplePolicyFormat -Rules $rule -FilePath .\osmates.xml
+Set-CIPolicyIdInfo -FilePath .\osmates.xml -SupplementsBasePolicyID '<base policy ID>'
+```
+
+Microsoft explains [file-path rules](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create#more-information-about-filepath-rules) and [multiple policies](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/deploy-multiple-appcontrol-policies).
+
+### Deploy the policy
+
+In Intune, open **Endpoint security > App Control for Business** and create a policy. Under **Configuration settings**, choose **Enter xml data** and upload the XML.
+
+Group Policy takes only the single-policy format, so a supplemental policy won't work there. Merge the rule into your policy instead, and follow Microsoft's [deployment guide](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/deployment/deploy-appcontrol-policies-using-group-policy).
+
+### Configure a Defender exclusion centrally
+
+Exclude `C:\Program Files\OSMates` in the tool you manage Defender with:
+
+| Tool | Setting |
+|---|---|
+| Intune | **Endpoint security > Antivirus**, a Microsoft Defender Antivirus exclusions profile, **Excluded paths** |
+| Group Policy | **Computer Configuration > Administrative templates > Windows components > Microsoft Defender Antivirus > Exclusions > Path Exclusions**, with the path as the value name and `0` as the value |
+
+See Microsoft's [Configure custom exclusions](https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-exclusions-configure) for the details.
+
+## Remove it from Windows
+
+If your policy doesn't allow the agent at all, you can take it out and use the machine through its window. In a terminal opened as administrator, stop and delete the service:
+
+```powershell
+sc.exe stop OSMatesAgent
+sc.exe delete OSMatesAgent
+```
+
+Then delete `C:\Program Files\OSMates`.

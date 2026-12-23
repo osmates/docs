@@ -1,0 +1,62 @@
+---
+title: Clone a machine
+description: Make a copy with its own name and identity, and choose what a Windows copy does with its TPM.
+---
+
+Clone a machine when you want a second one that starts out the same, or a copy you can break. The two go separate ways from there: nothing you do in the clone reaches the machine it came from.
+
+Cloning is in Terminal. If you'd rather stay in the app, or you want to make the same machine again and again, [make a template](/docs/templates) instead.
+
+```sh
+osmates vm clone dev scratch
+```
+
+`dev` can stay on. It pauses for a moment while its disk is copied, then carries on. The clone takes almost no space at first, because it shares its source's blocks and only stores what it changes. You do need 6 GiB free on the drive to make one.
+
+To clone an earlier state, name a [snapshot](/docs/snapshots). For a copy that deletes itself when it stops, add `--ephemeral`:
+
+```sh
+osmates vm clone dev scratch --snapshot clean
+osmates vm clone dev scratch --ephemeral
+```
+
+## What a clone keeps
+
+A clone has to live beside its source on the same network, so it gets a name, host name, MAC address, and identity of its own. The host name comes from the clone's name, unless you give another with `--host-name`. A Linux clone doesn't run its source's cloud-init user-data a second time.
+
+It keeps the shared folders, the clipboard setting, and the [network access](/docs/egress), so a clone you make to try something risky can still change files on your Mac. To cut that off from the start, use a preset:
+
+```sh
+osmates vm clone dev scratch --preset agent-sandbox
+```
+
+[Run agents and MCP servers in a sandbox](/docs/agent-sandbox) says what the preset turns off. You can also set the parts one by one with `--clipboard`, `--egress`, and `--allow`.
+
+A clone doesn't keep forwarded ports, since two machines can't listen on the same one. Start at Login, Restart When Not Responding, the camera, the microphone, and the security key are off as well. [Credentials](/docs/credentials#grant-a-credential-to-a-machine) don't come along unless you granted them to clones too.
+
+## Clone a Windows machine
+
+Windows keeps secrets in the machine's TPM, and OSMates can't tell whether you want the clone to have them. So it asks, and `--tpm` has no default:
+
+```sh
+osmates vm clone win win-test --tpm copy
+```
+
+- **`copy`** gives the clone everything the source's TPM holds. Windows starts as it did before, but you now have two machines with the same secrets. That's fine for a test copy you keep to yourself. We haven't measured whether Windows Hello still signs in there.
+- **`replace`** gives the clone a new TPM at its first start. Choose it for a machine that someone else will use. If BitLocker is on, it asks for its recovery key, so have it ready. Windows Hello, passkeys, and work or school accounts have to be set up again.
+
+You don't need `--tpm` to clone a template, because [templates have no TPM](/docs/templates#windows-templates). An AI agent's `vm_clone` takes `tpm` with the same two values.
+
+The clone also needs [its own Windows license](/docs/windows#activate-windows).
+
+If the source is running and its disk is badly fragmented, OSMates refuses the clone, because copying the disk could hold Windows up longer than it tolerates. Shut it down and [compact the disk](/docs/storage#compact-a-fragmented-disk), or add `--force` if you'd rather take the risk.
+
+## Clone macOS and roaming machines
+
+A macOS clone is a new Mac as far as Apple is concerned, and may ask you to [sign in to iCloud again](/docs/macos#use-icloud). With `--keep-identifier` it stays the same Mac as its source, and then only one of the two can run at a time.
+
+A clone of a [roaming machine](/docs/roaming) doesn't roam. Make it on the Mac that has the machine. A parked copy can't be cloned until you move the machine there.
+
+## Run one command in a temporary clone
+
+For a single command, you don't have to clone and clean up yourself. `osmates run` clones the machine, runs the command, and deletes the clone. See [Run a command in a throwaway machine](/docs/run).

@@ -1,5 +1,82 @@
 ---
-title: "Glossary"
+title: Glossary
+description: Short definitions of the words OSMates and these pages use, with a link to where each one is explained.
 ---
 
-PLACEHOLDER
+You don't have to learn these. Look one up when a page or a message uses it and it isn't clear.
+
+## Machines
+
+**Machine.** A virtual computer that runs on your Mac, with its own disk, memory, and network address.
+
+**Guest.** The operating system inside a machine.
+
+**Guest agent.** A small program in the guest that runs commands, copies files, and shares the clipboard for OSMates. It isn't an AI agent. [Install the guest agent](/docs/guest-agent)
+
+**Host name.** The name a machine has on the network. It comes from the machine's name, without spaces. [Change the host name](/docs/settings#change-the-host-name)
+
+**Library.** The main window of the app, with all your machines and templates.
+
+**Background service.** The part of OSMates that keeps your machines running when the app is closed. [What runs on your Mac](/docs/concepts#what-runs-on-your-mac)
+
+**Engine.** The part that does the virtualizing. The **OSMates engine** is ours, and **Apple Virtualization** is the one in macOS. [Which engine a system uses](/docs/engines#which-engine-a-system-uses)
+
+**Apps Only.** A view that hides the Windows desktop and shows each Windows app in a window among your Mac's. [Use Windows apps beside your Mac apps](/docs/apps-only)
+
+**Restore image.** The file macOS is installed from, also called an IPSW.
+
+**User-data.** Instructions a Linux machine follows at its first start, such as which packages to install. [Run your own user-data](/docs/cloud-init#run-your-own-user-data)
+
+## Copies
+
+**Snapshot.** A saved state of a machine that you can revert to. [Snapshots](/docs/snapshots)
+
+**Clone.** A new machine that starts as a copy of another one. [Clone a machine](/docs/clone)
+
+**Template.** A machine that's locked and never starts. You make new machines from it. [Templates](/docs/templates)
+
+**Template for agents.** A small Debian without a desktop that OSMates makes when you or an agent ask for a clone and don't say of what. [The template for agents](/docs/templates#the-template-for-agents)
+
+**Temporary machine.** A clone that's deleted when it stops. In Terminal it's `--ephemeral`. [Run a command in a throwaway machine](/docs/run)
+
+**Sandbox.** A temporary machine for work you don't trust, with no shared folders and a limited network. [Run agents in a sandbox](/docs/agent-sandbox)
+
+**Workspace.** A copy of a Git repository in a machine. The changes come back to you as a patch. [Work on a copy of a repository](/docs/code#work-on-a-copy-of-a-repository)
+
+## AI agents
+
+**AI agent.** A program such as Claude Code or Codex that uses a machine for you, usually over MCP. [Connect an AI agent](/docs/agents)
+
+**MCP.** The Model Context Protocol, the standard most agents use to call tools such as the ones OSMates offers.
+
+**Profile.** Which of OSMates' tools an agent gets to see. [Pick a profile](/docs/agents#pick-a-profile)
+
+**Permission.** What you've allowed an agent to do with a machine, and for how long. On the command line, each kind of access is a **scope**. [Control what an agent can do](/docs/agent-access)
+
+**Session.** One stretch of an agent's work, from when it connects until it's done or you end it. [How sessions work](/docs/agent-cli#how-sessions-work)
+
+**Take control.** What you do to use a machine while an agent has it. The agent waits until you give it back. [Take control](/docs/agent-control#take-control)
+
+**Frame.** One screenshot, with an identifier. A click that names its frame is refused if the display has changed size since.
+
+**Credential.** An API token that stays in your Mac's Keychain. The machine has only a **placeholder**, which OSMates replaces on the way out. [Credentials](/docs/credentials)
+
+**Trajectory.** The record of one attempt by an agent at a task: its actions, the screen, and whether it worked. [Collect agent trajectories](/docs/trajectories)
+
+## Testing
+
+**Matrix.** One script, run in a clone of each of several machines, with one report. [Run tests on several systems](/docs/matrix)
+
+**Runner pool.** A set of clones that wait for GitHub Actions jobs. Each place in the pool is a **slot**. [CI runners](/docs/ci-runners)
+
+## Roaming
+
+**Roaming.** Moving a machine between your Macs. It runs on one of them at a time. [Roaming](/docs/roaming)
+
+**Store.** The storage bucket you own where a roaming machine waits, encrypted. [Set up a store](/docs/roaming-store)
+
+**Checkpoint.** The state of a roaming machine as it was last sent to the store.
+
+**Park.** Send a machine's last checkpoint and let go of it, so another Mac can take it. [Park it when you leave](/docs/roaming#park-it-when-you-leave)
+
+**Pointer.** The object in the store that says which Mac has a machine. You only meet it if [something goes wrong](/docs/roaming-status).

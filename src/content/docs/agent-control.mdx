@@ -1,0 +1,63 @@
+---
+title: Take over from an agent or undo its changes
+description: Pause an agent and use the machine yourself, end its session, or put the disk back as it was.
+---
+
+import Screenshot from "../../components/Screenshot.astro";
+
+You can step in at any moment while an AI agent works in a machine. While it does, you see its pointer in the machine's window, a purple arrow with its name.
+
+## Take control
+
+Click, scroll, or type in the machine's window. The agent's input stops, any keys it held down are released, and you have the machine.
+
+That first click or key press only takes control. It doesn't reach the machine, so you can't press a button by accident. If you just want the window in front and the agent to carry on, click the window's title bar instead.
+
+If the window is closed, choose **Machine > Take Control**. You'll also find it in the menu bar, and in the Agent section of the machine's Overview.
+
+While you have control, the agent can still take screenshots and read files, and programs it already started keep running. If you're about to type something it shouldn't see, end its session first.
+
+## Give it back
+
+The agent stays paused until you choose **Machine > Resume Agent**. It won't pick up again by itself, however long you wait.
+
+An agent that starts work within 30 seconds of your own typing or clicking in that machine starts out paused too. Resume it when you're done.
+
+## End its session
+
+**Machine > End Agent Session** stops the agent and withdraws its access. After that, every agent has to ask you again before it uses this machine, also those you had allowed.
+
+The same three actions in Terminal:
+
+```sh
+osmates vm control dev --pause
+osmates vm control dev --resume
+osmates vm control dev --end
+```
+
+## Undo an agent's changes
+
+Before the first change an agent session makes to a machine, OSMates takes a snapshot of the disk. If the work went wrong, you can go back to it:
+
+1. Choose **Machine > Undo Agent Session**.
+2. Click **Undo Session**.
+
+Or run `osmates vm undo-session dev`.
+
+This returns the whole disk, so changes you made yourself since the session began are lost too. A running machine is turned off without a shutdown, then starts again. The agent's session ends.
+
+Only the machine's disk goes back. Files the agent changed in a shared folder, files it copied to your Mac, and anything it sent over the network stay as they are.
+
+If you notice the damage days later, look in **View > Snapshots**. Each agent session has a snapshot named for the agent and the time, and the machine keeps the newest three. You can [revert](/docs/snapshots#take-and-revert-snapshots) to any of them.
+
+<Screenshot name="snapshots" alt="The Snapshots view of a Windows machine. The snapshot named Before Claude Code, with its date and time, is selected and shows a Revert button." />
+
+The snapshot needs 6 GiB free on your Mac. With less, OSMates refuses the agent's change, because you couldn't undo it.
+
+If another agent session starts while you're confirming, nothing is undone yet. OSMates asks again and names the newer snapshot. In Terminal, run the command again.
+
+## If an agent can't take control
+
+One agent drives a machine at a time. If another one has it, end that session, or wait: a session lets go of the machine 30 minutes after its last call.
+
+On Apple Virtualization, an agent also can't drive a macOS machine or Linux desktop that hears your [microphone](/docs/camera). Otherwise it could listen in on your room. Turn the microphone off in the machine's settings, then restart the machine. On the OSMates engine you don't need to, because the machine hears silence while an agent drives.

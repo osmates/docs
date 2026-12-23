@@ -1,5 +1,59 @@
 ---
-title: "What OSMates sends, and how to turn it off"
+title: What OSMates sends, and how to turn it off
+description: Every connection the app makes on its own or for you, what's in it, and the switch that stops it.
 ---
 
-PLACEHOLDER
+If you never sign in and never turn on reports, OSMates goes online for two things: to look for updates, and to download a system you asked for. It never sends us the names of your machines, your files, or anything from inside a guest, whatever you turn on.
+
+This page covers what the app sends to us and what it does by itself. Some features also connect to places you choose, such as [a registry](/docs/registries), [a store for roaming](/docs/roaming-store), or [another Mac](/docs/remote). What your machines do online is up to the systems in them, and you can [limit what they reach](/docs/egress). The [privacy policy](https://osmates.com/privacy) covers our website and purchases too.
+
+## Update checks
+
+Once a day, OSMates asks downloads.osmates.com whether there's a new version. That address is hosted by Cloudflare and sends the app on to GitHub, where the releases are. Both see your IP address and the version you have, and nothing about your Mac.
+
+To stop it, choose **OSMates > Settings**, click **Updates**, and turn off **Check for updates automatically**. A copy you built from source never checks.
+
+## Downloads
+
+When you create a machine from a system OSMates lists, it downloads it from the people who make it: Debian, Ubuntu, Fedora, CentOS, openSUSE, Omarchy, FreeBSD, or Apple for macOS. The first Windows machine also needs firmware, which comes from Debian's servers. Each of them sees your IP address, as with any download.
+
+To avoid this, create machines from [files you already have](/docs/requirements#get-an-installation-file).
+
+## Crash reports and usage statistics
+
+Both are off until you turn them on, either in the welcome window or later: choose **OSMates > Settings**, click **Privacy**, and use **Send crash reports** and **Send usage statistics**. We'd be glad if you did, because they show us which problems to fix first and which Macs and systems to test.
+
+- A crash report says which OSMates program crashed, where in the code, what kind of crash it was, and how long the program had been running. If the app stopped responding instead, it says where and for how long.
+- A usage report covers the day before: how much memory your Mac has, how many machines you have of each system, which of the Linux systems OSMates offers they came from, and how many starts, failed starts, and crashes there were.
+
+Each one also has the OSMates and macOS versions, your Mac's model, the date, whether it's a beta, and a random ID for that report. There's nothing in it that says who you are: no names of people, machines, or files, and no IP address.
+
+You don't have to take our word for it. **Show Reports**, in the same place, shows what's waiting and what was sent, exactly as it goes.
+
+Reports go to osmates.com once a day. We keep crash reports for 180 days and usage reports for 400. To have one deleted sooner, send its ID to [privacy@tablepro.app](mailto:privacy@tablepro.app).
+
+A switch only covers what happens after you turn it on. Turning it off deletes whatever hasn't been sent. An organization can keep both off with [`AllowsReports`](/docs/organization-policy#keys).
+
+## When you sign in
+
+Free needs no account. If you [sign in](/docs/account) to use Pro or Team, the app sends your TablePro Account:
+
+- When you sign in, the name of your Mac and the versions of OSMates and macOS.
+- After that, and again when one of them changes, the same details with a machine ID. OSMates works the ID out from your Mac's hardware UUID, but the UUID itself never leaves the Mac.
+- Once a day, the token that keeps you signed in and the two versions, to check your plan. A key made on your Mac signs these requests, and its private half stays there.
+
+As with any connection, the account sees your IP address. It learns nothing about your machines or how you use them.
+
+To stop it, [sign out](/docs/account#sign-out). A Mac with an [activation file](/docs/account#activate-a-mac-without-internet) has your plan without contacting the account at all. [TablePro's privacy policy](https://tablepro.app/privacy#osmates) says what the account keeps, and for how long.
+
+## Reports to your team
+
+If your organization uses OSMates Team, it can ask its Macs to report once a day. This takes several steps, so it can't happen without your organization and you both being involved: a profile on the Mac names the team, you sign in with your seat, and an admin approves the Mac.
+
+The report has the Mac's model, macOS version, memory, and free space, the settings your organization manages, and for each machine its system, resources, network access, and where it came from. It never has the name of a machine or of your Mac, a file path, or anything from inside a guest. [See your team's Macs](/docs/team-macs#what-a-report-holds) lists what a report holds, and [this page](https://osmates.com/privacy/macs) every field.
+
+To read your own, open the **Account** settings and click **Show Report**, or run `osmates account report`. Signing out stops the reports.
+
+## Diagnostics
+
+A [diagnostics archive](/docs/report-a-problem#collect-diagnostics) is a file on your Mac. OSMates never sends one. It goes somewhere only if you send it.

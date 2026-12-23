@@ -1,5 +1,116 @@
 ---
 title: "Tutorial: Windows on your Mac, from ISO to daily use"
+description: Install Windows 11, share a folder with it, put its apps in your Dock, and take a snapshot to come back to.
 ---
 
-PLACEHOLDER
+import { CardGrid, LinkCard, Steps } from "@astrojs/starlight/components";
+import Screenshot from "../../components/Screenshot.astro";
+
+In this tutorial you install Windows 11 and set it up the way you'd use it every day: with a folder from your Mac inside it, its apps next to your Mac apps, and a snapshot to return to when something goes wrong.
+
+Apart from two waits, it's about clicking through a few windows. The first wait is the download of Windows from Microsoft. The second is Windows Setup, which takes about 20 minutes and doesn't need you.
+
+You need OSMates [installed](/docs/install) on a Mac with Apple silicon. You also need a Windows license to keep using Windows, though you can enter its key later.
+
+## Get Windows from Microsoft
+
+Open Microsoft's [Windows 11 for Arm](https://www.microsoft.com/software-download/windows11arm64) page and download the multi-edition ISO in your language. It has to be this one. The more common x64 ISO is for Intel and AMD PCs, and won't run on your Mac.
+
+The file is several gigabytes, so start it and carry on when it's done.
+
+## Create the machine
+
+<Steps>
+
+1. In OSMates, choose **File > New Machine** and select **Windows 11**.
+
+2. Drag the ISO from your Downloads folder to **Installation File**. OSMates reads it and shows the Windows version and editions it found.
+
+3. Keep **Windows 11** as the name. Enter a password twice. This is for your new Windows account, and you'll type it when Windows locks.
+
+4. Click **Create**.
+
+</Steps>
+
+<Screenshot name="new-machine-windows" alt="New Machine with Windows 11 selected, the ISO chosen, and the name, user name, and password filled in" />
+
+You get Windows 11 Pro with 4 CPUs, 8 GB of memory, and a disk that takes up space on your Mac only as Windows fills it. That suits most people. If you have a key for Windows Home, stop before you click **Create**: Home needs [the key now](/docs/windows#choose-the-edition-and-language).
+
+Windows Setup now runs by itself. You can watch it, or leave it and do something else.
+
+When it's done, Windows starts and signs in to your account. You're looking at the desktop, in a window on your Mac.
+
+<Screenshot name="windows-running" alt="The Windows 11 desktop in an OSMates window, with File Explorer open" />
+
+Click in the window and try it. The sound works, the pointer moves in and out freely, and if you copy text on your Mac, you can paste it in Windows. When you resize the window, the desktop takes the new size.
+
+## Share a folder
+
+For a file or two, drag them from Finder to the Windows desktop. For things you work on in both places, share the folder. Make one called `Windows` in your Documents folder, and put any file in it.
+
+<Steps>
+
+1. In the machine's window, choose **Machine > Machine Settings**, then click **Sharing**.
+
+2. Click **+** and choose the `Windows` folder. If macOS asks whether OSMatesWorker can use your Documents folder, allow it. That's the part of OSMates that runs the machine.
+
+3. In Windows, open File Explorer and select **This PC**. There's a drive named **osmates**, usually Z:. Your folder is in it.
+
+</Steps>
+
+Open the file from there, change it, and save. It's changed on your Mac too, because there's only one copy. That also means Windows programs can change and delete what's in this folder, which is why we made a new one and didn't share all of Documents.
+
+## Install a program
+
+Open Edge in Windows and install something you'd use. Any Windows program is worth a try, not only those made for Arm. Windows runs x64 programs by itself.
+
+You'll want one for the next step. If nothing comes to mind, use Notepad, which is already there.
+
+## Put Windows apps in your Dock
+
+You don't have to look at two desktops. Open Notepad or the program you installed, then choose **View > Show Apps Only** in the menu bar.
+
+The Windows desktop disappears, and the program's window stays, among your Mac windows. It has its own icon in the Dock, and Command-Tab finds it.
+
+The apps in the Windows Start menu are now on your Mac as well. Press Command-Space, type the name of the program, and press Return. If you use it often, open the `Applications/OSMates` folder in your home folder and drag it from there to the Dock. A click on it starts Windows first if it isn't running.
+
+To get the desktop back, choose **View > Show Desktop**.
+
+## Take a snapshot
+
+Everything works now, so this is the moment to save it. A snapshot is the state of the machine at one point in time. If an installer or an update breaks Windows later, you go back to it.
+
+<Steps>
+
+1. Choose **Machine > Take Snapshot**.
+
+2. Name it `Fresh Windows` and turn off **Include memory**. The disk is all you need to return to, and it's quicker.
+
+3. Click **Take Snapshot**, then open the library, select the machine, and choose **View > Snapshots**. It's in the list.
+
+</Steps>
+
+<Screenshot name="snapshots" alt="The Snapshots view of a Windows 11 machine, with three snapshots and a Revert button on the selected one" />
+
+Now see for yourself that it works. Delete something from the Windows desktop, or uninstall your program. Then select `Fresh Windows`, click **Revert**, and confirm. When Windows has started again, it's as it was.
+
+Reverting takes back everything on the Windows disk since the snapshot, including documents. OSMates saves the state you had just before, so you can change your mind. Files in the shared folder are on your Mac, so they stay as they are. That's one more reason to keep your work there.
+
+## Stop for the day
+
+When you quit the machine with Command-Q, it asks whether to **Suspend** or **Shut Down**. Suspend is the one for every day: Windows comes back with your programs open, as when you open the lid of a laptop. Shut down when Windows wants to finish installing its updates.
+
+If you quit OSMates itself, Windows keeps running in the background.
+
+## Activate Windows
+
+Before you settle in, enter your license key in Windows, under **Settings > System > Activation**. If you think you'll want more memory or CPUs, [change them](/docs/settings) first, because Windows can see that as new hardware and ask you to activate again.
+
+## Where to go from here
+
+<CardGrid>
+  <LinkCard title="Work with Windows apps" description="More about app windows, the Dock, and shortcuts." href="/docs/apps-only" />
+  <LinkCard title="3D and games" description="What runs on your Mac's GPU, and what to do when something doesn't." href="/docs/windows-graphics" />
+  <LinkCard title="Save the recovery key" description="It lets another Mac start this machine, for example from a backup." href="/docs/recovery-key" />
+  <LinkCard title="Keep Windows healthy" description="Update Windows, its drivers, and repair a start that fails." href="/docs/windows-maintain" />
+</CardGrid>

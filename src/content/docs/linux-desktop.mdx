@@ -1,0 +1,81 @@
+---
+title: Create a Linux desktop
+description: Compare the ready-made Linux desktops, create one that draws on your Mac's GPU, and see how signing in and locking work.
+---
+
+import { TabItem, Tabs } from "@astrojs/starlight/components";
+
+OSMates sets up four Linux desktops for you. You give it a name and a password, and you get a desktop that's signed in and draws on your Mac's GPU.
+
+## Choose a desktop
+
+| | Desktop | Download |
+|---|---|---|
+| **Ubuntu** 26.04 LTS | GNOME, with Firefox | 928 MB, then 1.7 GB of packages |
+| **Debian** 13 | Xfce, with Firefox ESR | 303 MB, then 331 MB of packages |
+| **Fedora** Workstation 44 | GNOME | 1.2 GB, then packages from Fedora's mirrors |
+| **Omarchy** | Hyprland on Arch Linux | 6.1 GB |
+
+Ubuntu is the default, and the one to take if you have no preference. Debian is the light one: it's ready in about 10 minutes against Ubuntu's 20, and starts with 4 GiB of memory instead of 8. Omarchy is different enough to have [its own page](/docs/omarchy).
+
+Fedora's time depends on the mirror it gets, and OSMates gives it up to an hour. Ubuntu's packages include Firefox as a snap from the Snap Store.
+
+Each download is checked against its vendor's checksum and kept, so a second machine from the same image doesn't download it again. Packages do come again. If you want two desktops set up alike, [clone](/docs/clone) the first one instead.
+
+For a desktop that isn't here, such as KDE Plasma, start from a server [with a display](/docs/linux#add-a-display) and install it with [your own user-data](/docs/cloud-init), or [use the distribution's ISO](/docs/linux-iso).
+
+## Create it
+
+<Tabs>
+<TabItem label="In the app">
+
+1. Choose **File > New Machine**. Ubuntu's desktop is already selected. For Debian or Fedora, select it and set **Edition** to **Desktop**.
+2. Enter a **Name**, then a **Password** and **Verify**. User Name starts at your Mac's user name.
+3. Click **Create**.
+
+</TabItem>
+<TabItem label="In Terminal">
+
+Put the password in `$PASSWORD` first, then pipe it in:
+
+```sh
+printf '%s\n' "$PASSWORD" | osmates vm create dev --image ubuntu-26.04-desktop --password-stdin --start
+```
+
+The other images are `debian-13-desktop`, `fedora-44-workstation-iso`, and `omarchy`.
+
+</TabItem>
+</Tabs>
+
+The machine downloads and installs in the background, then opens its window on a signed-in desktop. Ubuntu's Software Updater may offer updates right away, since the image is older than they are.
+
+## Choose the engine
+
+Leave the engine alone unless you need Rosetta or Secure Boot.
+
+Desktops run on the OSMates engine because it gives them the same features on macOS 26 and macOS 27: 3D on your Mac's GPU, up to 4 [displays](/docs/displays), and your Mac's [camera](/docs/camera). It doesn't have Rosetta, which runs x86_64 programs, or Secure Boot.
+
+Apple Virtualization has both, though [Secure Boot](/docs/linux-use#use-secure-boot) also needs macOS 27. What you give up depends on your Mac:
+
+- On macOS 27, the desktop still draws on the GPU.
+- On macOS 26, it draws in software and on one display, so you choose between Rosetta and 3D.
+
+To use it, click **Customize** before you create the machine and set **Engine** to **Apple Virtualization**, or add `--engine virtualization` in Terminal. A machine can't change engines afterwards. If you picked the wrong one, create a new desktop and move your files over in a [shared folder](/docs/files#share-a-folder-of-your-mac).
+
+## Sign in
+
+The desktop signs in to your account by itself at every start, so an AI agent finds it ready to use. You need the password for three things: unlocking the screen, answering an administrator prompt, and signing in on the login screen or a text console.
+
+`sudo` doesn't ask for it, and SSH doesn't take it. [`osmates ssh dev`](/docs/ssh) uses keys.
+
+OSMates sends the guest a hash of the password and doesn't keep the password, so it can't tell you what it was. As long as you can open a shell, you can set a new one with `sudo passwd "$USER"`.
+
+If you log out of Debian, you get the login screen, and your password signs you in again.
+
+## Lock the screen
+
+The desktop never locks or sleeps by itself, so it stays usable for an agent. Lock it yourself with Super+L in Ubuntu and Fedora, or Ctrl+Alt+L in Debian. Your password unlocks it.
+
+## Make it look right
+
+Ubuntu and Fedora follow Retina. Debian's Xfce doesn't, so it starts with Retina off. [3D and Retina in Linux](/docs/linux-graphics) explains how to change that, and what to expect from OpenGL and Vulkan.

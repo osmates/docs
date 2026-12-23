@@ -1,0 +1,144 @@
+---
+title: Move a machine between your Macs
+description: Leave a Windows or Linux machine on one Mac and carry on with it on another.
+---
+
+import RoamingMove from "../../components/RoamingMove.astro";
+
+If you work on two Macs, a machine can come along. You park it on the Mac you're leaving, and move it to the one you're going to. It has the same files, the same settings, and the same Windows.
+
+In between, it waits in a store: a storage bucket that you own, at a provider such as Amazon S3 or Cloudflare R2. Everything in it is encrypted before it leaves your Mac.
+
+<RoamingMove />
+
+A machine is on one Mac at a time. That Mac doesn't need the store to run it, so you can work offline.
+
+This needs [OSMates Pro](/docs/editions#what-pro-adds), and it's for Windows and Linux machines. macOS and FreeBSD machines, templates, and temporary machines don't roam. Before you start, [set up a store and add your Macs to it](/docs/roaming-store).
+
+:::note
+A store isn't a backup. It keeps a few recent checkpoints, and deletes them all when you stop roaming the machine. Use [Time Machine](/docs/backup) for that.
+:::
+
+## Start roaming
+
+1. Select the machine, choose **Machine > Machine Settings**, and click **General**.
+2. Under **Roaming**, click **Roam Through**.
+3. Choose the store, then click **Roam**.
+
+```sh
+osmates roam enable dev home
+```
+
+The whole machine is sent to the store, which takes a while the first time. The machine stays on this Mac, and won't start until that's done.
+
+## Park it when you leave
+
+Shut the machine down, then choose **Machine > Park** and click **Park**, or run:
+
+```sh
+osmates roam park dev
+```
+
+Suspending isn't enough. A suspended machine can't be parked.
+
+OSMates sends what changed and marks the machine as free to move. Its disks stay on this Mac, so that coming back later is quick. That does mean each Mac keeps a copy as large as the machine's disks.
+
+OSMates doesn't park a machine for you at shutdown. If it did, you couldn't start it here the next morning without a connection.
+
+## Move it to the other Mac
+
+On the other Mac, choose **File > Move Machine Here** and select the machine. The first time, give it a **Name** and choose a **Volume**. Then click **Move Here**.
+
+After that, the machine is in this Mac's library too, and you can choose **Machine > Move Here** on it directly. Or:
+
+```sh
+osmates roam move-here dev
+```
+
+Only what this Mac's copy doesn't have is downloaded. If you know you'll need the machine here later, click **Download Ahead** while the other Mac still has it, or run `osmates roam prefetch dev`.
+
+## If you forgot to park it
+
+The other Mac still counts as the machine's Mac, so **Move Here** isn't offered. If you can get to that Mac, for example over ssh, park the machine there.
+
+If you can't, take it:
+
+1. Choose **File > Move Machine Here**, select the machine, and click **Take Here**.
+2. Check which checkpoint you'll get, and from when. Then click **Take Machine**.
+
+```sh
+osmates roam move-here dev --force
+```
+
+You get the machine as of its last checkpoint. When you shut it down before you left, that's usually everything, since shutting down sends one. When it's still running over there, everything since that checkpoint is missing here.
+
+:::caution
+A copy still running on the other Mac doesn't stop at once. It goes on until that Mac next checks the store, which happens within 15 minutes if it's online. What's done in it isn't merged into yours.
+:::
+
+The other Mac's copy then says **Moved to** and doesn't start. If it holds nothing you need, delete it. If it does, [clone it](/docs/clone) into a separate machine, or take the machine back the same way.
+
+## Send checkpoints
+
+A checkpoint is what another Mac gets. OSMates sends one each time the machine shuts down. It doesn't send one when you suspend the machine or force it off, or when it crashes.
+
+When a machine stays on for days, send one now and then with **Machine > Checkpoint Now**. The machine can keep running:
+
+```sh
+osmates roam checkpoint dev
+```
+
+If you're on a slow or metered connection, you can turn off **Checkpoint when the machine shuts down** in **Roaming** settings. Parking still sends one.
+
+The store keeps the newest 7 of each machine. They're also [snapshots](/docs/snapshots#schedule-automatic-snapshots) on the Mac that sent them.
+
+## What moves and what stays
+
+The machine's disks, clock, TPM, and hardware and display settings move with it, and so do its firmware settings and MAC address.
+
+Whatever belongs to a particular Mac stays there. The first time a machine arrives, set these up again if you need them:
+
+- its network, which starts as the default one, and its shared folders and forwarded ports
+- USB devices, the camera, and the security key with its passkeys
+- credentials, Start at Login, Keep This Mac Awake, and Restart When Not Responding
+- recording and the inserted disc
+- the saved password of its account
+
+Snapshots stay behind too, and the machine can have a different name on each Mac.
+
+To let OSMates sign in to a Windows machine on the new Mac, save its password there:
+
+```sh
+osmates vm password win
+osmates vm sign-in win
+```
+
+### Windows
+
+Windows sees the same TPM on every Mac. But we haven't measured how Windows itself takes a move, so we can't promise that:
+
+- it stays activated on a Mac with another generation of chip
+- BitLocker doesn't ask for its recovery key
+- Windows Hello, or a sign-in with Microsoft Entra ID, keeps working
+
+Have the BitLocker key and the account's password at hand before the first move.
+
+### Linux
+
+Linux keeps its SSH host keys and machine ID, since they're on the disk. cloud-init doesn't take the new Mac for a first start.
+
+## Stop roaming
+
+On the Mac that has the machine, open Machine Settings, click **General**, and under **Roaming** click **Stop Roaming**. The machine stays here as an ordinary one, and its checkpoints are deleted from the store.
+
+```sh
+osmates roam disable dev
+```
+
+Copies on other Macs are left without a machine to follow. Delete them there.
+
+If the store can't be reached, **Stop Roaming on This Mac Only** does just that, as does `--local`. The store still has the machine then, and another Mac can take it, so you could end up with two.
+
+An AI agent can see where a roaming machine is, but only you can move, park, or stop it. If your Pro plan ends, you can still send checkpoints, park, and stop roaming, but not start or move a machine here.
+
+When something doesn't go as described, see [Fix a roaming machine](/docs/roaming-status).

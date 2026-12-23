@@ -1,0 +1,84 @@
+---
+title: Share templates with a registry or your team
+description: Push a template to a container registry, pull it on another Mac, and require signed ones across a team.
+---
+
+A template doesn't have to stay on the Mac where you made it. You can push it to a container registry, such as GitHub's `ghcr.io`, and pull it anywhere OSMates runs.
+
+Pulling works in every edition. Pushing needs [OSMates Pro](/docs/editions#what-pro-adds), and showing the images in New Machine for a whole team needs [OSMates Team](/docs/editions#what-team-adds). You push and pull in Terminal, and AI agents can't do either.
+
+OSMates uses the sign-in you made with `docker login`. If you don't have Docker, add `--username` to the commands below, and type the password or token when asked. You don't need to sign in to pull a public image. The registry has to use HTTPS, unless it runs on this Mac.
+
+## Push a template
+
+[Make the template](/docs/templates#make-a-template) first, then push it:
+
+```sh
+osmates template push base ghcr.io/acme/base:1.0
+```
+
+:::caution
+The image holds the guest's disks as they are, with every account, key, and file in them. In a public repository, that's readable by anyone. Make the template from a machine that holds nothing you wouldn't share.
+:::
+
+What stays on your Mac is the template's saved password, shared folders, credentials, and snapshots. A Windows template has no TPM to send. Images pushed before OSMates 0.9.0 can still have one in the registry, though a pull leaves it out. Delete those images if their TPM matters to you.
+
+When the push is done, it prints the image's digest. Keep it if you want others to pull exactly this version. If the push stops halfway, run the same command again: it sends only what's missing. The next version goes faster too, because parts of the disk that didn't change aren't sent again.
+
+One template can hold up to about 500 GiB of data.
+
+## Pull a template
+
+On the other Mac:
+
+```sh
+osmates template pull ghcr.io/acme/base:1.0
+osmates vm clone base web
+```
+
+The template is named after the last part of the image, here `base`. For another name, put it after the image. A pull that stopped continues when you run it again.
+
+Somebody can push a new image under the same tag. When you need the same one every time, pull it by its digest:
+
+```sh
+osmates template pull ghcr.io/acme/base@sha256:<digest> base-1
+```
+
+The pulled template doesn't know its account's password. You only need one for `osmates vm sign-in`. Save it with `osmates vm password base`.
+
+## Make a machine from your team's image
+
+With OSMates Team, your team's images show up in the app. In **File > New Machine**, look under **Organization Images**, select one, enter a **Name**, and click **Create**. OSMates downloads it and checks it before the machine appears.
+
+If nothing is listed, OSMates doesn't know your team's repositories yet. An organization can set them for every Mac, as described below, or you can name them yourself:
+
+```sh
+osmates template repositories ghcr.io/acme/templates
+osmates template list --remote
+```
+
+The list has the newest 30 tags of each repository, with who published them. To add your team's name to an image you push, use `--publisher "Platform team"`.
+
+## Require your team's templates
+
+If you manage your team's Macs, you can go further and only allow templates your team has signed. You do that with [cosign](https://docs.sigstore.dev/cosign/signing/signing_with_containers/) and a [configuration profile](/docs/organization-policy#keys).
+
+Work in this order. If you lock the Macs down before there's a signed template to pull, nobody can make a machine.
+
+1. Make a key pair with `cosign generate-key-pair`. OSMates reads the ECDSA P-256 keys that it makes.
+2. Push the template, then sign the digest that the push printed:
+
+   ```sh
+   osmates template push base ghcr.io/acme/templates:1.0 --publisher "Platform team"
+   cosign sign --key cosign.key --tlog-upload=false ghcr.io/acme/templates@sha256:<digest>
+   ```
+
+3. In the profile, set `ImageRepositories` to your repository, and `ImageSigningKeys` to the text of `cosign.pub`.
+4. Check that a Mac with the profile can pull the template. In New Machine it shows as **Signed**.
+5. To allow no other source, set `AllowOtherMachineSources` to `false`.
+
+From then on, OSMates checks the signature before it writes anything, and refuses an image that's unsigned or signed with another key. With the last key set, people can't install a system, import a machine, or clone anything but your templates.
+
+OSMates reads the signature format that cosign 3 uses by default. It doesn't check Sigstore's transparency log. To stop trusting a key, take it out of the profile.
+
+Signing keys and `AllowOtherMachineSources` work in every edition. Only the image list needs Team.

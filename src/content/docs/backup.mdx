@@ -1,5 +1,49 @@
 ---
-title: "Back up or export a machine"
+title: Back up or export a machine
+description: Include machines in Time Machine, restore one on another Mac, and export a disk for another app.
 ---
 
-PLACEHOLDER
+Time Machine doesn't back up your machines until you tell it to. Their disks are large and change while they run, so every backup would have a lot to copy.
+
+Snapshots aren't a substitute. They're stored with the machine, on the same drive, and go when it goes. [Roaming](/docs/roaming) isn't one either: when you stop roaming a machine, its checkpoints are deleted from the store.
+
+## Back up machines with Time Machine
+
+Choose **OSMates > Settings**, click **Storage**, and under **Backups** turn on **Back up machines with Time Machine**. Or run:
+
+```sh
+osmates backups include
+```
+
+This covers every machine, with its disk, snapshots, and saved memory. It includes one you excluded earlier with `tmutil`.
+
+Two things can still keep a machine out of the backup. Time Machine only backs up an external drive if you've included that drive in its own settings. And a folder you excluded there stays excluded.
+
+A running machine is copied as it is at that moment, possibly halfway through a write. For a backup you want to rely on, shut the machine down first.
+
+To stop, turn the switch off or run `osmates backups exclude`. Backups you already have keep their copies.
+
+## Restore a Windows machine on another Mac
+
+A Windows machine's TPM is sealed so that only your Mac can open it. If you restore the machine on a different Mac, it needs the [recovery key](/docs/recovery-key) of the Mac it came from. Make that key now, while you still have the Mac, and keep it somewhere else.
+
+A copy of a [roaming machine](/docs/roaming) comes back as parked. Join that Mac to the store, then move the machine there.
+
+## Export a disk
+
+Export when you want the disk in another app, or as one file you can keep. You get a disk only, without the machine's settings, snapshots, or TPM.
+
+1. Shut down the machine.
+2. Choose **Machine > Export Disk**.
+3. Choose **RAW** or **qcow2**. If the machine has several disks, choose one.
+4. Click **Export**.
+
+```sh
+osmates vm export dev ~/Desktop/dev.qcow2 --format qcow2
+```
+
+Without `--format` you get RAW. `--disk 2` exports the second disk, and `--replace` writes over a file that's already there. You can start the machine again while the export runs, since it reads from a copy.
+
+Watch the format of the drive you export to. On exFAT, a RAW file takes the disk's full size, even if most of it is empty. FAT32 can't hold a file over 4 GB at all.
+
+To make a machine from the file again, [import it](/docs/import-machine) with `osmates vm import`. For a Linux disk, `osmates vm create dev --image dev.qcow2` works too.
