@@ -7,6 +7,8 @@ sidebar:
   badge: "0.9.0"
 ---
 
+import Screenshot from "../../components/Screenshot.astro";
+
 A store is where a [roaming machine](/docs/roaming) waits between your Macs. It's a storage bucket in your own account, at a provider that speaks Amazon's S3 protocol. You set it up once: make the bucket, give each Mac a key to it, and add it in OSMates.
 
 You need [OSMates Pro](/docs/editions#what-pro-adds) on each Mac.
@@ -96,6 +98,8 @@ Make an API token for each Mac with **Object Read & Write**, limited to this buc
 4. Enter this Mac's **Access Key ID** and **Secret Access Key**, then click **Add Store**. OSMates tests the store.
 5. Choose **New Recovery Key**, click **Copy Recovery Key**, and save it in your password manager.
 6. Click **Create Store**.
+
+<Screenshot name="app-roaming" alt="Roaming in the settings of OSMates before the first store, with the Add Store button" />
 
 Turn on **Path-Style Addresses** if your provider asks for it, if the bucket's name has a dot in it, or if the endpoint is an IP address.
 

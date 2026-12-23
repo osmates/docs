@@ -3,6 +3,8 @@ title: Camera, microphone, and passkeys
 description: Use your Mac's camera, microphone, and speakers in a machine, and sign in to sites there with passkeys and Touch ID.
 ---
 
+import Screenshot from "../../components/Screenshot.astro";
+
 A new machine can't see or hear you. Its camera and microphone are off, and a clone starts with them off too, even if the original had them on. Turn on what you need, for example before a video call in Windows.
 
 An AI agent can't turn on either of them. And while one is using the machine, the camera shows black and the microphone is silent, even if you turned them on. Otherwise it could watch or listen to the room.
@@ -14,6 +16,8 @@ This works in Windows, and in Linux on the OSMates engine. The machine gets a US
 1. Select the machine, choose **Machine > Machine Settings**, and click **Devices**.
 2. Turn on **Camera**. It works while the machine runs.
 3. The first time an app in the machine uses it, macOS asks whether OSMates may use the camera. Click **Allow**.
+
+<Screenshot name="machine-devices" alt="The Devices pane of a machine's settings, with the Camera switch, the Mac Camera menu, and the Security Key switch" />
 
 **Mac Camera** in the same pane picks which one. **Preferred by macOS** follows whatever macOS uses, which can be an iPhone nearby. In Terminal:
 

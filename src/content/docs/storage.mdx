@@ -3,6 +3,8 @@ title: Disk size, free space, and other drives
 description: Give a machine a bigger disk, get space back on your Mac, and keep machines or downloads on another drive.
 ---
 
+import Screenshot from "../../components/Screenshot.astro";
+
 A machine's disk is a file that grows as the machine fills it, up to the size you chose. So there are two ways to run out: the machine's own disk is full, or your Mac's is. For the first, [grow the disk](#grow-a-disk). For the second, start with [what machines take](#see-what-machines-take).
 
 ## Grow a disk
@@ -11,8 +13,10 @@ You can make a disk bigger but not smaller again, so grow it in steps if you're 
 
 1. Shut down the machine.
 2. Choose **Machine > Machine Settings**, then click **Storage**.
-3. Click **Grow Disk**, enter the new size, and click **Grow**.
+3. Set **New Size**, click **Grow Disk**, then click **Grow**.
 4. Start the machine.
+
+<Screenshot name="machine-storage" alt="The Storage pane of a machine's settings, with the disk's size, its size on this Mac, a New Size field, and the Grow Disk button" />
 
 Or in Terminal, with the machine off:
 
@@ -119,6 +123,8 @@ Installers and disk images download once and stay in `~/Library/Caches/OSMates/I
 1. Choose **OSMates > Settings**, then click **Storage**.
 2. Under **Downloaded Images**, click **Change**.
 3. Choose an empty folder on an APFS drive, outside iCloud Drive, and click **Move Here**.
+
+<Screenshot name="app-storage" alt="Storage in the settings of OSMates, with the Time Machine switch and the location of downloaded images" />
 
 ```sh
 osmates settings image-cache move "/Volumes/Samsung T7/OSMates Images"
