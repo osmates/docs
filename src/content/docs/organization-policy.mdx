@@ -1,0 +1,114 @@
+---
+title: Manage OSMates with MDM
+description: Use a configuration profile to decide what machines may share and reach on your organization's Macs.
+---
+
+With a configuration profile, you can turn off shared folders, limit what machines reach on the network, or allow new machines only from your own templates. The person at the Mac can't change what the profile sets.
+
+This works in every edition, Free included, with any MDM that takes custom profiles. Only three things in it need [OSMates Team](/docs/editions#what-team-adds), which can't be bought before OSMates 1.0: the daily audit export, the list of your organization's images, and reports to your team.
+
+## Deploy the profile
+
+1. Download the [sample profile](https://osmates.com/reference/managed-preferences.mobileconfig).
+2. Remove every key you don't want to manage. The sample has all of them, with example values that would lock down a Mac you deploy it to as it is. What you leave out stays the person's choice.
+3. Set the values of the keys you keep.
+4. Add the file to your MDM as a custom profile, and assign it to the Macs with OSMates.
+
+If your MDM builds its forms from a JSON schema instead, import [ours](https://osmates.com/reference/managed-preferences.json) for the domain `com.osmates.OSMates`.
+
+OSMates picks up a change within 30 seconds, for running machines too. To see what applies on a Mac, run this there:
+
+```sh
+osmates policy
+```
+
+This lists every managed key with its value, and says what's wrong with a value OSMates can't use. Only `AllowsReports` isn't listed.
+
+To try it without an MDM, open the profile on a Mac and install it in System Settings. Setting the same keys with `defaults write` does nothing, because OSMates reads them only from a profile.
+
+## Keys
+
+The `Allow` keys turn something off when you set them to `false`. Setting one to `true` is the same as leaving it out.
+
+### What a machine shares with the Mac
+
+| Key | Value | Effect |
+|---|---|---|
+| `AllowShares` | `false` | No shared folders |
+| `AllowClipboard` | `false` | No clipboard between machines and the Mac |
+| `AllowDragAndDrop` | `false` | No files dragged into or out of a machine's window |
+
+Templates that need a shared folder, such as the one for Xcode, can't be used without `AllowShares`.
+
+### What a machine reaches
+
+| Key | Value | Effect |
+|---|---|---|
+| `RequiredEgress` | `allowlist` or `blocked` | The widest network access a machine may have |
+| `EgressRules` | A list of rules, such as `preset:packages` | The only destinations machines may reach |
+
+With `RequiredEgress` set to `allowlist` and no `EgressRules`, people choose the destinations themselves. With `EgressRules`, you choose them, and you don't need the other key. A machine set to open access then reaches only your destinations. [Write a rule](/docs/egress#write-a-rule) has the syntax.
+
+### Who reaches the Mac
+
+| Key | Value | Effect |
+|---|---|---|
+| `AllowRemoteLocal` | `false` | No MCP over HTTP on the Mac |
+| `AllowRemoteNetwork` | `false` | No connections from the person's other Macs |
+| `AllowRemoteTailnet` | `false` | No browser access in the tailnet, and no cloud clients |
+| `AllowRemoteCloudClients` | `false` | No cloud clients through Tailscale Funnel |
+
+`AllowRemoteNetwork` closes the Mac it's set on. The person can still connect from there to another Mac that allows it.
+
+### Where machines come from
+
+| Key | Value | Effect |
+|---|---|---|
+| `AllowOtherMachineSources` | `false` | New machines come only from your organization's templates |
+| `ImageSigningKeys` | A list of public keys, the text of `cosign.pub` | A template from a registry must be signed with one of them |
+| `ImageRepositories` | A list, such as `ghcr.io/acme/templates` | Your templates appear in New Machine. Needs Team. |
+
+[Require your team's templates](/docs/registries#require-your-teams-templates) takes you through signing and the three keys together.
+
+### Reports and the audit trail
+
+| Key | Value | Effect |
+|---|---|---|
+| `AllowsReports` | `false` | No [crash reports or usage statistics](/docs/privacy#crash-reports-and-usage-statistics) to us |
+| `AuditExportFolder` | A folder, such as `~/Library/Logs/OSMates Audit` | The [audit trail is exported](/docs/audit-export) there each day. Needs Team. |
+| `AuditExportKeep` | A number from 1 to 3650 | How many exports to keep, 30 if you don't set it. Needs Team. |
+| `OrganizationTeam` | A team ID that starts with `team_` | The team the Mac [reports to](/docs/team-macs). Needs Team. |
+
+If you remove `AllowsReports` later, reports stay off until the person turns them on.
+
+## Keep the background service on
+
+OSMates runs machines through a background service, which people can turn off in System Settings under **Login Items**. To prevent that, add a Managed Login Items payload to your profile, `com.apple.servicemanagement`, with a rule for the team identifier `D7HJ5TFYCU`.
+
+The service starts working once the person has opened OSMates for the first time. The payload doesn't replace that.
+
+## What people notice
+
+A setting you manage is dimmed, with "Managed by your organization." under it. You'll find it in OSMates' **Remote** and **Account** settings, and under **Sharing** and **Network** in a machine's settings.
+
+When someone, or an AI agent, tries what a key forbids, it's refused with the reason: "Your organization turned shared folders off on this Mac (managed key AllowShares)." People can always turn something off, whatever the profile allows.
+
+The profile doesn't change a machine's own settings, only what applies while it runs. Remove the profile, and each machine is back to its own settings at its next start.
+
+## If a key has a wrong value
+
+OSMates takes the strict side when a value limits something, so a typing mistake can block more than you meant:
+
+| Key | What a wrong value does |
+|---|---|
+| Any `Allow` key | Counts as `false` |
+| `RequiredEgress` | Counts as `blocked` |
+| `EgressRules` or `ImageRepositories` | The wrong entries are left out. If it isn't a list at all, nothing is allowed. |
+| `ImageSigningKeys` | Wrong keys are left out, and a signature is still required |
+| `AuditExportFolder`, `AuditExportKeep`, `OrganizationTeam` | Counts as not set |
+
+`osmates policy` on the Mac names the problem.
+
+## Allow OSMates' other parts
+
+Two parts of OSMates can run into policies of other software. If your Windows machines are managed, [allow the guest agent](/docs/guest-agent#allow-it-in-a-domain-or-with-intune) there. If your organization limits MCP servers, [allow OSMates in Claude Code and Codex](/docs/agent-policies).

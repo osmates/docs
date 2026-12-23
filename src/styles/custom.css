@@ -22,11 +22,13 @@
 .diagram {
   max-width: 35rem;
   margin-block: 1.5rem;
+  overflow-x: auto;
 }
 
 .diagram svg {
   display: block;
   width: 100%;
+  min-width: 30rem;
   height: auto;
   fill: none;
   font-size: 14px;

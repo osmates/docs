@@ -1,0 +1,332 @@
+---
+title: Known issues
+description: Problems we know about in OSMates and the systems it runs, why they happen, and what to do until they're fixed.
+---
+
+These are the problems we know about and haven't been able to fix. Many of them are in macOS, Windows, or a driver, and need a fix there first. Each entry starts with what you see, so searching this page for the words of an error message works well.
+
+If you don't know yet whether you've hit a bug, start with [Troubleshoot by symptom](/docs/troubleshooting). If yours isn't on either page, please [report it](/docs/report-a-problem).
+
+## macOS machines
+
+### macOS machine breaks after an update
+
+After an update inside the machine, its screen stays black, or it can use only about 1.75 GB of its memory. For the memory, the machine's window and `osmates vm info` tell you.
+
+The updates that do this are macOS 14.8.9, 15.8, 15.8.1, and 26.7.x. Apple has fixed it for machines updated to 26.7.2 or 15.8.2, but that's confirmed only on Macs with macOS 27.2 or later, and a machine that was never updated before can still break once.
+
+So update your Mac first, to 27.2 or later if it runs macOS 27. Then use **Machine > Update macOS** for the machine, because that [takes a snapshot first](/docs/macos#update-macos-inside-a-machine). If the machine breaks, revert to the snapshot named `Before macOS <version>`. When you need exactly the version that breaks, install a new machine from its restore image instead of updating.
+
+### Private Relay shows your Mac's IP address
+
+Websites you visit from a macOS 27 machine are [reported](https://developer.apple.com/forums/thread/847322) to see your Mac's IP address, even with iCloud Private Relay on. There's no workaround yet, so don't count on Private Relay to hide the address in a machine.
+
+### Web pages stay blank in macOS 27
+
+In Safari, and in any app that shows web pages, a page loads but stays white. It happens in macOS 27 machines with fewer than 4 CPUs, because of a [WebKit bug](https://bugs.webkit.org/show_bug.cgi?id=323881). WebKit has the fix, but macOS 27.2.1 doesn't yet.
+
+Shut down the machine and [give it 4 CPUs](/docs/settings#change-cpus-and-memory) or more:
+
+```sh
+osmates vm set dev --cpus 4
+```
+
+If you want to stay below 4, run this in Terminal in the machine, then quit the app and open it again:
+
+```sh
+defaults write -g WebKit2GPUProcessForDOMRendering -bool true
+```
+
+### macOS machine uses more memory after it resumes
+
+Once a macOS machine has resumed from saved memory, its process on your Mac is reported to grow past the memory you gave the machine, and to keep growing. One with 20 GB reached 25 to 40 GB.
+
+Shut the machine down and start it again to get the memory back. If you see this often, shut down instead of suspending.
+
+### Beta updates are missing in a macOS 27.2.1 machine
+
+Software Update in a macOS 27.2.1 machine is reported to offer no betas, even when you sign in with the same Apple Account and developer account as on your Mac.
+
+To run a beta, make a new machine from Apple's [beta restore image](https://developer.apple.com/download/): choose **IPSW File** in New Machine, or add `--ipsw` to `osmates vm create`.
+
+### Push notifications don't reach macOS machines
+
+Machines with macOS 26 and 27.2 are reported to get no push notifications. That breaks more than alerts: an MDM profile installs, but nothing from the MDM arrives after it, and iMessage and Platform SSO don't work.
+
+People on [Apple's forum](https://developer.apple.com/forums/thread/840500) report that MDM enrollment and iMessage work in macOS 27.3. Nobody has confirmed Platform SSO yet. Update the machine to 27.3, or make a new one from the 27.3 restore image.
+
+## Windows machines
+
+### Smart App Control blocks the Windows guest agent
+
+The guest agent for Windows isn't signed, and Smart App Control can refuse to run it. [Check Smart App Control](/docs/guest-agent#check-smart-app-control) shows how to tell and what you can do. On a managed Windows, [a domain or Intune policy](/docs/guest-agent#allow-it-in-a-domain-or-with-intune) can allow it.
+
+### Windows program needs a newer OpenGL
+
+A program says it needs a newer version of OpenGL, or doesn't start. Windows itself has only OpenGL 1.1, drawn by the processor.
+
+Install Microsoft's OpenCL, OpenGL, and Vulkan Compatibility Pack from the Microsoft Store in the machine. With 3D acceleration on, it runs OpenGL 4.2 on your Mac's GPU.
+
+The pack also adds a Vulkan driver, and Windows lists it before the GPU's own. A Vulkan program that takes the first one it finds, as vkcube does, can then crash. If that's the program you need, remove the pack again under **Settings > Apps > Installed apps**.
+
+### Direct3D 12 or OpenGL runs below 60 fps with vsync on
+
+With 3D acceleration and vsync on, a Direct3D 12 or OpenGL program settles at about 54 fps where Direct3D 11 and 9 reach 60. It happens to programs that draw with two buffers.
+
+Turn on triple buffering if a Direct3D 12 program offers it, and it reaches 60 with vsync still on. Otherwise, turn vsync off.
+
+### Windows stops with bugcheck 0xD1
+
+With 3D acceleration on, Windows can stop with bugcheck `0xD1` in `viogpu3d.sys` and restart, and you lose what wasn't saved. The bug is in the 3D driver, and no signed release of the driver has a fix yet. We know of one report, after 11 days of use.
+
+If it happens to you more than once, [turn 3D acceleration off](/docs/windows-graphics#turn-3d-acceleration-off).
+
+### Vulkan game stays black at its first start
+
+The first time you start a Vulkan game with 3D acceleration on, its window can stay black for 20 seconds or more. Your Mac is compiling the game's shaders. Give it time and don't close the game: on an M4 Pro, vkQuake took 25 seconds to show a picture, and 2 the next time.
+
+Reverting to a snapshot clears the compiled shaders, so the wait comes back once after it.
+
+### Notepad drops letters when you type fast
+
+In a large Notepad window with 3D acceleration on, a letter can go missing while you type quickly. We've seen it when the Mac is busy. The key does reach Windows, but Notepad throws it away when it's still drawing the one before. Other apps' text boxes keep every key.
+
+A smaller window helps, because it's quicker to draw. So does [turning 3D acceleration off](/docs/windows-graphics#turn-3d-acceleration-off).
+
+### Windows stalls around snapshots
+
+While OSMates takes or deletes a snapshot, or clones the machine, a busy Windows machine can freeze. After about 40 seconds, Windows gives up on its disk: reads fail and programs end. If one of them is critical, Windows stops with bugcheck `0xEF`.
+
+This happens when the machine's disk is in very many pieces on your Mac. From 300,000 pieces, the app stops you first and offers **Shut Down and Compact**. We recommend taking it. In Terminal, `osmates snapshot create`, `osmates snapshot delete`, and `osmates vm clone` refuse such a machine while it runs unless you add `--force`. `osmates run` doesn't check, so look at `osmates vm info` before you use it with a busy Windows machine.
+
+To compact the disk from Terminal:
+
+```sh
+osmates vm stop win && osmates vm compact win
+```
+
+[Compact a fragmented disk](/docs/storage#compact-a-fragmented-disk) says how long that takes and what it needs. A snapshot or clone of a machine that's off can't stall it, whatever its disk looks like.
+
+### Windows logs BitLocker errors 24641 and 24629
+
+You can ignore both of these in Event Viewer. Drive C: still unlocks, and nothing is damaged.
+
+Event 24641 appears twice at every start in a machine installed by OSMates 0.3.1 or earlier, and in clones of one, because Windows encrypted C: during setup. Newer machines keep device encryption off.
+
+Event 24629 appears at every start if you use BitLocker with the TPM. Windows asks the firmware to clear its memory at a restart, and the machine's firmware doesn't do that. There's no way to stop either event yet.
+
+### If a read from a Windows shared folder fails
+
+A program reports "Error performing inpage operation" for a file in a shared folder. The file on your Mac is fine. It happens mostly when many reads run at once or your Mac is busy, and comes from a [bug in the shared folder driver](https://github.com/virtio-win/kvm-guest-drivers-windows/issues/1659) that's fixed in its source but not in a release yet.
+
+Read the file or copy the folder again. `osmates vm copy` and `osmates vm clipboard read --files` retry by themselves, though a whole folder can still fail.
+
+## Linux machines
+
+### Linux machine can't suspend or keep memory in a snapshot
+
+**Suspend** is dimmed, and the reason says "its guest has no driver for the USB controller its keyboard and pointer use". Quitting the machine can then only shut it down, and snapshots don't include its memory.
+
+You'll see this on Apple Virtualization, in a machine with a display whose kernel has no xHCI driver. Kernels built for clouds leave it out, such as the one in Debian's `genericcloud` image. Use an image from the library, or install a kernel with xHCI support.
+
+### Linux console log has no kernel messages
+
+The console log is missing what the kernel says as it starts. Without that, a kernel panic doesn't show in `osmates vm info` or mark the machine as failed.
+
+It depends on the machine. On Apple Virtualization, one made from a disk image logs kernel messages from its second start on. Alpine never does, and neither does an imported machine whose kernel options don't mention `hvc0`. On the OSMates engine, the log works from the first start. openSUSE starts with the `quiet` option, so you get only errors and panics from it.
+
+To turn the messages on, add `console=hvc0 console=tty0` to the kernel options in the machine's boot loader, in that order, and restart the machine.
+
+### GNOME stays at 100% in a small Retina window
+
+With Retina on and a small window, everything in GNOME is drawn at half its size. GNOME before 50.2 offers 200% only on a display of at least 800 by 480 points, and Ubuntu 26.04 LTS still had an older one in December 2026.
+
+Make the window at least that large.
+
+### Vulkan programs fail on Debian 13
+
+A Vulkan program ends with `ERROR_OUT_OF_HOST_MEMORY` on a Debian 13 machine with [3D acceleration](/docs/linux-graphics) and `mesa-vulkan-drivers` installed. What helps depends on [the machine's engine](/docs/engines).
+
+On the OSMates engine, look for **Vulkan Off Until Restart** in the machine's window and choose **Machine > Restart** once. A restart from inside the guest isn't enough. A Debian 13 Desktop created after OSMates 0.3.1 doesn't need it. Programs that only compute then use your Mac's GPU, but Debian 13's Mesa can't show a window that way, so Vulkan windows are drawn by the machine's processors.
+
+On Apple Virtualization, Vulkan on the GPU needs Linux 7.2 or later, and Debian 13 has 6.12. Run your programs on lavapipe, Mesa's Vulkan driver for the processor, by setting this in the terminal you start them from:
+
+```sh
+export VK_DRIVER_FILES=/usr/share/vulkan/icd.d/lvp_icd.json
+```
+
+`VK_ICD_FILENAMES` takes the same path. If you don't need Vulkan, you can also leave `mesa-vulkan-drivers` out.
+
+### Linux machine panics at start
+
+The machine stops in its first second and shows as failed. `osmates vm logs dev --source console` has `Unable to handle kernel paging request` in `free_initmem`.
+
+This is a Linux bug that some machines on the OSMates engine run into, when their memory is over 4 GB and not a multiple of 4, such as 6 or 10 GB. It depends on where the kernel loads, which changes at each start, so starting again may be all you need. To be rid of it, give the machine 4, 8, 12, or 16 GB:
+
+```sh
+osmates vm set dev --memory 8G
+```
+
+## USB devices and shared folders
+
+### A camera or microphone doesn't attach
+
+A USB camera, microphone, headset, or Bluetooth adapter is refused, and the message says why. Apple Virtualization can't pass such devices on, so this affects macOS machines and the Linux machines that run on it.
+
+Attach the device to a Windows machine, or to a Linux machine on the OSMates engine. [Use USB devices](/docs/usb) says how, and [What each system supports](/docs/engines) which machine runs on what.
+
+### Shared folder doesn't report deleted files
+
+A program that watches a shared folder, such as a development server, doesn't notice when you delete a file or move it away on your Mac. On Apple Virtualization, that's the case for files at the top of the share. Deletions in its subfolders come through.
+
+Share the folder one level up, so that the files you watch are in a subfolder. Windows and Linux on the OSMates engine don't have the problem.
+
+## Imported machines
+
+### Imported Linux machine has no network
+
+After the import, the machine starts but has no address, and `osmates vm info` says so. It got a new network card, often under another name, while its network settings still name the old one. It keeps its MAC address only if the other app's settings listed it.
+
+The guest agent works without a network, so you can fix this from your Mac, and the commands run as root. First, find the new card's name:
+
+```sh
+osmates vm exec dev -- ip -br link
+```
+
+Then set it up in whatever manages the network in that guest. Put your card's name where these say `enp0s1`.
+
+NetworkManager, as in Fedora and Ubuntu Desktop:
+
+```sh
+osmates vm exec dev -- nmcli connection add type ethernet ifname enp0s1 con-name wired
+osmates vm exec dev -- nmcli connection up wired
+```
+
+Netplan, as in Ubuntu Server:
+
+```sh
+osmates vm exec dev -- netplan set "ethernets.imported={match: {name: enp0s1}, dhcp4: true}"
+osmates vm exec dev -- netplan apply
+```
+
+systemd-networkd without netplan:
+
+```sh
+osmates vm exec dev -- sh -c 'printf "[Match]\nName=enp0s1\n\n[Network]\nDHCP=yes\n" > /etc/systemd/network/10-imported.network'
+osmates vm exec dev -- systemctl restart systemd-networkd
+```
+
+ifupdown, as Debian's installer leaves it without a desktop:
+
+```sh
+osmates vm exec dev -- sh -c 'printf "allow-hotplug enp0s1\niface enp0s1 inet dhcp\n" >> /etc/network/interfaces'
+osmates vm exec dev -- ifup enp0s1
+```
+
+If the disk has cloud-init, you can also make a new machine from it and let cloud-init set up the network:
+
+```sh
+osmates vm create dev --image <file>
+```
+
+### Import doesn't detect a running machine
+
+OSMates refuses to import a machine that's still running or suspended in its old app, but it can't always tell. Some apps don't lock the files of a running machine, and saved memory is missed when it's more than 4 folders below the one you choose, or among thousands of files.
+
+Don't rely on the check. Shut the machine down in its old app first.
+
+## Network
+
+### Machine has no network after macOS stops sharing it
+
+A machine doesn't start, because on macOS 27.0 the service that shares your Mac's network can stop answering. It keeps working if the firewall's stealth mode is on.
+
+If you need the machine right away, [start it without a network](/docs/network#start-a-machine-whose-network-doesnt-start). To bring the network back until your Mac restarts, run this in Terminal and start the machine again. It turns on macOS's packet filter, with no rules in it:
+
+```sh
+sudo pfctl -E
+```
+
+To fix it for good, turn on stealth mode:
+
+1. Choose **Apple menu > System Settings**, then click **Network**.
+2. Click **Firewall** and turn it on.
+3. Click **Options** and turn on **Enable stealth mode**.
+4. Restart your Mac.
+
+### Connections stall when your Mac's MTU is below 1500
+
+Some sites or downloads hang in a machine while they work on your Mac, or HTTPS fails with "Connection reset by peer". The likely cause is that your Mac's connection takes smaller packets than the machine sends. Its MTU, the size of the largest packet, is below 1500, for example 1492 with some PPPoE connections, or less with a VPN.
+
+It affects Linux and macOS machines on Apple Virtualization that started with open network access. What helps depends on [the machine's network](/docs/network):
+
+- **Its own network**, the normal case: restart the machine. It takes your Mac's MTU when it starts, so it's only wrong if yours dropped later, such as when you turned on a VPN.
+- **A shared network**: it always uses 1500. Start the machine with its network access **Blocked**, then change it to **Open**. OSMates then adjusts the connections itself, which makes them slower.
+
+If your router can clamp the MSS in its PPPoE or WAN settings, turn that on, and you're done for every device behind it.
+
+You can also set the MTU in the machine by hand:
+
+1. On your Mac, run `route -n get <server>` for a server the machine can't reach, or `route -n get -inet6 <address>` for IPv6.
+2. Note the `mtu` value. If it's 0, run `ifconfig <interface>` with the interface from the same output, and use the `mtu` there.
+3. In Linux, run `sudo ip link set dev <interface> mtu <mtu>`. It lasts until the machine restarts.
+4. In macOS, choose **Apple menu > System Settings**, click **Network**, then **Ethernet**. Click **Details**, then **Hardware**. Set **Configure** to **Manually** and **MTU** to **Custom**, and enter the value.
+
+## AI agents and credentials
+
+### Credential is refused on a machine with Open access
+
+You granted a machine [a credential](/docs/credentials), and the service still answers 401. The program reached the service without going through OSMates, so it sent the placeholder instead of the real value. That can happen on the OSMates engine with open network access, when the program looks up names itself, as with DNS over HTTPS, or when a VPN runs in the machine.
+
+Set the machine's [network access](/docs/egress) to **Allowed Destinations Only** and allow the credential's hosts. That also blocks the DNS server or VPN the program used, unless you allow it.
+
+### Machine can't reach port 49152 on your Mac
+
+A service on your Mac's port 49152 answers a machine with something you don't recognize. While the machine has [a granted credential](/docs/credentials), OSMates uses that port, at your Mac's address on the machine's network, to serve the revocation list of its certificate.
+
+Run your service on another port if you can. Or connect to your Mac's address on your local network, such as `192.168.1.20:49152`. If the machine's network access is limited, allow that with the rule `tcp host:49152`.
+
+### Linux controls have no position
+
+In what `screen_elements` or `osmates vm elements` returns, some Linux controls have no box, so an AI agent can't tell where to click. These are:
+
+- Controls in GTK 4 apps, such as Files, Settings, and zenity, on every desktop. The positions GTK 4 gives leave out borders and padding, so a click would miss.
+- Controls on most Wayland desktops. The ones that work are Hyprland, KDE Plasma 6, and GNOME in an Ubuntu 26.04 LTS Desktop created after OSMates 0.3.1.
+- Controls in a window that has the same title and size as another window of the same app.
+
+The agent can still use the control by its reference, with `element_action` or `osmates vm act`. If that doesn't do what it needs, it can find the text with `screen_text` and click there.
+
+### GTK 4 checkbox can't be toggled
+
+A GTK 4 checkbox is listed without the `toggle` action, because GTK 4 doesn't offer one. Find its label with `screen_text` and click the box beside it.
+
+### GTK 3 list checkbox can't be toggled
+
+Checkboxes in a GTK 3 list, such as the autostart list in Session and Startup, show whether they're checked but have no `toggle` action. Focus the checkbox and press Space. An agent does that with `element_action` and `input_actions`, and in Terminal it's:
+
+```sh
+osmates vm act dev <ref> focus
+osmates vm key dev space
+```
+
+### Xfce Settings Manager and Thunar items are missing
+
+The icons in Thunar and in Xfce's Settings Manager don't appear in `screen_elements` or `osmates vm elements`. Both use an icon view whose accessibility support doesn't load.
+
+In Thunar, choose **View > Detailed List**, and the files appear. Settings Manager has no such view. There, type in its search field with `set_value` until one result is left and press Return, or click the item's text from `screen_text`.
+
+## Other Macs
+
+### Mac isn't found when pairing
+
+The Mac you want isn't in the list in **Connect to a Mac**. The list has only Macs on your local network that have **This Network** on. A VPN doesn't carry their announcements, so a Mac you reach through one never shows up.
+
+Type its name or address instead. An address in the VPN works, in Terminal too:
+
+```sh
+osmates remote pair --to <address>
+```
+
+### Paired Mac is unreachable while asleep
+
+A paired Mac answers only while it's awake and you're logged in on it. Stay logged in there, and [keep it awake](/docs/power#keep-a-machine-running-while-youre-away), which a running machine can do for you.
