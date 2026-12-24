@@ -72,9 +72,6 @@ const cell = (value: string) => value.replace(/\s*\n\s*/g, " ").replaceAll("|", 
 const plain = (value: string) => value.replaceAll("`", "").replace(/\s+/g, " ").trim();
 const code = (values: unknown[]) => values.map((value) => `\`${typeof value === "string" ? value : JSON.stringify(value)}\``).join(", ");
 
-// Commands in the reference that no release has yet.
-const upcoming = /^cli\/(roam|recovery-key|vm\/authorize)(\/|$)/;
-
 function write(file: string, title: string, description: string, body: string[], label = title): void {
   const target = path.join(pages, `${file}.md`);
   mkdirSync(path.dirname(target), { recursive: true });
@@ -82,8 +79,7 @@ function write(file: string, title: string, description: string, body: string[],
     title,
     description: plain(description),
     editUrl: false,
-    ...(upcoming.test(file) && { banner: { content: "This needs OSMates 0.9.0, which isn't out yet." } }),
-    sidebar: { label, ...(upcoming.test(file) && { badge: "0.9.0" }) },
+    sidebar: { label },
   };
   const front = Object.entries(matter).map(([key, value]) => `${key}: ${JSON.stringify(value)}`);
   writeFileSync(target, `---\n${front.join("\n")}\n---\n\n${body.filter(Boolean).join("\n\n")}\n`);

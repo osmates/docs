@@ -154,7 +154,7 @@
           "$ref": "#/$defs/MachineCreation"
         },
         "pauseReason": {
-          "type": "string"
+          "$ref": "#/$defs/StatedReason"
         },
         "state": {
           "$ref": "#/$defs/CreationState"
@@ -1522,6 +1522,19 @@
       ],
       "type": "object"
     },
+    "ShutDownObstacle": {
+      "enum": [
+        "screenLocked"
+      ],
+      "type": "string"
+    },
+    "ShutDownRequest": {
+      "enum": [
+        "asked",
+        "unanswered"
+      ],
+      "type": "string"
+    },
     "ShutdownWait": {
       "properties": {
         "percent": {
@@ -1570,6 +1583,9 @@
         "since"
       ],
       "type": "object"
+    },
+    "StatedReason": {
+      "type": "string"
     },
     "Suspension": {
       "properties": {
@@ -1714,7 +1730,7 @@
           "$ref": "#/$defs/ControlSummary"
         },
         "detail": {
-          "type": "string"
+          "$ref": "#/$defs/StatedReason"
         },
         "display": {
           "$ref": "#/$defs/DisplaySpec"
@@ -1733,6 +1749,12 @@
         },
         "pauseReason": {
           "$ref": "#/$defs/PauseReason"
+        },
+        "shutDownObstacle": {
+          "$ref": "#/$defs/ShutDownObstacle"
+        },
+        "shutDownRequest": {
+          "$ref": "#/$defs/ShutDownRequest"
         },
         "shutdownWait": {
           "$ref": "#/$defs/ShutdownWait"

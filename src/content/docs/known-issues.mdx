@@ -69,18 +69,6 @@ Install Microsoft's OpenCL, OpenGL, and Vulkan Compatibility Pack from the Micro
 
 The pack also adds a Vulkan driver, and Windows lists it before the GPU's own. A Vulkan program that takes the first one it finds, as vkcube does, can then crash. If that's the program you need, remove the pack again under **Settings > Apps > Installed apps**.
 
-### Windows machine can't be suspended with 3D on
-
-Suspending, or taking a snapshot with memory, ends after about 10 seconds with "the guest's 3D driver still uses the GPU, whose state is not saved". Windows keeps running and nothing is lost. OSMates holds on to a piece of graphics memory that no program uses anymore, and then takes it for one in use. We're fixing it.
-
-Until then, shut Windows down instead, and leave **Include memory** off when you take a snapshot. If you need to suspend, shut Windows down and [turn 3D off](/docs/windows-graphics).
-
-### Dragging a window in Apps Only shows the Windows desktop
-
-While you drag a window, the top of your Mac's screen shows a piece of the Windows desktop, and it goes away when you let go. Windows opens a hidden window there for its snap layouts, and OSMates shows it. Menus and tooltips in File Explorer can also have an empty frame around them. Both are fixed in the next version.
-
-To get rid of the desktop until then, open **Settings > System > Multitasking** in Windows and turn off **Snap windows**.
-
 ### Text in a Windows app turns into other text
 
 With 3D acceleration on, a label in a Windows app can show a piece of another label or an icon, usually right after Windows switches between light and dark. It's only the picture that's wrong. Close the app and open it again.
@@ -104,23 +92,6 @@ If it happens to you more than once, [turn 3D acceleration off](/docs/windows-gr
 The first time you start a Vulkan game with 3D acceleration on, its window can stay black for 20 seconds or more. Your Mac is compiling the game's shaders. Give it time and don't close the game: on an M4 Pro, vkQuake took 25 seconds to show a picture, and 2 the next time.
 
 Reverting to a snapshot clears the compiled shaders, so the wait comes back once after it.
-
-### Windows restarts during a run or matrix
-
-`osmates run` or `osmates matrix` ends on Windows with "The guest restarted", or with "The guest agent does not hold" and a program's name. Your test isn't the cause.
-
-A Windows clone meets new devices at its first start, and Windows restarts itself once, a few seconds after the desktop comes up. OSMates [doesn't wait for that yet](https://github.com/osmates/osmates/issues/659), so the restart can end your program. Linux and macOS aren't affected.
-
-You can run the matrix again, but the same thing may happen. To be sure, make the clone yourself and give it a minute before you use it:
-
-```sh
-osmates vm clone windows-test try
-osmates vm start try --no-window --wait agent
-sleep 60
-osmates vm exec try -- node --version
-```
-
-Clones start this way only once, so `try` doesn't restart by itself the next time.
 
 ### Notepad drops letters when you type fast
 
@@ -209,16 +180,6 @@ osmates vm set dev --memory 8G
 A USB camera, microphone, headset, or Bluetooth adapter is refused, and the message says why. Apple Virtualization can't pass such devices on, so this affects macOS machines and the Linux machines that run on it.
 
 Attach the device to a Windows machine, or to a Linux machine on the OSMates engine. [Use USB devices](/docs/usb) says how, and [What each system supports](/docs/engines) which machine runs on what.
-
-### "Is not a folder to share" for every folder
-
-In OSMates 0.8.0, choosing a folder to share always ends with this message. Nothing is wrong with your folder, and the next version fixes it.
-
-You can share the folder from Terminal instead. Give the share a name, then the folder:
-
-```sh
-osmates vm set "Windows 11" --share Documents=~/Documents
-```
 
 ### Shared folder doesn't report deleted files
 
@@ -371,12 +332,6 @@ Type its name or address instead. An address in the VPN works, in Terminal too:
 ```sh
 osmates remote pair --to <address>
 ```
-
-### "This Mac isn't connected to a tailnet", but it is
-
-**Status** under **Tailnet Browser** or **Cloud Clients** says this although Tailscale is connected, and the page never opens. It happens in OSMates 0.8.0 and earlier with the Tailscale app for Mac: when OSMates asks it for its status, it gives an error instead of an answer.
-
-It's fixed in 0.9.0, which isn't out yet. Until then, the tailnet browser works only with [Tailscale from Homebrew](https://formulae.brew.sh/formula/tailscale), on a Mac without the app. If you'd rather keep the app, wait for the update.
 
 ### Paired Mac is unreachable while asleep
 

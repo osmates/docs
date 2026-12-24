@@ -432,6 +432,19 @@
       ],
       "type": "string"
     },
+    "ShutDownObstacle": {
+      "enum": [
+        "screenLocked"
+      ],
+      "type": "string"
+    },
+    "ShutDownRequest": {
+      "enum": [
+        "asked",
+        "unanswered"
+      ],
+      "type": "string"
+    },
     "ShutdownWait": {
       "properties": {
         "percent": {
@@ -480,6 +493,9 @@
         "since"
       ],
       "type": "object"
+    },
+    "StatedReason": {
+      "type": "string"
     },
     "Suspension": {
       "properties": {
@@ -574,7 +590,7 @@
           "$ref": "#/$defs/ControlSummary"
         },
         "detail": {
-          "type": "string"
+          "$ref": "#/$defs/StatedReason"
         },
         "display": {
           "$ref": "#/$defs/DisplaySpec"
@@ -773,6 +789,12 @@
             "network"
           ],
           "type": "object"
+        },
+        "shutDownObstacle": {
+          "$ref": "#/$defs/ShutDownObstacle"
+        },
+        "shutDownRequest": {
+          "$ref": "#/$defs/ShutDownRequest"
         },
         "shutdownWait": {
           "$ref": "#/$defs/ShutdownWait"

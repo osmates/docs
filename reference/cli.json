@@ -1324,7 +1324,7 @@
                     ]
                   }
                 },
-                "discussion": "copy gives the clone the source's TPM, sealed with a key of its own: BitLocker and Windows Hello keep working, and the clone holds every secret of the source's TPM. replace gives it a new TPM at its first start: BitLocker asks for its recovery key where it is on, and Windows Hello is set up again. A template keeps no TPM, so its clones get a new one.",
+                "discussion": "copy gives the clone the source's TPM state, sealed with a key of its own, so its guest sees the same TPM, and the clone holds every secret of the source's TPM. replace gives it a new TPM at its first start: BitLocker asks for its recovery key where it is on, and Windows Hello is set up again. A template keeps no TPM, so its clones get a new one.",
                 "isOptional": true,
                 "isRepeating": false,
                 "kind": "option",
@@ -3525,10 +3525,29 @@
                 "parsingStrategy": "default",
                 "shouldDisplay": true,
                 "valueName": "machine"
+              },
+              {
+                "abstract": "Do not ask first about a roaming machine on this Mac.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "flag",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "yes"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "yes"
+                },
+                "shouldDisplay": true,
+                "valueName": "yes"
               }
             ],
             "commandName": "delete",
-            "discussion": "A machine that is shutting down is deleted once it has stopped, and turned off after 2 minutes and 50 seconds. A creation's installation is turned off at once, and the delete returns once its process has quit.",
+            "discussion": "A machine that is shutting down is deleted once it has stopped, and turned off after 2 minutes and 50 seconds. A creation's installation is turned off at once, and the delete returns once its process has quit.\n\nA roaming machine on this Mac stays in its store, which goes on naming this Mac: other Macs could then take it only by force. `osmates roam park` or `osmates roam disable` first takes it out. Without --yes, it asks first.",
             "shouldDisplay": true,
             "superCommands": [
               "osmates",
@@ -6446,7 +6465,7 @@
               }
             ],
             "commandName": "make",
-            "discussion": "From then on it doesn't start, and its settings and disk don't change: `vm start`, `vm set` (with --disk too), `vm egress`, `vm disc`, `vm resize`, `snapshot create`, `snapshot revert` and `vm compact` are refused. It can be cloned, exported and deleted, and its snapshots listed, renamed and deleted. Deleting it leaves the machines made from it as they are: each keeps its own disk. A running, suspended or temporary machine, and one a program owns, is refused. It no longer starts at login. Making a template of a template changes nothing.",
+            "discussion": "From then on it doesn't start, and its settings and disk don't change: `vm start`, `vm set` (with --disk too), `vm egress`, `vm disc`, `vm resize`, `snapshot create`, `snapshot revert` and `vm compact` are refused. It can be cloned, exported and deleted, and its snapshots listed, renamed and deleted. Deleting it leaves the machines made from it as they are: each keeps its own disk. A running, suspended, temporary or roaming machine, and one a program owns, is refused. It no longer starts at login. Making a template of a template changes nothing.\n\nA Windows machine's TPM goes, its snapshots' too: every machine made from one template would otherwise share its TPM's seeds and secrets. Each machine made from it gets a new TPM at its first start.",
             "shouldDisplay": true,
             "superCommands": [
               "osmates",
@@ -11186,11 +11205,11 @@
         "arguments": [],
         "commandName": "agents",
         "defaultSubcommand": "list",
-        "discussion": "OSMates knows an agent by the program that runs `osmates mcp` or `osmates agent`, from its signature. A new one can do nothing until you allow it, in the window OSMates shows when it asks, or here. A profile bounds every session of it, whatever you allow.",
+        "discussion": "OSMates knows an agent by the program that runs `osmates mcp` or `osmates agent`, from its signature. A new one asks you before it makes a machine, uses one it did not make, copies from or into a folder of this Mac, forwards a port, reaches a blocked destination, attaches a USB device or deletes your machine. Allow here what a run nobody watches needs.",
         "shouldDisplay": true,
         "subcommands": [
           {
-            "abstract": "List the agents' programs OSMates has seen, their grants and the questions open now.",
+            "abstract": "List the agents' programs OSMates has seen, what you allowed them and the questions open now.",
             "arguments": [
               {
                 "abstract": "Print machine-readable JSON.",
@@ -11220,7 +11239,7 @@
             ]
           },
           {
-            "abstract": "Allow an agent's program to use a machine, or to make new ones.",
+            "abstract": "Allow an agent's program ahead what it would ask you.",
             "arguments": [
               {
                 "abstract": "The program's executable path, name or key.",
@@ -11232,26 +11251,7 @@
                 "valueName": "client"
               },
               {
-                "abstract": "The machine it may use.",
-                "isOptional": true,
-                "isRepeating": false,
-                "kind": "option",
-                "names": [
-                  {
-                    "kind": "long",
-                    "name": "vm"
-                  }
-                ],
-                "parsingStrategy": "default",
-                "preferredName": {
-                  "kind": "long",
-                  "name": "vm"
-                },
-                "shouldDisplay": true,
-                "valueName": "vm"
-              },
-              {
-                "abstract": "Let it create, clone and run throwaway machines (lifecycle on new machines).",
+                "abstract": "Make machines, clone and run throwaway ones, and use what it makes.",
                 "isOptional": true,
                 "isRepeating": false,
                 "kind": "flag",
@@ -11270,61 +11270,175 @@
                 "valueName": "new-machines"
               },
               {
-                "abstract": "Scopes, separated by commas.",
+                "abstract": "Use this machine, or with an option below, only that on it.",
                 "isOptional": true,
                 "isRepeating": false,
                 "kind": "option",
                 "names": [
                   {
                     "kind": "long",
-                    "name": "scope"
+                    "name": "vm"
                   }
                 ],
                 "parsingStrategy": "default",
                 "preferredName": {
                   "kind": "long",
-                  "name": "scope"
+                  "name": "vm"
                 },
                 "shouldDisplay": true,
-                "valueName": "scope"
+                "valueName": "vm"
               },
               {
-                "abstract": "A folder of this Mac whose copies do not ask each time; repeat for more.",
+                "abstract": "Copy files from this folder of the Mac and those in it into its machines.",
                 "isOptional": true,
-                "isRepeating": true,
+                "isRepeating": false,
                 "kind": "option",
                 "names": [
                   {
                     "kind": "long",
-                    "name": "folder"
+                    "name": "copy-from"
                   }
                 ],
                 "parsingStrategy": "default",
                 "preferredName": {
                   "kind": "long",
-                  "name": "folder"
+                  "name": "copy-from"
                 },
                 "shouldDisplay": true,
-                "valueName": "folder"
+                "valueName": "copy-from"
               },
               {
-                "abstract": "Copies in the folders may only leave the Mac, not arrive in it.",
+                "abstract": "Copy files from its machines into this folder of the Mac and those in it.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "copy-into"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "copy-into"
+                },
+                "shouldDisplay": true,
+                "valueName": "copy-into"
+              },
+              {
+                "abstract": "Forward this port of the Mac to the machine, as 8080:80.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "forward"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "forward"
+                },
+                "shouldDisplay": true,
+                "valueName": "forward"
+              },
+              {
+                "abstract": "Connect the machine to this destination, as example.com or tcp host:8080.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "destination"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "destination"
+                },
+                "shouldDisplay": true,
+                "valueName": "destination"
+              },
+              {
+                "abstract": "Attach the USB device with this vendor and product, as 046d:c52b.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "usb"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "usb"
+                },
+                "shouldDisplay": true,
+                "valueName": "usb"
+              },
+              {
+                "abstract": "The USB device's serial number.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "serial"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "serial"
+                },
+                "shouldDisplay": true,
+                "valueName": "serial"
+              },
+              {
+                "abstract": "Delete the machine.",
                 "isOptional": true,
                 "isRepeating": false,
                 "kind": "flag",
                 "names": [
                   {
                     "kind": "long",
-                    "name": "read-only"
+                    "name": "delete"
                   }
                 ],
                 "parsingStrategy": "default",
                 "preferredName": {
                   "kind": "long",
-                  "name": "read-only"
+                  "name": "delete"
                 },
                 "shouldDisplay": true,
-                "valueName": "read-only"
+                "valueName": "delete"
+              },
+              {
+                "abstract": "With --vm alone: look at the machine and change nothing, also one the program made.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "flag",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "view-only"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "view-only"
+                },
+                "shouldDisplay": true,
+                "valueName": "view-only"
               },
               {
                 "abstract": "24h or always.",
@@ -11344,29 +11458,10 @@
                 },
                 "shouldDisplay": true,
                 "valueName": "for"
-              },
-              {
-                "abstract": "Replace what the client may do there instead of adding to it.",
-                "isOptional": true,
-                "isRepeating": false,
-                "kind": "flag",
-                "names": [
-                  {
-                    "kind": "long",
-                    "name": "replace"
-                  }
-                ],
-                "parsingStrategy": "default",
-                "preferredName": {
-                  "kind": "long",
-                  "name": "replace"
-                },
-                "shouldDisplay": true,
-                "valueName": "replace"
               }
             ],
             "commandName": "allow",
-            "discussion": "Name the program by the path of its executable, which allows the build there now, even before its first call, or by a key or a name that `osmates agents list` shows; a name several builds share is refused. Scopes: observe, input, exec_user, exec_admin, guest_files, host_transfer, snapshots, lifecycle, network, usb. A program signed by a team may be allowed always; others for 24 hours at most. --replace takes the place of every grant the program has on the machine, its session's too, as the app's Save does. `guest` names the programs in the machine --vm names, which run `osmates-agent host` there: they may only be allowed snapshots, which covers their reverts and restarts, on that machine. A program called guest is named by its key or its path.",
+            "discussion": "Name the program by the path of its executable, which allows the build there now, even before its first call, or by a key or a name that `osmates agents list` shows; a name several builds share is refused. A program signed by a developer may be allowed always; others for 24 hours at most. `guest` names the programs in the machine --vm names, which run `osmates-agent host` there: they may only be allowed its snapshots, reverts and restarts. A program called guest is named by its key or its path.",
             "shouldDisplay": true,
             "superCommands": [
               "osmates",
@@ -11386,26 +11481,7 @@
                 "valueName": "client"
               },
               {
-                "abstract": "Only on this machine.",
-                "isOptional": true,
-                "isRepeating": false,
-                "kind": "option",
-                "names": [
-                  {
-                    "kind": "long",
-                    "name": "vm"
-                  }
-                ],
-                "parsingStrategy": "default",
-                "preferredName": {
-                  "kind": "long",
-                  "name": "vm"
-                },
-                "shouldDisplay": true,
-                "valueName": "vm"
-              },
-              {
-                "abstract": "Only what it may do on new machines.",
+                "abstract": "Make machines, clone and run throwaway ones, and use what it makes.",
                 "isOptional": true,
                 "isRepeating": false,
                 "kind": "flag",
@@ -11424,62 +11500,160 @@
                 "valueName": "new-machines"
               },
               {
-                "abstract": "Only these scopes, separated by commas.",
+                "abstract": "Use this machine, or with an option below, only that on it.",
                 "isOptional": true,
                 "isRepeating": false,
                 "kind": "option",
                 "names": [
                   {
                     "kind": "long",
-                    "name": "scope"
+                    "name": "vm"
                   }
                 ],
                 "parsingStrategy": "default",
                 "preferredName": {
                   "kind": "long",
-                  "name": "scope"
+                  "name": "vm"
                 },
                 "shouldDisplay": true,
-                "valueName": "scope"
+                "valueName": "vm"
+              },
+              {
+                "abstract": "Copy files from this folder of the Mac and those in it into its machines.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "copy-from"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "copy-from"
+                },
+                "shouldDisplay": true,
+                "valueName": "copy-from"
+              },
+              {
+                "abstract": "Copy files from its machines into this folder of the Mac and those in it.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "copy-into"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "copy-into"
+                },
+                "shouldDisplay": true,
+                "valueName": "copy-into"
+              },
+              {
+                "abstract": "Forward this port of the Mac to the machine, as 8080:80.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "forward"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "forward"
+                },
+                "shouldDisplay": true,
+                "valueName": "forward"
+              },
+              {
+                "abstract": "Connect the machine to this destination, as example.com or tcp host:8080.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "destination"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "destination"
+                },
+                "shouldDisplay": true,
+                "valueName": "destination"
+              },
+              {
+                "abstract": "Attach the USB device with this vendor and product, as 046d:c52b.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "usb"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "usb"
+                },
+                "shouldDisplay": true,
+                "valueName": "usb"
+              },
+              {
+                "abstract": "The USB device's serial number.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "option",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "serial"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "serial"
+                },
+                "shouldDisplay": true,
+                "valueName": "serial"
+              },
+              {
+                "abstract": "Delete the machine.",
+                "isOptional": true,
+                "isRepeating": false,
+                "kind": "flag",
+                "names": [
+                  {
+                    "kind": "long",
+                    "name": "delete"
+                  }
+                ],
+                "parsingStrategy": "default",
+                "preferredName": {
+                  "kind": "long",
+                  "name": "delete"
+                },
+                "shouldDisplay": true,
+                "valueName": "delete"
               }
             ],
             "commandName": "revoke",
-            "discussion": "A name or a path takes it from every build of the program OSMates has seen under it. `guest` takes it from the programs in the machine --vm names, or in every machine.",
-            "shouldDisplay": true,
-            "superCommands": [
-              "osmates",
-              "agents"
-            ]
-          },
-          {
-            "abstract": "Set the profile that bounds every session of an agent's program, from its next call.",
-            "arguments": [
-              {
-                "abstract": "The program's executable path, name or key.",
-                "isOptional": false,
-                "isRepeating": false,
-                "kind": "positional",
-                "parsingStrategy": "default",
-                "shouldDisplay": true,
-                "valueName": "client"
-              },
-              {
-                "abstract": "read-only, operator or full.",
-                "allValues": [
-                  "read-only",
-                  "operator",
-                  "full"
-                ],
-                "isOptional": false,
-                "isRepeating": false,
-                "kind": "positional",
-                "parsingStrategy": "default",
-                "shouldDisplay": true,
-                "valueName": "profile"
-              }
-            ],
-            "commandName": "profile",
-            "discussion": "read-only lets it only look, operator use the machines there are, and full also create, clone, delete and run throwaway machines. It bounds its MCP sessions with the narrower of it and their --profile, and its `osmates agent` commands with it alone. A program has full until you set one. Name the program as `osmates agents allow` takes it.",
+            "discussion": "Without an option it takes everything back. --vm alone also takes a machine the program made. A name or a path takes it from every build of the program OSMates has seen under it. `guest` takes it from the programs in the machine --vm names, or in every machine.",
             "shouldDisplay": true,
             "superCommands": [
               "osmates",
@@ -14594,7 +14768,7 @@
                   }
                 ],
                 "commandName": "remove",
-                "discussion": "Delete the Mac's access key at the provider first: the roster stops a removed Mac's signatures, but not its requests to the store. Without --yes, it asks first.",
+                "discussion": "Delete the Mac's access key at the provider first: the roster stops a removed Mac's signatures, but not its requests to the store. This Mac removes itself with its own key, so its key goes after, and then `osmates roam store remove`. Without --yes, it asks first.",
                 "shouldDisplay": true,
                 "superCommands": [
                   "osmates",
