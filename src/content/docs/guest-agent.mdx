@@ -3,6 +3,8 @@ title: Install and allow the guest agent
 description: Install the guest agent when a machine doesn't have it, and let it through Smart App Control, Defender, or your organization's policy.
 ---
 
+import Screenshot from "../../components/Screenshot.astro";
+
 The guest agent is a small program inside a machine that does what OSMates can't do from outside: run commands, copy files, share folders and the clipboard, forward ports, and read the controls on the screen. Without it, a machine still starts, and you can use it in its window.
 
 Normally you don't deal with it. OSMates installs it when it sets up Windows, Linux, or macOS for you, and brings it up to date when the machine starts. You're here for one of two reasons: a machine you installed or imported doesn't have it, or something in Windows is blocking it.
@@ -57,6 +59,8 @@ When the agent is blocked, commands, file copies, control reading, and the agent
 ## Check Smart App Control
 
 In Windows, open **Windows Security**, then choose **App & browser control > Smart App Control settings**.
+
+<Screenshot name="smart-app-control" alt="The Smart App Control page of Windows Security, with the choices On, Evaluation, and Off. Evaluation is selected." />
 
 | State | What it means for the guest agent |
 |---|---|
