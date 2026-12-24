@@ -4,6 +4,7 @@ description: Compare the ready-made Linux desktops, create one that draws on you
 ---
 
 import { TabItem, Tabs } from "@astrojs/starlight/components";
+import Desktops from "../../components/Desktops.astro";
 
 OSMates sets up four Linux desktops for you. You give it a name and a password, and you get a desktop that's signed in and draws on your Mac's GPU.
 
@@ -15,6 +16,8 @@ OSMates sets up four Linux desktops for you. You give it a name and a password, 
 | **Debian** 13 | Xfce, with Firefox ESR | 303 MB, then 331 MB of packages |
 | **Fedora** Workstation 44 | GNOME | 1.2 GB, then packages from Fedora's mirrors |
 | **Omarchy** | Hyprland on Arch Linux | 6.1 GB |
+
+<Desktops />
 
 Ubuntu is the default, and the one to take if you have no preference. Debian is the light one: it's ready in about 10 minutes against Ubuntu's 20, and starts with 4 GiB of memory instead of 8. Omarchy is different enough to have [its own page](/docs/omarchy).
 
