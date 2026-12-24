@@ -3,6 +3,8 @@ title: Chat with your agent in OSMates
 description: Open the coding agent you already use in an OSMates window, next to the machine it works on.
 ---
 
+import Screenshot from "../../components/Screenshot.astro";
+
 If you'd rather not switch between a terminal and a machine, you can talk to your AI agent in an OSMates window. It's the same agent, with the account you already have. OSMates only shows the conversation.
 
 ## Get your agent ready
@@ -20,6 +22,8 @@ Then sign in to the agent in Terminal. OSMates can't do that for you, and never 
 5. Click **Start**, type what you want, and press Command-Return.
 
 When you opened the window from a machine, the agent is told which machine you mean.
+
+<Screenshot name="agent-start" width={480} alt="The Agent window before a conversation, with Gemini CLI as the agent, Full as the tools, a folder, and the Start button" />
 
 :::caution
 The agent itself runs on your Mac, as you, not in the machine. The folder is where it starts, not a limit on what it can open. If it shouldn't run on your Mac at all, [run it inside a machine](/docs/code).

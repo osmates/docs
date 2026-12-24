@@ -4,6 +4,7 @@ description: Bring a Windows, Linux, or macOS machine to OSMates, and prepare it
 ---
 
 import { Steps } from "@astrojs/starlight/components";
+import Screenshot from "../../components/Screenshot.astro";
 
 You don't have to reinstall to move to OSMates. It makes its own copy of a machine you have in another app and leaves the original as it is, so you can go back to it if something doesn't work out.
 
@@ -41,6 +42,8 @@ Do this in the original app. It installs the guest agent and gets Windows ready 
 4. Let Windows shut down, and don't start it there again.
 
 </Steps>
+
+<Screenshot name="import-machine" alt="New Machine with From Another App selected. It has a Choose button for the machine and a Save Preparation Disc button." />
 
 The tool also turns off hibernation and suspends BitLocker for one start, which is why the next start should be the one in OSMates. Before it shuts down, it shows the machine's system UUID and copies it. If the machine is a `.hdd` folder, keep that UUID, because the folder doesn't contain it.
 
