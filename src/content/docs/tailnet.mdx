@@ -24,25 +24,55 @@ osmates remote set tailnet on
 osmates remote passkey add
 ```
 
-Next time, open the address and tap **Sign In with Passkey**. You stay signed in for 12 hours, or until you haven't used the page for 30 minutes.
+Next time, open the address and tap **Sign In with Passkey**. You stay signed in for up to 12 hours. After 30 minutes without using the page, you sign in again.
+
+<Screenshot name="browser-machines" alt="The page on a phone, for a Mac named studio. An agent's question with an Answer button is at the top. Below are the machines dev, with Open and Actions, and win, with Start, and then Turn On Notifications." width={360} />
 
 ## Answer an agent
 
-When an AI agent needs you, its question is on the page. Tap **Answer** and allow or refuse it, as you would [on your Mac](/docs/agent-access#allow-an-agent).
+When an AI agent needs you, its question is at the top of the page.
 
-To hear about questions on an iPhone or iPad, open the address in Safari and add it to your Home Screen. Open it from there, sign in, and tap **Turn On Notifications**. The notification only names the Mac and the machine. What the agent wants stays on the page.
+1. Tap **Answer**. You see what the agent would get, in the same words as [on your Mac](/docs/agent-access#allow-an-agent).
+2. Choose how long your answer lasts, if there's a choice.
+3. Tap **Allow** and confirm with your passkey, or tap **Don't Allow**. Refusing needs no passkey.
+
+<Screenshot name="browser-question" alt="The page on a phone. It asks: Let Claude Code by Anthropic PBC use dev? It lists what the agent can do in the machine. Below are Allow for, set to Always, when the question ends, and the Don't Allow and Allow buttons." width={360} />
+
+To hear about questions, tap **Turn On Notifications** at the bottom of the page. On an iPhone or iPad, first open the address in Safari, add it to your Home Screen, and open it from there. A notification only names the Mac and the machine. What the agent wants stays on the page.
 
 ## Use a machine
 
-Tap **View** beside a machine. If it's off, tap **Start** first. Then tap in the picture to click in the machine.
+Tap **Open** beside a machine. If it's off, tap **Start** first.
 
-To type from a phone, use the text box above the picture and press Return to send the text. When the box is empty, Return goes to the machine as Return. On a computer, click the picture and type directly. Shortcuts that your browser or device keeps for itself, such as Command-Tab, are under **Keys**.
+On a phone or tablet:
 
-**Shut Down** in the **Machine** menu asks the system to turn off and never forces it. A macOS machine at its login window sends no picture, so choose **Machine > Sign In**. When an agent is using the machine, **Take Control** and **Resume Agent** work as [on your Mac](/docs/agent-control).
+| To | Do this |
+| --- | --- |
+| Click | Tap |
+| Right-click | Touch and hold |
+| Drag | Move one finger |
+| Scroll | Move two fingers |
+| Zoom in on the picture | Pinch |
+| Type | Use the text box above the picture, then press Return. With the box empty, Return goes to the machine. |
+
+On a computer, click the picture and type directly. Your browser keeps some shortcuts for itself, such as Command-Tab. They're under **Send Keys**. In Chrome and Edge, **Full Screen** passes them on too.
+
+**Actions** starts, stops, and suspends the machine. **Shut Down** asks the system to turn off and never forces it. What could lose your work, such as **Force Stop**, needs your passkey again.
+
+If macOS or Windows waits at its login window or is locked, choose **Sign In** and confirm with your passkey.
+
+While an agent uses the machine, you only watch. Tap **Take Control** to use it yourself, and **Resume Agent** to hand it back, as [on your Mac](/docs/agent-control).
 
 What you do is recorded in the Mac's activity under the passkey's name.
 
-Some macOS and Linux machines have to [allow their screen to be sent](/docs/remote#allow-the-screen-inside-a-machine) first, and a machine can be open in two places at once. Your Mac also has to be [awake and logged in](/docs/remote#keep-the-other-mac-reachable).
+## If there's no picture
+
+- **The browser can't show it.** Safari, Chrome, and Edge can, and Firefox on a computer. In Firefox on Android, everything but the screen works.
+- **The machine doesn't send it.** Some macOS and Linux machines have to [allow their screen to be sent](/docs/remote#allow-the-screen-inside-a-machine) first.
+- **It's open in two places already.** That's the most a machine takes, counting other Macs. Close one of them.
+- **The page doesn't open at all.** Your Mac has to be [awake and logged in](/docs/remote#keep-the-other-mac-reachable).
+
+Files, the clipboard, snapshots, and a machine's settings aren't on the page. Use them on the Mac.
 
 ## Remove a passkey
 
