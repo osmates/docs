@@ -5,87 +5,86 @@ description: Answer an agent's question, set up access before it asks, and take 
 
 import Screenshot from "../../components/Screenshot.astro";
 
-An AI agent can't use a machine until you say so. You give access to one program, for one machine, for a set time, and you can take it back whenever you like.
+An AI agent can't use a machine until you say so. OSMates asks you once for each machine. After that, it asks only when something crosses into your Mac or can't be undone.
 
 ## Allow an agent
 
-The first time an agent wants to use a machine, OSMates asks you in a window like this one:
+The first time an agent wants to use a machine you made, a panel opens on your Mac:
 
-<Screenshot name="agent-question" alt="The question window for Claude Code, which asks to see the screen, state, and logs of the Windows 11 machine. The choices are This session, 24 hours, and Always." />
+<Screenshot name="agent-question" alt="A panel that asks: Let Claude Code by Anthropic PBC use dev? It lists what the agent can do in the machine. Below are a duration, set to Always, and the Don't Allow and Allow buttons." width={480} />
 
-If you're working in another app, the OSMates icon bounces once in the Dock, and you get a notification if you've turned them on. The question is in front when you switch to OSMates.
-
-1. Check who's asking. **Signed by** comes from the program's signature. **Calls itself** is only what the program says about itself.
-2. Under **It asks to**, turn off anything it shouldn't do. If you already know it'll need more, open **Allow more** and turn that on now, so it doesn't have to ask again.
-3. Next to **For**, choose **This session**, **24 hours**, or **Always**.
+1. Check the name after **by**. It comes from the program's signature, so another program can't borrow it.
+2. If the panel lists folders of your Mac, the machine shares them. The agent can change what's in them, and going back to a snapshot doesn't bring those files back.
+3. Choose how long your answer lasts.
 4. Click **Allow**.
 
-Return does nothing in this window, so you can't allow something by typing on. Escape means **Don't Allow**. After that, OSMates refuses the agent on that machine for 10 minutes without asking you again. The same goes for a switch you turned off.
+The agent waits while you decide, and goes on by itself when you click **Allow**. You don't have to go back and tell it.
 
-If you'd rather answer later, close the window. The question waits for 10 minutes under **Waiting for You** in **Permissions**, where you click **Answer**. Some agents also show a link to the question. It only brings the window forward on the Mac where the agent runs, and the agent can't answer for you.
+Your answer covers the whole machine: its screen, typing and clicking, running programs, files inside, snapshots, and starting or stopping it. If that's more than you want, [let it only look](#let-an-agent-only-look), or give it [a sandbox](/docs/agent-sandbox).
 
-### What each switch allows
+If you click **Don't Allow**, OSMates refuses the same request from that program for 10 minutes without asking you again.
 
-Most switches say what they mean. These are the ones to think about:
+### If you're away
 
-- **Run programs as an administrator or the system** is full control of the machine. The accounts OSMates creates are administrators.
-- **Take and revert snapshots** lets the agent put the machine back to an earlier state, not only save the current one.
-- **Start, stop, clone, rename and delete it, and grow its disk** still asks you before the agent deletes a machine it didn't make.
-- **Copy files between it and this Mac** still asks you for each copy, unless you allowed the folder.
+Close the panel, and the question moves to **Waiting for You** in **Permissions**. After 30 seconds without an answer, you also get a notification, if you've turned them on. Paired Macs show the question too.
 
-If the machine has shared folders, the window lists them. An agent that can work in the machine can change what's in them, and undoing its session doesn't bring those files back.
+A question stays open for up to 10 minutes. Some agents stop waiting sooner. The question then stays for another 30 seconds, and if you haven't answered, it closes and nothing has run. The agent can ask again.
 
-### Questions you get every time
+### How long an answer lasts
 
-Some requests reach out of the machine, or can't be taken back. OSMates asks about each of them, whatever you allowed before:
+**Always** is there for programs signed by Apple or a developer team, because the signature is how OSMates recognizes them next time. Other programs get 24 hours at most. If OSMates can't identify the program, access ends with its session.
 
-- Copying between your Mac and a machine. You can answer for that copy, or for any copy with that folder.
-- Using an installation file or disk image on your Mac, or importing a machine from it.
-- Opening a new forwarded port on your Mac.
-- Reaching a destination that the machine's [network access](/docs/egress) refuses. The window shows the agent's reason, and **Allow** adds the destination to the machine's list.
-- Deleting a machine the agent didn't make. The button then says **Delete**.
+An agent that runs on Node or Python is recognized as Node or Python. What you allow then goes for every script the same interpreter runs, so choose a shorter time.
+
+## What else it asks about
+
+| The agent wants to | Your answer lasts |
+|---|---|
+| Make machines, and use the ones it makes | Always, or this session |
+| Copy files from or into a folder on your Mac | Always, or this time |
+| Forward a port of your Mac | This time |
+| Reach a destination the machine's [network access](/docs/egress) refuses | This time |
+| Attach a USB device | This time |
+| Delete a machine it didn't make | This time |
+
+An answer for a folder counts for every machine the agent uses, but only in one direction. If it may copy out of a folder, it still has to ask before it writes there.
+
+Some folders hold too much for one answer. For a file directly in your home folder, OSMates asks about that file alone, so a yes for `~/notes.txt` doesn't open `~/.ssh`. Hidden folders, and those in `~/Library`, can't be allowed for good in the panel.
 
 ## Give access before the agent asks
 
-Do this when nobody will be there to answer, or when you'd like to decide everything at once:
+Do this when nobody will be there to answer:
 
 1. Select **Permissions** in the library, then click **Allow an Agent** in the toolbar.
 2. Next to **Agent**, pick the program. If it has never asked before, pick **Choose Program** and find it.
-3. Next to **Machine**, pick one. **New Machines** lets the agent create and clone machines and run throwaway ones, and nothing else.
-4. Turn on what it may do, and choose how long.
-5. If it'll copy files, click **Add Folder** under **Folders whose copies don't ask**. Turn on **Read only** if it should only take files from there.
-6. Click **Allow**.
+3. Next to **Machine**, pick a machine, **New Machines**, or **Choose Folder**.
+4. Choose the access and how long it lasts, then click **Allow**.
+
+<Screenshot name="permissions" alt="Permissions in the library. Below Claude Code by Anthropic PBC are three rows: New Machines, a machine it may use, and a folder it may copy files from, each with how long it lasts." />
 
 In Terminal, name the program by its path:
 
 ```sh
-osmates agents allow ~/.local/bin/claude --vm dev --scope observe,input --for 24h
+osmates agents allow ~/.local/bin/claude --vm dev --for always
+osmates agents allow ~/.local/bin/claude --new-machines --for always
+osmates agents allow ~/.local/bin/claude --copy-from ~/Projects/site --for 24h
 ```
 
-These are the names for `--scope`:
+Together with `--vm`, these allow one thing on that machine:
 
-| Scope | The agent can |
+| Option | The agent can |
 |---|---|
-| `observe` | See its screen, state, and logs |
-| `input` | Type and click |
-| `exec_user` | Run programs as an account that isn't an administrator |
-| `exec_admin` | Run programs as an administrator or the system |
-| `guest_files` | Read and write the machine's files |
-| `host_transfer` | Copy files between it and this Mac |
-| `snapshots` | Take and revert snapshots |
-| `lifecycle` | Start, stop, clone, rename, and delete it, and grow its disk |
-| `network` | Forward this Mac's ports to it, and change its network |
-| `usb` | Attach and detach this Mac's USB devices |
+| `--forward 8080:80` | Forward port 8080 of your Mac to port 80 of the machine |
+| `--destination example.com` | Connect the machine to that host |
+| `--usb 046d:c52b` | Attach the USB device with that vendor and product |
+| `--delete` | Delete the machine |
+| `--view-only` | Look at the machine, and change nothing |
 
-For new machines, use `--new-machines --scope lifecycle` in place of `--vm`. To allow a folder, add `--folder <path>`, and `--read-only` if you want that.
+`--copy-into <folder>` is the other direction of `--copy-from`.
 
-How long you can choose depends on how the program is signed, because that's how OSMates recognizes it next time. A program signed by Apple or a developer team can have **Always**. An unsigned one gets 24 hours at most. If OSMates can't identify the program, access ends with its session.
+### Let Codex run without you
 
-### Agents that run without you
-
-`claude -p` and `codex exec` can't wait for an answer, so a call that needs one fails. When a saved permission would have helped, the error includes the `osmates agents allow` command to run.
-
-`codex exec` has a second hurdle: it cancels calls that Codex itself would ask about, before OSMates sees them. To let them through, add this line under `[mcp_servers.osmates]` in `~/.codex/config.toml`:
+`codex exec` cancels calls that Codex itself would ask about, before OSMates sees them. To let them through, add this line under `[mcp_servers.osmates]` in `~/.codex/config.toml`:
 
 ```toml
 default_tools_approval_mode = "approve"
@@ -93,47 +92,40 @@ default_tools_approval_mode = "approve"
 
 OSMates still checks every call. But Codex now stops asking about OSMates tools in all its sessions, not only in `codex exec`.
 
-## Change or revoke access
+## Let an agent only look
 
-**Permissions** lists each program with its machines below it. Select a machine, then click **Edit** or **Revoke** in the toolbar. The change applies from the agent's next call.
+With **View Only**, an agent sees a machine and its files, and can't change anything. OSMates refuses the rest without asking you. This goes before everything else you allowed, also on a machine the agent made.
 
-To take everything away from a program, select one of its rows and choose **Agent > Revoke Everything for** it in the toolbar. **Allow on Another Machine** in the same menu copies its access to a second machine.
+In **Permissions**, choose **View Only** next to **Access** when you allow the agent, or select the machine's row and click **Edit**. In Terminal:
 
-In Terminal, `--replace` swaps the old access for the new:
+```sh
+osmates agents allow ~/.local/bin/claude --vm dev --view-only --for always
+```
+
+To leave tools out of every session of one connection, use a [profile](/docs/agents#pick-a-profile).
+
+## Take access away
+
+In **Permissions**, select a row and click **Remove** in the toolbar. It applies from the agent's next call, which asks you again. To take back everything a program may do, open the **Agent** menu in the toolbar and choose **Remove Everything for** it.
+
+In Terminal, `revoke` takes the same options as `allow`. Without one, it takes everything:
 
 ```sh
 osmates agents list
-osmates agents allow ~/.local/bin/claude --vm dev --scope observe --for always --replace
 osmates agents revoke claude-code --vm dev
+osmates agents revoke claude-code
 ```
 
-If you revoke `host_transfer`, the folders you allowed for copies go with it. If an agent is working right now and you want it to stop first, [take control](/docs/agent-control).
+If an agent is working right now and you want it to stop first, [take control](/docs/agent-control).
 
-## Access to machines an agent made
+## Machines an agent made
 
-An agent doesn't have to ask about a machine it created itself, for as long as it's allowed to create machines. A clone gets the access the agent has on the original, so a clone isn't a way around your answer.
+An agent that may make machines can use the ones it made without asking, also in later sessions. That ends when you take away **New Machines**, or when the machine shares a folder of your Mac.
 
-Even there, it asks before it copies files with your Mac, forwards a port, or uses a USB device. To end its access, revoke its right to create machines or, for a clone, its access to the original.
-
-## Limit every session of an agent
-
-Permissions are per machine. An access limit covers one program everywhere, even on machines it makes. Set one when a program should never do more than look, or never create or delete machines:
-
-1. In **Permissions**, select any of the program's rows.
-2. Click **Inspector** in the toolbar and choose a [profile](/docs/agents#pick-a-profile) under **Access Limit**.
-
-Or in Terminal:
-
-```sh
-osmates agents profile ~/.local/bin/claude operator
-```
-
-Without a limit, a program has Full. If its connection has a profile too, the narrower of the two applies. Programs that OSMates can't identify can't have a limit.
+A copy of one of your machines counts as made by the agent too, unless it shares a folder.
 
 ## What these permissions don't cover
 
 They cover what an agent does through OSMates' agent tools. They don't stop an agent that can run any command on your Mac, because such an agent acts as you. It could run the ordinary `osmates` command, including `osmates agents allow`. What holds it back there is its own app's approval of shell commands, so read those before you approve them.
-
-OSMates recognizes a program by its executable. When an agent runs on Node or Python, that executable is the interpreter, and access you give it is shared by every script the same interpreter runs. For those, choose a short time over **Always**.
 
 Some things no agent tool can do at all: answer a question, read or change permissions, change a machine's shared folders, see a saved password, or turn recording on or off.

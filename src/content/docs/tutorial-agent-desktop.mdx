@@ -33,23 +33,13 @@ are right.
 
 ## 3. Allow it
 
-Before Claude Code can do anything in the machine, a window from OSMates asks you:
+Before Claude Code can do anything in the machine, a panel from OSMates asks you:
 
-<Screenshot name="agent-question" alt="The question window. Claude Code, signed by Anthropic PBC, asks to see the screen, state, and logs of the Windows 11 machine." />
+<Screenshot name="agent-question" alt="A panel that asks: Let Claude Code by Anthropic PBC use dev? It lists what the agent can do in the machine, with a duration and the Don't Allow and Allow buttons." width={480} />
 
-Look at **Signed by** to see that it's really Claude Code. It asks only for what it needs right now, so your question may list something else than the one here. For this test it needs three things. Open **Allow more** and turn on the ones that are missing:
+The name after **by** comes from the program's signature, so **Anthropic PBC** tells you it's really Claude Code. If the machine shares a folder, the panel lists it, because a program in Windows can change what's in there.
 
-- **See its screen, state and logs**
-- **Type and click**
-- **Run programs as an administrator**
-
-If the machine has a shared folder, there's a fourth, **Copy files between it and this Mac**. A program in Windows can change what's in that folder, and that folder is on your Mac.
-
-Leave **This session** selected and click **Allow**.
-
-Now go back to Claude Code. It shows a question of its own and says that it can't open the link in it. You don't need the link, because you've already answered. Choose **I'm done, continue**.
-
-If you left one of the switches off, nothing breaks. You get another question when Claude Code needs it.
+Choose **This Session** for this test and click **Allow**. Claude Code has been waiting and goes on by itself. It won't ask about this machine again until you end the session.
 
 ## 4. Watch, and take over
 

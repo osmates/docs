@@ -23,7 +23,7 @@ There's one exception, in a library we include. DXMT draws Direct3D on your Mac'
 
 An AI agent connected to OSMates runs its commands with [`vm_exec`](/docs/mcp/vm_exec) and [`vm_run`](/docs/mcp/vm_run), and both run them inside a machine. None of the OSMates tools runs a program on your Mac.
 
-You stay in charge of what crosses over. An agent needs your permission before it first uses a machine, and each copy between your Mac and a machine asks you, unless you've allowed that folder. When an agent signs in to a machine, OSMates types the password from your Keychain, and [the agent never sees it](/docs/mcp/vm_sign_in). With Pro, a machine can use an API key while it [holds only a placeholder](/docs/credentials) for it.
+You stay in charge of what crosses over. An agent needs your permission before it first uses a machine, and again before it copies files from or into a folder on your Mac. When an agent signs in to a machine, OSMates types the password from your Keychain, and [the agent never sees it](/docs/mcp/vm_sign_in). With Pro, a machine can use an API key while it [holds only a placeholder](/docs/credentials) for it.
 
 Be aware of what this doesn't cover. The agent's own app still runs on your Mac, with whatever access you give that app. If you want it off your Mac too, [run the agent in a machine](/docs/code).
 

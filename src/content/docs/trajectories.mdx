@@ -14,7 +14,7 @@ You need two things:
 - A machine or [template](/docs/templates) in the state where the task begins, such as an Ubuntu desktop with the right app open or installed.
 - A program that runs your agent once and ends when it's done. It drives the machine through [`osmates agent`](/docs/agent-cli), MCP, or an [SDK](/docs/sdk).
 
-[Allow that program](/docs/agent-access#give-access-before-the-agent-asks) on the source machine before you start. The clones then allow it too, and you aren't asked for each one.
+[Allow that program](/docs/agent-access#give-access-before-the-agent-asks) on the source machine before you start. The clones then allow it too, so it doesn't ask for each one.
 
 ```sh
 osmates trajectory run ubuntu --task "Make a folder named done on the desktop" --count 4 -- ./agent.sh
