@@ -38,13 +38,13 @@ To disconnect, Control-click the agent in **Agents** settings and choose **Disco
 
 ## Answer its first question
 
-The first time an agent wants to use one of your machines, OSMates opens a window and asks you.
+The first time an agent wants to use one of your machines, a panel on your Mac asks you.
 
-<Screenshot name="agent-question" alt="A window asking whether to allow Claude Code to use the Windows 11 machine, with one switch, a choice of This session, 24 hours, or Always, and the Don't Allow and Allow buttons" />
+<Screenshot name="agent-question" alt="A panel that asks: Let Claude Code by Anthropic PBC use dev? It lists what the agent can do in the machine, with a duration and the Don't Allow and Allow buttons." width={480} />
 
-Check who signed the program, turn off anything it shouldn't do, and choose how long the answer lasts. A machine that the agent created itself doesn't need a question.
+Check who signed the program, choose how long your answer lasts, and click **Allow**. The agent has been waiting and goes on by itself. It doesn't ask about that machine again, and it asks once before it makes machines of its own.
 
-Some agents run without anyone watching, such as `claude -p` in a script. They can't wait for you, so [give them access first](/docs/agent-access#give-access-before-the-agent-asks).
+If nobody will be there to answer, such as with `claude -p` in a script, [give it access first](/docs/agent-access#give-access-before-the-agent-asks).
 
 ## Pick a profile
 
@@ -60,7 +60,7 @@ A profile decides which tools the agent has at all. Your permission then decides
 
 You get Full unless you choose another one. That's what an agent needs to make itself a machine for each task. Choose Operator when it should stay in the machines you set up, or Read Only when it should only look.
 
-To change the profile later, click **Change** beside the agent. In Terminal, add `--profile operator` to `osmates mcp install`. The profile covers this one connection. To hold a program to a limit in every session, set an [access limit](/docs/agent-access#limit-every-session-of-an-agent).
+To change the profile later, click **Change** beside the agent. In Terminal, add `--profile operator` to `osmates mcp install`. The profile covers this one connection. To hold an agent to looking at one machine, whatever the connection, give it [View Only](/docs/agent-access#let-an-agent-only-look).
 
 ## If your agent isn't listed
 
@@ -111,7 +111,7 @@ osmates mcp install claude-code --mac studio
 
 The agent gets a second server, `osmates-studio`, next to the local one. In a client you set up by hand, add that server yourself, with `["mcp", "--mac", "studio"]` as its `args`. The other Mac still decides what's allowed. Its questions appear here too, so you don't have to walk over to answer them.
 
-The agent can't reach installation files on the other Mac, so create or import machines there yourself. If the connection drops, the other Mac keeps the session for 2 minutes.
+The agent can't reach installation files on the other Mac, so create or import machines there yourself. A call that's running when the connection drops ends with an error, and the agent can make it again. The other Mac keeps the session for 2 minutes. `--mac` doesn't go with `--profile operator`: what the agent may do is decided on the other Mac.
 
 When two Macs share a name, use an identifier from `osmates remote devices` instead, such as `--mac mac-3fa29c01b2d4`. To remove the server, run `osmates mcp uninstall claude-code --mac studio`.
 

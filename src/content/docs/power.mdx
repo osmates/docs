@@ -29,8 +29,8 @@ osmates vm stop dev
 
 Either way, the guest is asked to shut down, as if you'd chosen it from its own menu. They differ in what happens when it doesn't:
 
-- **From the machine's window**, OSMates asks and leaves the rest to the guest. An app with unsaved work can hold up the shutdown, and you can go and save it.
-- **From the library or Terminal**, the guest has 30 seconds, and then it's turned off. Save your work first.
+- **In the app**, OSMates leaves the rest to the guest. An app with unsaved work can hold up the shutdown, and you can go and save it. The machine then says **Did Not Shut Down** and stays on.
+- **In Terminal**, the guest has 30 seconds, and then it's turned off. Save your work first.
 
 **Machine > Force Stop**, or `osmates vm stop dev --force`, turns the machine off immediately, like pulling the plug. Whatever wasn't saved is lost, so keep it for a guest that's stuck.
 

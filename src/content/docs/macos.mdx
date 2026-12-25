@@ -127,7 +127,7 @@ osmates vm start dev --recovery
 
 If the machine is suspended, first run `osmates vm stop dev --discard`, which throws away what it had in memory.
 
-When you're done, choose **Apple menu > Shut Down** in the machine. The next start is a normal one. **Machine > Shut Down** works too, but macOS Recovery ignores the request, so OSMates turns the machine off after 30 seconds.
+When you're done, choose **Apple menu > Shut Down** in the machine. The next start is a normal one. macOS Recovery ignores **Machine > Shut Down**, so use its own menu.
 
 The guest agent isn't running in macOS Recovery. An AI agent can still use the screen, keyboard, and pointer there, and nothing else.
 

@@ -1437,8 +1437,15 @@
         "delete",
         "start",
         "suspend",
+        "start-from-disk",
+        "shut-down",
+        "restart",
+        "force-stop",
         "snapshot",
         "revert",
+        "delete-snapshot",
+        "undo-session",
+        "sign-in",
         "exec",
         "run",
         "transfer",
@@ -1454,7 +1461,8 @@
         "move-image-cache",
         "template-push",
         "template-pull",
-        "roam"
+        "roam",
+        "send"
       ],
       "type": "string"
     },
@@ -1898,6 +1906,63 @@
           },
           "required": [
             "roamed"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "stopped": {
+              "properties": {
+                "status": {
+                  "$ref": "#/$defs/VirtualMachineStatus"
+                }
+              },
+              "required": [
+                "status"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "stopped"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "snapshotDeleted": {
+              "properties": {
+                "record": {
+                  "$ref": "#/$defs/SnapshotRecord"
+                }
+              },
+              "required": [
+                "record"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "snapshotDeleted"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "signedIn": {
+              "properties": {
+                "verification": {
+                  "$ref": "#/$defs/Verification"
+                }
+              },
+              "required": [
+                "verification"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "signedIn"
           ],
           "type": "object"
         }
@@ -2774,7 +2839,7 @@
           "type": "integer"
         },
         "problem": {
-          "type": "string"
+          "$ref": "#/$defs/StatedReason"
         },
         "retries": {
           "type": "boolean"
@@ -3156,6 +3221,19 @@
       "enum": [
         "mac",
         "pc"
+      ],
+      "type": "string"
+    },
+    "ShutDownObstacle": {
+      "enum": [
+        "screenLocked"
+      ],
+      "type": "string"
+    },
+    "ShutDownRequest": {
+      "enum": [
+        "asked",
+        "unanswered"
       ],
       "type": "string"
     },
@@ -3655,6 +3733,9 @@
       ],
       "type": "object"
     },
+    "StatedReason": {
+      "type": "string"
+    },
     "Suspension": {
       "properties": {
         "bytes": {
@@ -3805,7 +3886,7 @@
           "$ref": "#/$defs/ControlSummary"
         },
         "detail": {
-          "type": "string"
+          "$ref": "#/$defs/StatedReason"
         },
         "display": {
           "$ref": "#/$defs/DisplaySpec"
@@ -3824,6 +3905,12 @@
         },
         "pauseReason": {
           "$ref": "#/$defs/PauseReason"
+        },
+        "shutDownObstacle": {
+          "$ref": "#/$defs/ShutDownObstacle"
+        },
+        "shutDownRequest": {
+          "$ref": "#/$defs/ShutDownRequest"
         },
         "shutdownWait": {
           "$ref": "#/$defs/ShutdownWait"
@@ -4138,7 +4225,7 @@
           "$ref": "#/$defs/GitObjectFormat"
         },
         "outstanding": {
-          "type": "string"
+          "$ref": "#/$defs/StatedReason"
         },
         "pushedAt": {
           "format": "date-time",

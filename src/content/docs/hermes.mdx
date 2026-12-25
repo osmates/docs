@@ -45,14 +45,14 @@ There are four settings, all under `plugins.entries.osmates.settings`:
 
 ## Allow Hermes before an unattended run
 
-The first task makes OSMates ask you whether to allow it. The window names Python, because that's what Hermes runs on.
+The first task makes OSMates ask you whether to allow it. The panel names Python, because that's what Hermes runs on.
 
-Before you leave it alone with a cron job, give it access ahead. Find its key in the list, then allow it to make clones and to use `dev`. A clone gets the access Hermes has on its source:
+Before you leave it alone with a cron job, give it access ahead. Find its key in the list, then allow it to use `dev` and to make machines. It can use the clones it makes without asking:
 
 ```sh
 osmates agents list
-osmates agents allow <key> --new-machines --scope lifecycle --for 24h
-osmates agents allow <key> --vm dev --scope observe,lifecycle,exec_admin --for 24h
+osmates agents allow <key> --new-machines --for 24h
+osmates agents allow <key> --vm dev --for 24h
 ```
 
 This access belongs to that Python, so any other script it runs has it too. That's a reason to keep the time short.

@@ -18,20 +18,23 @@ Start on the Mac that has the machines:
 Then, on the Mac you want to use them from:
 
 1. In **Remote** settings, click **Connect to a Mac**.
-2. Choose the first Mac, or enter its address, such as `studio.local`, and click **Connect**. A six-digit code appears.
-3. Type that code on the first Mac and click **Pair**.
-4. When the first Mac says that it's paired, click **It Did** on this one. If it doesn't say so, don't click it, because you may be talking to something else.
+2. Choose the first Mac, or enter its address, such as `studio.local`, and click **Connect**. Both Macs now show a six-digit number.
+3. If the numbers are the same, click **Numbers Match** here and **Allow** on the first Mac. If they differ, click **Cancel** here and **Don't Allow** there, because something else is answering.
 
 macOS asks both Macs whether OSMates may find devices on the local network. Allow it, or they won't see each other. A Mac you only reach over a VPN isn't listed, but [its address works](/docs/known-issues#mac-isnt-found-when-pairing).
 
-If the Mac with the machines has no screen, do its part over ssh:
+Pairing works in one direction. To use this Mac's machines from the other one too, pair them again the other way round.
+
+You can start from Terminal as well. On the Mac that has the machines:
 
 ```sh
 osmates remote set network on
 osmates remote pair
 ```
 
-The other Mac's part is `osmates remote pair --to studio.local`.
+The other Mac's part is `osmates remote pair --to studio.local`. You still click **Allow** in OSMates on the first Mac, so if it has no screen, connect to it with Screen Sharing for that.
+
+If you paired your Macs in OSMates 0.8.0 or earlier, update both and pair them once more.
 
 ## Open a machine
 
@@ -39,7 +42,7 @@ Select the other Mac under **Remote Macs** in the library's sidebar and click **
 
 Click in the window to type in the machine, and press Control-Option to get your keyboard back.
 
-You can do most of what you'd do at the other Mac: start, suspend, and shut down machines, sign in to them, and answer questions from the AI agents there, which appear on both Macs. When an agent is using the machine, you can [take control](/docs/agent-control). You can't force a machine to stop, or use installation files from here. For those, go to the other Mac.
+You can do most of what you'd do at the other Mac: start, suspend, and shut down machines, sign in to them, and answer questions from the AI agents there, which appear on both Macs. While an agent uses the machine, you only watch, until you click [**Take Control**](/docs/agent-control). You can't force a machine to stop, or use installation files from here. For those, go to the other Mac.
 
 The other Mac records what you do in its activity, under this Mac's name.
 
@@ -86,4 +89,4 @@ Until you do, a paired Mac can use all the machines on this one, so unpair a lap
 
 Each Mac proves who it is with a key in its keychain. After an update, macOS may want your permission before OSMates uses it again. **Remote** settings say so: click **Allow** there, then **Always Allow** in the keychain's own dialog. Your Macs stay paired. Over Screen Sharing, `osmates remote key allow` brings up the same dialog.
 
-If the key is gone, click **New Device Key**, or run `osmates remote key new`. You then have to pair every Mac again.
+If the key is gone, click **New Device Key**, or run `osmates remote key new`. This ends every connection, and you have to pair every Mac again.

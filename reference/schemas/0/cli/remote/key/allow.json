@@ -175,6 +175,9 @@
       ],
       "type": "object"
     },
+    "StatedReason": {
+      "type": "string"
+    },
     "TailnetName": {
       "type": "string"
     },
@@ -353,9 +356,9 @@
       "type": "boolean"
     },
     "networkProblem": {
-      "type": "string"
+      "$ref": "#/$defs/StatedReason"
     },
-    "pairedMacs": {
+    "pairedDevices": {
       "type": "integer"
     },
     "passkeys": {
@@ -384,7 +387,7 @@
     "helperRunning",
     "localNetworkDenied",
     "networkListening",
-    "pairedMacs",
+    "pairedDevices",
     "passkeys",
     "reachedMacs",
     "settings",

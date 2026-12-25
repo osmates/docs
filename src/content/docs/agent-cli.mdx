@@ -52,7 +52,7 @@ prefix_rule(pattern = ["osmates", "agent"])
 
 ## Narrow what it can do
 
-To hold the agent to fewer tools, set its [access limit](/docs/agent-access#limit-every-session-of-an-agent) in OSMates. That's the one it can't talk its way around, as long as you don't approve other `osmates` commands for it.
+To keep the agent from changing a machine, give it [View Only](/docs/agent-access#let-an-agent-only-look) there. It can't talk its way around that, as long as you don't approve other `osmates` commands for it.
 
 You can also deny a single tool in the agent's own rules, but each tool has two spellings. To deny reading a screen's text in Claude Code, for example, deny both `Bash(osmates agent text *)` and `Bash(osmates agent call screen_text *)`.
 
