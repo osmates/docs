@@ -25,6 +25,8 @@ osmates vm set dev --nested-virtualization
 osmates vm start dev
 ```
 
+`vm stop` returns before the machine is off. If the second command is refused, wait a few seconds and repeat it.
+
 ## Use KVM in Linux
 
 If it's on, Linux has a `/dev/kvm`:
