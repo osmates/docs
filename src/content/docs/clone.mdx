@@ -1,30 +1,47 @@
 ---
-title: Clone a machine
-description: Make a copy with its own name and identity, and choose what a Windows copy does with its TPM.
+title: Duplicate or clone a machine
+description: Make a copy with its own name and identity, or start a copy that forgets everything when it stops.
 ---
 
-Clone a machine when you want a second one that starts out the same, or a copy you can break. The two go separate ways from there: nothing you do in the clone reaches the machine it came from.
+Duplicate a machine when you want a second one that starts out the same, or a copy you can break. The two go separate ways from there: nothing you do in the copy reaches the machine it came from.
 
-Cloning is in Terminal. If you'd rather stay in the app, or you want to make the same machine again and again, [make a template](/docs/templates) instead.
+Select the machine in the library and choose **Machine > Duplicate**, or press Command-D. The copy appears beside it, with "copy" after its name. It takes almost no space at first, because it shares the original's blocks and only stores what it changes. You do need 6 GiB free on the drive to make one.
+
+The machine can stay on. It pauses for a moment while its disk is copied, then carries on. The copy gets what's on the disk at that moment and starts from off, so OSMates asks first when the machine is running or suspended. Work you haven't saved stays in the original.
+
+In Terminal, the same thing is called a clone, and you name it yourself:
 
 ```sh
 osmates vm clone dev scratch
 ```
 
-`dev` can stay on. It pauses for a moment while its disk is copied, then carries on. The clone takes almost no space at first, because it shares its source's blocks and only stores what it changes. You do need 6 GiB free on the drive to make one.
-
-To clone an earlier state, name a [snapshot](/docs/snapshots). For a copy that deletes itself when it stops, add `--ephemeral`:
+Terminal can also clone an earlier state, if you name a [snapshot](/docs/snapshots):
 
 ```sh
 osmates vm clone dev scratch --snapshot clean
-osmates vm clone dev scratch --ephemeral
 ```
+
+If you want to make the same machine again and again, [make a template](/docs/templates) instead.
+
+## Try something without saving it
+
+For an installer you don't trust, or a setting you only want to look at, start a copy that forgets everything. Shut the machine down, then choose **Machine > Start Without Saving Changes**, or run:
+
+```sh
+osmates vm start dev --discard-changes
+```
+
+OSMates makes a temporary copy and starts that. When it stops, for whatever reason, the copy is deleted with everything done in it. Your machine's own files are only read, so not even a crash can leave it half changed. A Windows copy has the same TPM contents, so BitLocker doesn't ask for its recovery key.
+
+What leaves the copy does stay: files you change in a shared folder, files from your Mac that you open and save in it, and anything it sends over the network. If you try out something you don't trust, turn off the shared folders and [limit the network](/docs/egress) on the original first.
+
+When the experiment turns out well, choose **Machine > Keep This Machine** before you shut the copy down. It then becomes an ordinary machine.
 
 ## What a clone keeps
 
 A clone has to live beside its source on the same network, so it gets a name, host name, MAC address, and identity of its own. The host name comes from the clone's name, unless you give another with `--host-name`. A Linux clone doesn't run its source's cloud-init user-data a second time.
 
-It keeps the shared folders, the clipboard setting, and the [network access](/docs/egress), so a clone you make to try something risky can still change files on your Mac. To cut that off from the start, use a preset:
+It keeps the [tags](/docs/app#sort-machines-with-tags), the shared folders, the clipboard setting, and the [network access](/docs/egress), so a clone you make to try something risky can still change files on your Mac. To cut that off from the start, use a preset:
 
 ```sh
 osmates vm clone dev scratch --preset agent-sandbox
@@ -36,7 +53,7 @@ A clone doesn't keep forwarded ports, since two machines can't listen on the sam
 
 ## Clone a Windows machine
 
-Windows keeps secrets in the machine's TPM, and OSMates can't tell whether you want the clone to have them. So it asks, and `--tpm` has no default:
+Windows keeps secrets in the machine's TPM, and OSMates can't tell whether you want the clone to have them. So Duplicate asks, and in Terminal `--tpm` has no default:
 
 ```sh
 osmates vm clone win win-test --tpm copy
@@ -59,4 +76,4 @@ A clone of a [roaming machine](/docs/roaming) doesn't roam. Make it on the Mac t
 
 ## Run one command in a temporary clone
 
-For a single command, you don't have to clone and clean up yourself. `osmates run` clones the machine, runs the command, and deletes the clone. See [Run a command in a throwaway machine](/docs/run).
+For a single command, you don't have to clone and clean up yourself. `osmates run` clones the machine, runs the command, and deletes the clone. See [Run a command in a throwaway machine](/docs/run). For a temporary clone that you start and stop on your own, add `--ephemeral` to `osmates vm clone`.

@@ -32,6 +32,22 @@ You don't have to start Windows first. Open the app, and OSMates starts the mach
 
 The apps are in `~/Applications/OSMates`, in a folder named after the machine. Drag the ones you use most to the Dock.
 
+### Open a Mac file in a Windows app
+
+In Finder, Control-click the file, choose **Open With**, and pick the Windows app. You can also drop the file on the app's icon. Your Mac's own apps stay the default for every type of file.
+
+Save in Windows, and the changes go into the same file on your Mac. Behind the scenes, a file from a folder you share with the machine opens where it is. Any other goes in as a copy, in a folder named **Opened from Mac** in your Windows home folder, and OSMates carries each save back.
+
+If the file has changed on your Mac in the meantime, OSMates asks which version you want: **Save a Copy** keeps both. Files can be up to 1 GB.
+
+### Open a Windows file in a Mac app
+
+In File Explorer, right-click the file and choose **Open on Mac**. In Windows 11 that's under **Show more options**. Your Mac asks before it opens anything, so read the name first. What you save goes back into Windows.
+
+Your Mac refuses files that could run or install something, such as apps and scripts. If you do want one of those, [copy it over](/docs/files#drag-or-copy-files).
+
+Both directions follow **Drag and Drop** in the machine's **Sharing** settings, so turning that off turns these off too.
+
 ### Keep them out of Applications
 
 If you don't want all of those in Spotlight, choose **Machine > Machine Settings**, click **Display**, and turn off **Add Apps to the Applications Folder**. In Terminal, that's `osmates vm set win --no-app-launchers`.
@@ -43,6 +59,8 @@ Apps Only still works. The windows then belong to the machine's own Dock icon. T
 The windows look like Windows, title bar included, so you move, resize, and close them the Windows way. Around them, your Mac works as usual. Command-Tab switches between apps, Command-` between an app's windows, and Command-M puts a window in the Dock. A maximized window fills the screen between the menu bar and the Dock.
 
 Command-Q quits the Windows program, which may ask you to save. Other shortcuts are translated as in the machine's window: Command-C is Ctrl+C, unless you [chose PC Style](/docs/keyboard#choose-what-command-does). The [clipboard](/docs/files#share-the-clipboard) works between Mac and Windows apps as well.
+
+When a program stops responding, Control-click its Dock icon and choose **Force Quit**. You lose what you haven't saved in it. File Explorer doesn't have the command, because it also runs the Windows desktop, and it can't end a program that runs as administrator. For those, choose **View > Show Desktop** and use Task Manager.
 
 Now and then the whole desktop comes back by itself, for the lock screen, the sign-in screen, or when a program asks for administrator rights. Once you've dealt with it, the apps return.
 

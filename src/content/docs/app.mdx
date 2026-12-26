@@ -18,11 +18,31 @@ Other sections show up in the sidebar when there's something in them:
 
 **Agents** has a page each for **Permissions**, **Credentials**, **Activity**, and **Recordings**. A number beside **Permissions** means an agent is waiting for your answer.
 
-With a lot of machines, use the search field. It matches more than names: try a system, a host name, `running`, or the agent that's using the machine.
+With a lot of machines, use the search field. It matches more than names: try a system, a host name, a tag, `running`, or the agent that's using the machine.
 
 For everything you can do with the selected machine, look in the **Machine** menu, where whatever isn't possible right now is dimmed. Control-click the machine for only the actions that work at the moment.
 
 **Machine > Delete Machine** deletes the disk and the snapshots with it, and there's no way back. If all you want is to [free some space](/docs/storage), there are gentler ways.
+
+## Sort machines with tags
+
+When the list gets long, give machines tags, such as a client's name or "work". Choose **Machine > Tags > New Tag**, and from then on the tag is in that menu for every machine. Search for it to see only the machines that have it.
+
+A machine can have up to 20 tags. They stay on a machine you duplicate, but not in an image you push to a registry. An AI agent can read them, and only you can change them.
+
+In Terminal:
+
+```sh
+osmates vm set dev --tag work
+osmates vm set dev --untag work
+osmates vm list --tag work
+```
+
+## Work with several machines
+
+Command-click machines in the sidebar, or Shift-click to select a range. In place of the overview, you see the machines you've selected and what they can do together: start, suspend, shut down, take snapshots, get a tag, or be deleted.
+
+They go one after another. If one fails, the rest still get their turn, and a message at the end says which one it was and why. Deleting is different. It isn't offered while any of them is running, so you don't end up with half of them gone.
 
 ## Read the overview
 

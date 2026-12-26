@@ -39,7 +39,11 @@ osmates snapshot revert dev clean
 
 OSMates deletes old automatic snapshots to make room for new ones. If one of them turns out to matter, Control-click it and choose **Keep**, or turn on **Keep** in the inspector. A pin then marks it, and it stays until you delete it yourself.
 
-Press Return to rename the selected snapshot, Command-C to copy its name, or Delete to delete it.
+Press Return to rename the selected snapshot, Command-C to copy its name, or Delete to delete it. To clear out several at once, Command-click or Shift-click them first. You confirm once for all of them, and if one can't be deleted, the others still are. Terminal takes several names too:
+
+```sh
+osmates snapshot delete dev before-tests clean
+```
 
 Deleting a snapshot frees less space than its row suggests, because the size there includes blocks the machine's disk still uses. For the real number, look at Deleting It Frees in the inspector. You'll see it again when you confirm, and `osmates snapshot list dev` prints it too.
 

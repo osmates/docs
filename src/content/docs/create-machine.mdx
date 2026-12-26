@@ -67,6 +67,14 @@ osmates vm create web --image fedora-44 --start
 
 A file goes in with `--iso` for Windows or another Linux, `--ipsw` for macOS, and `--image` for a Linux disk image. Without `--start`, the machine stays off when it's done. With `--no-window` as well, it starts without a window.
 
+If you know how you'll use the machine, set it up in the same command. This one shares a folder, opens the machine's port 3000 on your Mac, and puts it on a network with your other machines:
+
+```sh
+osmates vm create web --share code=$HOME/Projects/code --forward 3000 --network shared:lab --start
+```
+
+These options work as they do in `osmates vm set`: see [shared folders](/docs/files#share-a-folder-of-your-mac), [forwarded ports](/docs/ssh#forward-a-port-to-your-mac), [networks](/docs/network#put-machines-on-the-same-network), and `--nested-virtualization` for [virtual machines inside the machine](/docs/nested-virtualization). They take effect when the machine first starts, not while it's being set up. If one can't work, for example because another program has the port, OSMates says so before it downloads anything.
+
 The machine's host name comes from its name, so "Build Server" becomes `build-server`. Use `--host-name` for a different one. The [`vm create` reference](/docs/cli/vm/create) has the rest of the options.
 
 If you press Control-C, the unfinished machine is deleted. The download stays, so the next try is quicker.

@@ -1,6 +1,6 @@
 ---
 title: Machine window, full screen, and discs
-description: Use a machine in its window or in full screen, let a game take the pointer, and put a disc in the DVD drive.
+description: Use a machine in its window or in full screen, let a game take the pointer, read the console, and put a disc in the DVD drive.
 ---
 
 import Screenshot from "../../components/Screenshot.astro";
@@ -25,6 +25,10 @@ Drag the window's edge, and the guest's desktop takes the new size. A text conso
 
 If you unplug the screen a window is on, the window moves to another one and shrinks to fit. The guest keeps its resolution until you resize the window yourself.
 
+## Keep the window in front
+
+To follow instructions in a machine while you work in a Mac app, choose **View > Float on Top**. The machine's windows then stay above the others, even when you click elsewhere. OSMates remembers it for each machine. It has no effect in full screen or with [Apps Only](/docs/apps-only).
+
 ## Use full screen
 
 Choose **View > Enter Full Screen**, or press Control-Command-F. The desktop then takes the size of the screen.
@@ -41,6 +45,12 @@ Normally the pointer moves in and out of the window freely. That doesn't suit a 
 2. When you're done, keep the mouse still and press Control-Option. You get both the pointer and the keyboard back.
 
 Control-Command-P again gives back only the pointer. Switching to another app releases it too.
+
+## Read the console
+
+A Linux or Windows machine writes messages to a console, and they're often the only trace when it doesn't start. Choose **Machine > Show Console** to read the end of them in a window. It keeps up while the machine runs, and it opens for a machine that's off, too. You can select and copy the text, but not type there.
+
+For a Linux machine that shows nothing, see [Linux console log has no kernel messages](/docs/known-issues#linux-console-log-has-no-kernel-messages). macOS machines don't write a console log. In Terminal, the same text comes from `osmates vm logs dev --source console`.
 
 ## Insert a disc
 
