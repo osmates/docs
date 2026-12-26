@@ -11,7 +11,7 @@ How much you do yourself depends on versions. With macOS 27 or later both on you
 
 ## Install macOS
 
-1. Choose **File > New Machine**, and select **macOS**. The form names the newest version your Mac can run.
+1. Choose **File > New Machine**, and select **macOS**. **Version** starts at the newest one your Mac can run, which is right unless you need [an older one](#install-an-older-version).
 2. Enter a **Name**, then a **Password** and **Verify** for the account.
 3. Click **Create**.
 
@@ -28,15 +28,29 @@ printf '%s\n' "$PASSWORD" | osmates vm create dev --image macos --password-stdin
     --language en-US,en-GB --region GB --time-zone Europe/London --keyboard Dvorak
 ```
 
-Add `--remote-login` for SSH, and `--ipsw` with a path to install from a restore image you have.
+Add `--remote-login` for SSH.
 
 If you want the machine for Xcode, see [Run Xcode tests in a macOS machine](/docs/macos-xcode).
+
+## Install an older version
+
+To test on the macOS your users have, choose it next to **Version** in New Machine. In Terminal, press Tab after `--macos-version` to see what there is:
+
+```sh
+osmates vm create old --image macos --macos-version 26.6.2
+```
+
+The list has the official releases of macOS 27 and macOS 26 that your Mac can install. It comes with OSMates, so a release that's only a few days old may be missing until the next update, unless it's the newest. Each download comes from Apple and is 18 to 27 GB.
+
+For any other version, or a beta, download its restore image from Apple yourself. Then select **IPSW File** in New Machine, or use `--ipsw` with the file's path.
+
+Apple decides which versions can still be installed. When it stops signing one, the installation fails, whichever way you got the file.
 
 ## Set up macOS yourself
 
 If your Mac or the version you're installing is older than macOS 27, New Machine doesn't ask for a password. You make the account in the machine instead, as on a new Mac.
 
-1. Choose **File > New Machine**, and select **macOS**. For an older release, select **IPSW File** instead and choose the restore image you downloaded.
+1. Choose **File > New Machine**, select **macOS**, and choose the version.
 2. Click **Create**.
 3. When the machine starts, finish Setup Assistant in its window.
 4. In the machine, open `/Volumes/My Shared Files` in Finder and install `OSMates Agent.pkg`.
@@ -45,7 +59,7 @@ Don't skip the last step. Without the guest agent, you can't copy files, run com
 
 macOS 12 doesn't show that folder. On your Mac, find `OSMates Agent.pkg` inside the app, at `OSMates.app/Contents/Resources/MacGuestTools`, and send it to the machine another way, such as AirDrop.
 
-A macOS 27 machine also needs macOS 26.6 or later on your Mac. If you have 26.4 or 26.5, New Machine refuses the restore image. Update your Mac, or install macOS 26 in the machine.
+A macOS 27 machine also needs macOS 26.6 or later on your Mac. If you have 26.4 or 26.5, New Machine doesn't offer macOS 27. Update your Mac, or install macOS 26 in the machine.
 
 ## Sign in
 
