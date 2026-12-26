@@ -1,27 +1,41 @@
 ---
-title: Limits and unsupported features
-description: What OSMates can't do yet, and what Apple or Microsoft don't allow, so you know before you build on it.
+title: Limits and tested software
+description: What OSMates doesn't do for each system, and the programs we've run in it, with versions, dates, and what happened.
 ---
 
-Read this before you plan something around OSMates that would be hard to change later. It lists what doesn't work and has no way around it inside OSMates. Problems that do have a workaround are in [Known issues](/docs/known-issues), and differences between systems and engines are in [Features and sizes by system](/docs/engines).
+Read this before you plan something around OSMates that would be hard to change later. The first half lists what doesn't work in OSMates 0.9.1 and has no way around it inside the app. The second half lists [programs we've run](#tested-software), including the ones that failed.
 
-The biggest limit comes first: OSMates runs Arm64 systems only. An x64 edition of Windows or Linux doesn't start. Many x64 *programs* do run, since Windows for Arm has its own emulation and Linux can use [Rosetta](/docs/linux-use#run-x86_64-programs-with-rosetta).
+Problems with a workaround are in [Known issues](/docs/known-issues). To compare systems and engines, see [Features and sizes by system](/docs/engines).
+
+## Every machine
+
+- **Arm64 systems only.** An x64 edition of Windows or Linux doesn't start. Many x64 *programs* do run, since Windows for Arm has its own emulation and Linux can use [Rosetta](/docs/linux-use#run-x86_64-programs-with-rosetta).
+- **No bridged network.** A machine can't appear on your office or home network as a device of its own. It shares your Mac's connection, and machines can reach each other on a [shared network](/docs/network#put-machines-on-the-same-network).
+- **Two remote views of a machine at once,** counting other Macs and browsers together. A third is refused.
+- **Remote views and recordings show the first display only.** The others stay on the Mac that runs the machine.
 
 ## Windows
 
-- **Windows 11 only.** Windows Server doesn't install.
-- **One display,** with 3D acceleration on or off.
-- **Some games refuse to start** because their anti-cheat doesn't accept a virtual machine or an Arm processor. The international version of Ragnarok Online is one: its Easy Anti-Cheat says it doesn't support an ARM64 processor.
-- **No TPM attestation.** The virtual TPM works, but it has no certificate that Microsoft trusts, so a service that asks for proof of a genuine TPM doesn't get it. You'll also see TPM-WMI events 1040 and 1041 in the event log at every start. Ignore those.
+- **Windows 11 for Arm, version 24H2 or later.** Older builds and Windows Server don't install.
+- **One display,** with 3D acceleration on or off, and no HDR.
+- **OpenGL 1.1 only,** drawn in software, unless you [add Microsoft's compatibility pack](/docs/known-issues#windows-program-needs-a-newer-opengl).
+- **Direct3D 12 without ray tracing, mesh shaders, or 64-bit atomics.** A program that insists on one of them doesn't run. [3D in Windows](/docs/windows-graphics) says what each graphics API supports.
+- **With 3D acceleration on, most open apps quit when you suspend** or take a snapshot with memory. [Save your work first](/docs/windows-graphics#suspend-with-3d-on).
+- **Some games refuse to start** because their anti-cheat doesn't accept a virtual machine or an Arm processor. The international version of Ragnarok Online is [one we tried](#games-and-3d-in-windows).
+- **No WSL2 or Hyper-V.** Windows' own hypervisor doesn't start, even with [nested virtualization](/docs/nested-virtualization#wsl2-and-hyper-v-in-windows) on.
+- **No TPM attestation.** The virtual TPM works, but it has no certificate that Microsoft trusts, so a service that asks for proof of a genuine TPM doesn't get it. Windows logs TPM-WMI events 1040 and 1041 at every start because of this. Ignore them.
+- **Apps Only stays on one of your Mac's screens,** and it doesn't show the taskbar or the notification area. [What to expect](/docs/apps-only#what-to-expect) has the rest.
 
 ## Linux
 
 - **The clipboard shares plain text only,** no images or files.
 - **You can't drag files** to or from the window. Use a [shared folder](/docs/files#share-a-folder-of-your-mac).
-- **With 3D acceleration on, no suspend,** and no memory in snapshots. If you suspend often and don't need 3D, turn it off.
-- **Not every desktop comes ready-made.** You can choose GNOME on Ubuntu or Fedora, Xfce on Debian, and Hyprland in Omarchy. For another, install it yourself or with [your own user-data](/docs/cloud-init#run-your-own-user-data). Omarchy and the server ISOs don't take user-data.
+- **With 3D acceleration on, no suspend** and no memory in snapshots. If you suspend often and don't need 3D, turn it off.
+- **OpenGL ES 3.0 and desktop OpenGL 2.1** are the newest your Mac's GPU draws. A program that needs more has to [draw in software](/docs/linux-graphics#use-3d-acceleration).
+- **No HDR.**
 - **Xfce doesn't adjust to a Retina display,** and neither does GNOME on Apple Virtualization without 3D. You can [set the scale by hand](/docs/linux-graphics#draw-sharp-on-a-retina-screen).
-- **No kernels built for 64 KiB pages.** Apple silicon can't run them. OSMates still makes a machine from such an image, but its console stays empty and it never finishes starting. Choose the image with the 4 KiB kernel.
+- **Not every desktop comes ready-made.** You can choose GNOME on Ubuntu or Fedora, Xfce on Debian, and Hyprland in Omarchy. For another, install it yourself or with [your own user-data](/docs/cloud-init#run-your-own-user-data). Omarchy, imported machines, and systems installed from an ISO don't take user-data.
+- **No kernels built for 64 KiB pages.** Apple silicon can't run them. OSMates still makes a machine from such an image, but its console stays empty and it never finishes starting.
 - **No images without `\EFI\BOOT\BOOTAA64.EFI`,** the file an Arm64 machine starts from. OSMates refuses those before it makes the machine.
 
 ## macOS
@@ -30,17 +44,75 @@ These come from Apple, so we can't change them:
 
 - **Two running macOS machines on a Mac.** A third [waits for one to stop](/docs/macos#run-two-macos-machines-at-once).
 - **One display** for each machine.
+- **No nested virtualization.**
 - **No serial number of your choice.**
-- **iCloud only in some machines.** It depends on the version that was first installed and on the Mac it runs on, as [Use iCloud](/docs/macos#use-icloud) explains.
+- **iCloud only in some machines.** It depends on the version that was first installed, as [Use iCloud](/docs/macos#use-icloud) explains.
 
 ## FreeBSD
 
-There's no guest agent for FreeBSD. Without it you can't share folders or a clipboard, or run commands from your Mac except over SSH. [FreeBSD](/docs/freebsd) says what does work.
+- **No guest agent.** You can't share folders or a clipboard, forward ports, or run commands from your Mac except over SSH. [FreeBSD](/docs/freebsd#what-works-without-a-guest-agent) says what does work.
+- **One display,** without 3D acceleration.
 
-## Displays and network
+## Tested software
 
-- **No HDR** in Windows and Linux.
-- **Several displays stay on the Mac that runs the machine.** Remote views and recordings show only the first.
-- **No bridged network.** A machine can't appear on your office or home network as a device of its own. It shares your Mac's connection, and machines can reach each other on a [shared network](/docs/network#put-machines-on-the-same-network).
+This is what we ran ourselves and kept a record of, not a list of everything that works. If a program isn't here, we have no test of it to show. If one fails here, a newer version of the program or of OSMates may behave differently.
 
-If something here stops you, [tell us what you need it for](https://github.com/osmates/osmates/issues/new/choose).
+All of it ran on one Mac mini with an M4 Pro, 24 GiB of memory, and macOS 27.0.1, in December 2026. The OSMates column has the version we used and the date. "Before 0.7.0" means a build made in the days leading up to that version, so the release can differ a little.
+
+### Games and 3D in Windows
+
+These ran in Windows 11 Pro 26H2 (build 26300.9457) with 3D acceleration on, 4 CPUs, and 8 GiB of memory. They are native Arm64 programs unless the name says x64 or x86, which Windows emulates. For the Vulkan games we first installed LunarG's Vulkan Runtime 1.4.363.0, because the 3D driver comes without a Vulkan loader.
+
+| Program | What happened | OSMates |
+|---|---|---|
+| Godot 4.8, Truck Town demo | Plays at 60 fps on Direct3D 12. | 0.7.0, Dec 16 |
+| Crispy Doom 7.2.0 (x64) with Freedoom 0.13.0 | Plays Freedoom's demo at about 60 fps on Direct3D 9, 11, and 12. | 0.7.0, Dec 16 |
+| Spelunky Classic 1.1 (x86) | The menu and intro run at about 60 fps on Direct3D 8, with a few short stutters. | 0.7.0, Dec 16 |
+| Cave Story 1.0.0.6, Japanese (x86) | Plays on DirectDraw at about 49 fps. The game itself runs at 50. | 0.7.0, Dec 16 |
+| vkQuake 1.37.0 with LibreQuake 0.09 beta | Plays on Vulkan, 135 fps in its own benchmark. The [first start is black](/docs/known-issues#vulkan-game-stays-black-at-its-first-start) for about 20 seconds. | 0.7.0, Dec 16 |
+| Warzone 2100 4.7.0 | Draws on Vulkan at 83 to 119 fps. | 0.7.0, Dec 16 |
+| AirSim Blocks (x64, version not recorded), Unreal Engine 4.27 | Drives at 60 fps on Direct3D 12. On Direct3D 11 it first asks for Microsoft's DirectX End-User Runtime (June 2010), and we got no result after that. | 0.7.0, Dec 16 |
+| SAR-Sim 1.0.0 (x64), Unity 2022.3 | Draws on Direct3D 11 at about 53 fps, with frequent stutters. | 0.7.0, Dec 16 |
+| DroneLab (x64, version not recorded), Unity 6000.3 | The menu runs at 60 fps on Direct3D 12. We didn't fly. | Before 0.8.0, Dec 17 |
+| Bomberrage, build of June 23, 2026 (x64), Unreal Engine 5 | The menu runs at 60 fps on Direct3D 11 and 12. On Direct3D 12, the first start took 45 seconds to run smoothly. We didn't play a round. | Before 0.8.0, Dec 17 |
+| SuperTuxKart 1.5 | **Not played.** It starts, but our scripted click didn't close its warning about an old graphics driver. | Before 0.7.0, Dec 15 |
+| UNaniteDemo (version and processor type not recorded), Unity 6000.4 | **Fails.** The demo turns down Direct3D 12 on a machine with 4 CPUs, and its window stays black on Direct3D 11. | 0.7.0, Dec 16 |
+| Ragnarok Online, international (version not recorded) | **Doesn't start.** Easy Anti-Cheat says "ARM64 CPU is not currently supported for this game." | Before 0.7.0, Dec 16 |
+
+Some frame rates are from builds made up to a day before 0.7.0: those of Crispy Doom, Cave Story, vkQuake, and Warzone 2100. On 0.7.0 itself we checked that these games start and draw.
+
+### Other Windows programs
+
+These ran in the same Windows version, also with 3D acceleration on.
+
+| Program | What happened | OSMates |
+|---|---|---|
+| Microsoft Edge 152.0.4191.66 | WebGL and WebGPU use your Mac's GPU. The WebGL Aquarium demo runs at 57 fps with 500 fish. | Before 0.5.0, Dec 9 |
+| Notepad 11.2605.34.0 | Opens in a window of its own with [Apps Only](/docs/apps-only) and takes typing. It also has [known issues](/docs/known-issues#windows-machines) with 3D on. | Before 0.6.0, Dec 12 |
+| File Explorer, part of Windows | Opens in a window of its own with Apps Only. | Before 0.6.0, Dec 11 |
+| 7-Zip 26.06 | Its benchmark reaches 84 to 88% of the [same Mac's speed](/docs/performance). | 0.7.0, Dec 17 |
+| fio 3.43 (x64) | Runs, and gave the disk speeds in [Performance measurements](/docs/performance). | 0.7.0, Dec 17 |
+| PresentMon 2.6.1 (x64) | Records Direct3D frame times. It doesn't see Vulkan programs. | 0.7.0, Dec 16 |
+| Microsoft's OpenCL, OpenGL, and Vulkan Compatibility Pack 1.2608.3.0 | Gives OpenGL 4.2 on your Mac's GPU. **With it installed, vkcube crashes**, as [Known issues](/docs/known-issues#windows-program-needs-a-newer-opengl) explains. | Before 0.7.0, Dec 14 |
+| Windows Subsystem for Linux 3.0.5 | **WSL2 doesn't work.** WSL installs, but [Windows' hypervisor doesn't start](/docs/nested-virtualization#wsl2-and-hyper-v-in-windows). | 0.9.0, Dec 26 |
+
+### Linux programs
+
+These ran on the OSMates engine with 3D acceleration on. Unless the row says otherwise, that was Debian 13 with Xfce, Linux 6.12, and Mesa 26.1.6 from Debian's backports.
+
+| Program | What happened | OSMates |
+|---|---|---|
+| Firefox ESR (version not recorded) | Draws a WebGL page. | Before 0.7.0, Dec 16 |
+| SuperTuxKart (version not recorded) | A race starts and draws. | Before 0.7.0, Dec 16 |
+| GNOME Files and Text Editor (version not recorded) | Open and draw on Vulkan. | Before 0.7.0, Dec 16 |
+| vkmark 2025.01 | Draws on Vulkan. | Before 0.7.0, Dec 16 |
+| glmark2 2023.01 | Finishes on OpenGL ES 3.0, with Debian's own Mesa 25.0.7. | Before 0.7.0, Dec 16 |
+| KDE Plasma 6.8.4, in Fedora 44 | The desktop draws on your Mac's GPU. | Before 0.5.0, Dec 9 |
+
+### macOS programs
+
+| Program | What happened | OSMates |
+|---|---|---|
+| Safari (version not recorded), in macOS 27.2.1 | Shows web pages with 4 CPUs. **With 2 or 3, [pages stay blank](/docs/known-issues#web-pages-stay-blank-in-macos-27).** | Before 0.4.0, Dec 7 |
+
+If a limit stops you, or a program you need isn't here, [tell us about it](https://github.com/osmates/osmates/issues/new/choose).

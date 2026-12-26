@@ -14,11 +14,13 @@ So if you want to know whether a game runs, try it. Arm64, x64, and x86 programs
 | Direct3D 12 | Feature level 12_1, up to shader model 6.2, with wave operations |
 | Direct3D 11 | Up to feature level 11_1 |
 | Direct3D 9, 8, or 7, or DirectDraw | The GPU, through a part of Windows called D3D9On12 |
-| Vulkan | Vulkan 1.4 |
+| Vulkan | Vulkan 1.4, once a Vulkan loader is installed |
 | WebGL in Edge or WebView2 | The GPU |
 | OpenGL | Version 1.1, drawn in software |
 
 OpenGL is the weak spot. A program that needs a newer version won't start until you install Microsoft's compatibility pack, which [comes with a catch](/docs/known-issues#windows-program-needs-a-newer-opengl) for Vulkan programs.
+
+The 3D driver comes without a Vulkan loader. If a program says `vulkan-1.dll` is missing, install LunarG's Vulkan Runtime in the machine.
 
 Direct3D 12 also has gaps. It has no ray tracing, no mesh shaders, and no 64-bit atomics. Conservative rasterization fails too, even though feature level 12_1 includes it. And tiled resources take all of their memory at once.
 

@@ -1,11 +1,13 @@
 ---
-title: WSL2, KVM, and nested virtualization
-description: Run WSL2 or Hyper-V in a Windows machine, or KVM in a Linux machine.
+title: Nested virtualization and KVM
+description: Run virtual machines with KVM inside a Linux machine. WSL2 and Hyper-V in Windows don't work yet.
 ---
 
-WSL2 and KVM start virtual machines of their own. To do that inside one of your machines, they need nested virtualization, which is off until you turn it on.
+KVM starts virtual machines of its own. To do that inside a Linux machine, it needs nested virtualization, which is off until you turn it on.
 
-It takes a Mac with an M3 chip or later, and a Windows or Linux machine. Apple doesn't offer it for macOS machines.
+It takes a Mac with an M3 chip or later. Apple doesn't offer it for macOS machines.
+
+Windows machines have the setting too, but [WSL2 and Hyper-V don't start with it](#wsl2-and-hyper-v-in-windows) yet.
 
 ## Turn it on
 
@@ -23,16 +25,6 @@ osmates vm set dev --nested-virtualization
 osmates vm start dev
 ```
 
-## Install WSL2 in Windows
-
-Open PowerShell in the machine as an administrator and run:
-
-```powershell
-wsl --install
-```
-
-Restart Windows when it asks, and WSL2 finishes setting itself up.
-
 ## Use KVM in Linux
 
 If it's on, Linux has a `/dev/kvm`:
@@ -42,6 +34,12 @@ osmates vm exec dev -- ls -l /dev/kvm
 ```
 
 QEMU uses it with `-accel kvm`. For a container, pass the device along with `docker run --device /dev/kvm`. The guests have to be Arm64, like the machine they run in.
+
+## WSL2 and Hyper-V in Windows
+
+Both need Windows' own hypervisor, and it doesn't start in an OSMates machine, even with nested virtualization on. We tried it with WSL 3.0.5 in Windows 11 26H2 on an M4 Pro. Windows reported no error, but no hypervisor was running after the restart.
+
+If you need Linux next to Windows, [make a Linux machine](/docs/linux) and put both on [the same network](/docs/network#put-machines-on-the-same-network).
 
 ## What to expect
 
