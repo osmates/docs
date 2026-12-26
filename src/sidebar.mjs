@@ -14,7 +14,7 @@ export const topics = [
       group("Save, copy, and back up", ["snapshots", "clone", "templates", "registries", "storage", "backup"]),
       group("Network and security", ["security", "network", "ssh", "egress"]),
       group("Other Macs and phones", ["remote", "tailnet", "roaming", "roaming-store", "roaming-security", "roaming-status"]),
-      group("Plans and help", ["editions", "account", "troubleshooting", "known-issues", "report-a-problem", "faq", "privacy"]),
+      group("Plans and help", ["editions", "account", "troubleshooting", "known-issues", "not-yet", "report-a-problem", "faq", "privacy"]),
       group("Teams and admin", ["organization-policy", "agent-policies", "mdm-inventory", "team-macs", "audit-export"]),
     ],
   },
@@ -47,7 +47,7 @@ export const topics = [
     link: "/engines",
     icon: "document",
     items: [
-      { label: "Look up", items: ["engines", "not-yet", "performance", "api", "glossary"] },
+      { label: "Look up", items: ["engines", "performance", "api", "glossary"] },
       group("Commands", ["cli", { autogenerate: { directory: "cli", collapsed: true } }]),
       group("MCP tools", [{ autogenerate: { directory: "mcp" } }]),
       { label: "Open source", items: ["build-from-source", "contribute", { label: "Changelog", link: "https://osmates.com/changelog" }] },
