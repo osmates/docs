@@ -21,9 +21,14 @@ Your fingers know Command-C, but Windows and Linux expect Ctrl+C. In Mac Style, 
 | Command-Q in Windows | Alt+F4 |
 | Control-click | A right-click |
 
-If you'd rather use the guest's own shortcuts, choose **I/O > Keyboard Shortcuts > PC Style**. Command is then the Windows or Super key, and Control-click stays a Ctrl-click. In Terminal:
+Win+E, or a Super key you hold down as in Hyprland, can't be typed this way. If you use those, keep the left Command key for your Mac's shortcuts and make the right one the Windows key. Choose **I/O > Keyboard Shortcuts > Right ⌘ Is the Windows Key**, which is called **Right ⌘ Is the Super Key** in a Linux machine. Pressed alone, it opens Start. Right Command-V is then Win+V, so paste with the left one.
+
+If you'd rather use the guest's own shortcuts throughout, choose **PC Style** in the same menu. Both Command keys are then the Windows or Super key, and Control-click stays a Ctrl-click.
+
+In Terminal, that's one or the other of these:
 
 ```sh
+osmates vm set win --right-command windows
 osmates vm set win --shortcuts pc
 ```
 
