@@ -22,6 +22,7 @@ Problems with a workaround are in [Known issues](/docs/known-issues). To compare
 - **Direct3D 12 without ray tracing, mesh shaders, or 64-bit atomics.** A program that insists on one of them doesn't run. [3D in Windows](/docs/windows-graphics) says what each graphics API supports.
 - **With 3D acceleration on, most open apps quit when you suspend** or take a snapshot with memory. [Save your work first](/docs/windows-graphics#suspend-with-3d-on).
 - **Some games refuse to start** because their anti-cheat doesn't accept a virtual machine or an Arm processor. The international version of Ragnarok Online is [one we tried](#games-and-3d-in-windows).
+- **No WSL2 or Hyper-V.** Windows' own hypervisor doesn't start, even with [nested virtualization](/docs/nested-virtualization#wsl2-and-hyper-v-in-windows) on.
 - **No TPM attestation.** The virtual TPM works, but it has no certificate that Microsoft trusts, so a service that asks for proof of a genuine TPM doesn't get it. Windows logs TPM-WMI events 1040 and 1041 at every start because of this. Ignore them.
 - **Apps Only stays on one of your Mac's screens,** and it doesn't show the taskbar or the notification area. [What to expect](/docs/apps-only#what-to-expect) has the rest.
 
@@ -93,6 +94,7 @@ These ran in the same Windows version, also with 3D acceleration on.
 | fio 3.43 (x64) | Runs, and gave the disk speeds in [Performance measurements](/docs/performance). | 0.7.0, Dec 17 |
 | PresentMon 2.6.1 (x64) | Records Direct3D frame times. It doesn't see Vulkan programs. | 0.7.0, Dec 16 |
 | Microsoft's OpenCL, OpenGL, and Vulkan Compatibility Pack 1.2608.3.0 | Gives OpenGL 4.2 on your Mac's GPU. **With it installed, vkcube crashes**, as [Known issues](/docs/known-issues#windows-program-needs-a-newer-opengl) explains. | Before 0.7.0, Dec 14 |
+| Windows Subsystem for Linux 3.0.5 | **WSL2 doesn't work.** WSL installs, but [Windows' hypervisor doesn't start](/docs/nested-virtualization#wsl2-and-hyper-v-in-windows). | 0.9.0, Dec 26 |
 
 ### Linux programs
 
