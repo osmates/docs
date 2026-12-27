@@ -1,0 +1,48 @@
+---
+title: Print from Windows
+description: Print from a Windows machine on your Mac's printers, or save what Windows prints as a PDF on your Mac.
+---
+
+A Windows machine can print on any printer your Mac can use, without a driver in Windows. Each document opens your Mac's print panel, so nothing prints until you say so.
+
+It's off until you turn it on, and an AI agent can't turn it on. [Agent sandboxes](/docs/agent-sandbox) never get it. Machines with Linux, macOS, or FreeBSD don't have it.
+
+## Turn it on
+
+1. Select the machine, choose **Machine > Machine Settings**, and click **Sharing**.
+2. Turn on **Print to This Mac's Printers**. It works while the machine runs.
+3. Sign in to Windows. A printer named **OSMates Mac Printer** appears there within a minute or so. The default printer you had stays the default.
+
+In Terminal:
+
+```sh
+osmates vm set dev --mac-printer
+```
+
+Turning it off removes the printer from Windows and cancels the documents that wait.
+
+## Print a document
+
+1. In a Windows app, print to **OSMates Mac Printer**. The Mac's print panel opens on the machine's window, with the machine's and the document's name in it.
+2. Choose the printer and the number of copies. Paper size and two-sided printing start as you set them in Windows.
+3. Click **Print**, or **Cancel** if you don't want it.
+
+To keep the document instead, choose **Save as PDF** or **Open in Preview** in the panel's PDF menu. macOS marks the file as coming from elsewhere, like a download.
+
+The panel shows no preview, because OSMates doesn't open files that a machine made. To look at a document first, open it in Preview.
+
+## If you're not at the window
+
+With the window closed, the document waits and your Mac shows a notification. Open the window to answer the panel. Up to 20 documents wait, one panel after the other. In Windows, they stay in the queue until you answer.
+
+A document that's still waiting when you turn the machine off or suspend it isn't printed. Print it again from Windows.
+
+## If a document doesn't print
+
+**It's too large.** The limit is 512 MB for each document, and 1 GB for all that wait.
+
+**Your Mac is short on space.** OSMates needs 2 GB free on the Mac's disk besides the document.
+
+**The printer isn't in Windows.** Sign in to Windows and wait a minute. If it's still missing, `osmates vm events dev` says what Windows answered.
+
+A program in the machine can print as often as it likes, and each document opens a panel. If one won't stop, turn the switch off.
