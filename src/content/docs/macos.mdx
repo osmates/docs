@@ -40,7 +40,9 @@ To test on the macOS your users have, choose it next to **Version** in New Machi
 osmates vm create old --image macos --macos-version 26.6.2
 ```
 
-The list has the official releases of macOS 27 and macOS 26 that your Mac can install. It comes with OSMates, so a release that's only a few days old may be missing until the next update, unless it's the newest. Each download comes from Apple and is 18 to 27 GB.
+The list has the official releases of macOS 27 and macOS 26 that your Mac can install, and one each of macOS 15 and macOS 14: 15.6.1 and 14.6.1. It comes with OSMates, so a release that's only a few days old may be missing until the next update, unless it's the newest. Each download comes from Apple and is 14 to 27 GB.
+
+Apple has no restore image of the later security updates to macOS 15 and 14. Install those in the machine, in **System Settings > General > Software Update**.
 
 For any other version, or a beta, download its restore image from Apple yourself. Then select **IPSW File** in New Machine, or use `--ipsw` with the file's path.
 
@@ -57,7 +59,7 @@ If your Mac or the version you're installing is older than macOS 27, New Machine
 
 Don't skip the last step. Without the guest agent, you can't copy files, run commands from your Mac, or let an agent read the screen's controls.
 
-The guest agent needs macOS 26 or later in the machine. An older version, installed from an IPSW file, runs without it.
+The guest agent needs macOS 14 or later in the machine. An older version, installed from an IPSW file, runs without it.
 
 A macOS 27 machine also needs macOS 26.6 or later on your Mac. If you have 26.4 or 26.5, New Machine doesn't offer macOS 27. Update your Mac, or install macOS 26 in the machine.
 
