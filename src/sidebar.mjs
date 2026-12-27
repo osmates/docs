@@ -9,8 +9,8 @@ export const topics = [
     items: [
       { label: "Get started", items: ["index", "quickstart", "requirements", "install", "app", "concepts", "update", "why-osmates", "tutorial-windows"] },
       group("Create a machine", ["create-machine", "windows", "linux-desktop", "omarchy", "linux", "linux-iso", "cloud-init", "macos", "freebsd", "import-machine"]),
-      group("Use your machines", ["window", "displays", "keyboard", "power", "settings", "camera", "usb", "files"]),
-      group("Windows and Linux features", ["apps-only", "windows-graphics", "windows-maintain", "recovery-key", "linux-graphics", "linux-use", "nested-virtualization", "guest-agent"]),
+      group("Use your machines", ["window", "displays", "keyboard", "power", "settings", "camera", "usb", "print", "files"]),
+      group("Windows and Linux features", ["apps-only", "windows-graphics", "windows-maintain", "recovery-key", "linux-graphics", "linux-use", "docker", "nested-virtualization", "guest-agent"]),
       group("Save, copy, and back up", ["snapshots", "clone", "templates", "registries", "storage", "backup"]),
       group("Network and security", ["security", "network", "ssh", "egress"]),
       group("Other Macs and phones", ["remote", "tailnet", "roaming", "roaming-store", "roaming-security", "roaming-status"]),

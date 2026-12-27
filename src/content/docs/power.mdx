@@ -55,6 +55,22 @@ It needs free disk space for the machine's memory plus 1 GiB. Some machines can'
 
 If you decide that you don't want the saved session after all, throw it away and start from the disk with `osmates vm stop dev --discard`.
 
+### Suspend a machine when nobody uses it
+
+A machine you forget keeps its memory until you notice it. To have it suspended by itself, choose a time next to **Suspend When Idle** in **Machine Settings > Power**, or run:
+
+```sh
+osmates vm set dev --suspend-when-idle 30
+```
+
+The minutes count from the last time something used the machine. An open window is use, and so are a command, a copy, a recording, a view on another device, and a connection over ssh or a forwarded port. Work that began inside the guest isn't, because OSMates can't see it. A build you started at the machine's own console is suspended with it, and goes on when you resume.
+
+It comes back like any suspended machine. One that can't suspend stays on, and `osmates vm events dev` says why. To turn this off, set it to `0`.
+
+Machines that AI agents make have this on from the start. [What happens to them](/docs/agent-tools#machines-an-agent-leaves-behind) is a little different.
+
+### Pause for a moment
+
 **Machine > Pause** is for a short break. It stops the machine's processors, and everything in it stands still, but the memory stays in use on your Mac. While it's paused, it takes no input, commands, or files.
 
 ## When you quit, log out, or let your Mac sleep

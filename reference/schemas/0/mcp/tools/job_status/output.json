@@ -1338,6 +1338,9 @@
         "macOS": {
           "$ref": "#/$defs/MacOSRecord"
         },
+        "macPrinter": {
+          "type": "boolean"
+        },
         "memorySize": {
           "minimum": 0,
           "type": "integer"
@@ -1381,6 +1384,9 @@
         "requirements": {
           "$ref": "#/$defs/MachineRequirements"
         },
+        "rightCommand": {
+          "$ref": "#/$defs/RightCommandKey"
+        },
         "roaming": {
           "$ref": "#/$defs/MachineRoaming"
         },
@@ -1417,9 +1423,21 @@
         "startsAtLogin": {
           "type": "boolean"
         },
+        "suspendsAfterIdle": {
+          "type": "integer"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "templateSince": {
           "format": "date-time",
           "type": "string"
+        },
+        "timeLimit": {
+          "$ref": "#/$defs/MachineTimeLimit"
         },
         "usbDevices": {
           "items": {
@@ -1569,6 +1587,24 @@
       "required": [
         "roamingID",
         "store"
+      ],
+      "type": "object"
+    },
+    "MachineTimeLimit": {
+      "properties": {
+        "hours": {
+          "type": "integer"
+        },
+        "reachedAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "runUnaccounted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "hours"
       ],
       "type": "object"
     },
@@ -1862,6 +1898,13 @@
         "on",
         "video",
         "trajectory"
+      ],
+      "type": "string"
+    },
+    "RightCommandKey": {
+      "enum": [
+        "shortcuts",
+        "windows"
       ],
       "type": "string"
     },
@@ -3132,6 +3175,9 @@
         "macOS": {
           "$ref": "#/$defs/MacOSRecord"
         },
+        "macPrinter": {
+          "type": "boolean"
+        },
         "memorySize": {
           "minimum": 0,
           "type": "integer"
@@ -3203,6 +3249,9 @@
         "requirements": {
           "$ref": "#/$defs/MachineRequirements"
         },
+        "rightCommand": {
+          "$ref": "#/$defs/RightCommandKey"
+        },
         "roaming": {
           "$ref": "#/$defs/MachineRoaming"
         },
@@ -3239,9 +3288,21 @@
         "startsAtLogin": {
           "type": "boolean"
         },
+        "suspendsAfterIdle": {
+          "type": "integer"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "templateSince": {
           "format": "date-time",
           "type": "string"
+        },
+        "timeLimit": {
+          "$ref": "#/$defs/MachineTimeLimit"
         },
         "usbDevices": {
           "items": {

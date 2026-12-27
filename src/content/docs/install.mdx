@@ -55,6 +55,39 @@ sudo mkdir -p /usr/local/bin
 sudo ln -sfn /Applications/OSMates.app/Contents/Helpers/osmates /usr/local/bin/osmates
 ```
 
+### Complete commands with Tab
+
+With completion set up, Tab fills in commands and options, and the names of your machines, templates, and snapshots. Homebrew sets it up for you. Otherwise, link the script for your shell from the app, so it stays current through updates.
+
+For zsh:
+
+```sh
+mkdir -p ~/.zsh/completions
+ln -sf /Applications/OSMates.app/Contents/Resources/Completions/_osmates ~/.zsh/completions/_osmates
+```
+
+Then add these lines to `~/.zshrc`, unless you have a `compinit` line there already. In that case, put only the first one above it:
+
+```sh
+fpath=(~/.zsh/completions $fpath)
+autoload -Uz compinit && compinit
+```
+
+For fish:
+
+```sh
+mkdir -p ~/.config/fish/completions
+ln -sf /Applications/OSMates.app/Contents/Resources/Completions/osmates.fish ~/.config/fish/completions/osmates.fish
+```
+
+For bash, add this to `~/.bash_profile`:
+
+```sh
+source /Applications/OSMates.app/Contents/Resources/Completions/osmates.bash
+```
+
+Open a new Terminal window, type `osmates vm start`, a space, and the first letters of a machine's name, and press Tab.
+
 [Use the command line](/docs/command-line) is the place to go next.
 
 ## Uninstall OSMates

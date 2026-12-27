@@ -9,7 +9,7 @@ A machine never sees more of your Mac than you give it this way.
 
 ## Drag or copy files
 
-Drag files between Finder and the window of a Windows or macOS machine, in either direction. Someone has to be signed in there, with the screen unlocked. Linux windows don't take dragged files, so use Terminal or a shared folder there.
+Drag files between Finder and the window of a Windows or macOS machine, in either direction. Someone has to be signed in there, with the screen unlocked. Linux windows don't take dragged files, so copy and paste them, or share a folder.
 
 In Terminal, `osmates vm copy` works like `scp`: put the machine's name and a colon before the path in the guest, and use the full path.
 
@@ -20,6 +20,8 @@ osmates vm copy notes.txt 'win:C:\Users\Public\'
 ```
 
 It goes through the [guest agent](/docs/guest-agent) and not the network, and checks that each file arrived whole. What you copy into Linux or macOS belongs to root. If it should belong to an account, add `--owner` and the account's name.
+
+To open a single file in a program on the other side and have your changes saved back, you don't have to copy it at all. For Windows, see [Open a Mac file in a Windows app](/docs/apps-only#open-a-mac-file-in-a-windows-app).
 
 ## Share a folder of your Mac
 
@@ -43,7 +45,7 @@ In Terminal, you choose the name, here `code`. Leave out `--read-only` if the ma
 osmates vm set dev --share code=$HOME/Projects/code --read-only
 ```
 
-To stop sharing it, run `osmates vm set dev --unshare code`.
+To stop sharing it, run `osmates vm set dev --unshare code`. A machine you create in Terminal can [start out with its shares](/docs/create-machine#in-terminal).
 
 A clone keeps the shares of its original, but the clones that AI agents and `osmates run` make get none.
 
@@ -71,11 +73,13 @@ You copy on one side and paste on the other. In a machine you create, this works
 
 To change it, open **I/O > Clipboard** in the machine's window and choose **Off**, **Mac to Machine**, **Machine to Mac**, or **Both Ways**. The menu also shows the last thing that was copied, and why something was left out.
 
-Text, images, and files cross to and from Windows and macOS. Linux has plain text only, and needs a small tool for that: `xclip` on X11, or `wl-clipboard` on Wayland. Debian's desktop comes with it.
+Text, images, and files cross, up to 1,000 files and 1 GiB at a time. A machine without a desktop, such as a Linux server, has no clipboard to share.
 
 When you copy something in the machine, keep its window in front until it's done. A copy made while you're in another app stays in the guest. That keeps a machine in the background from replacing what's on your clipboard.
 
 In a macOS machine, the guest asks whether OSMates Agent may paste from other apps. Allow it, or what you copy there never reaches your Mac.
+
+In Linux, an app installed as a Flatpak or a snap may not be allowed to open a file you pasted. Paste it into the file manager first, and open it from there.
 
 ## Open files copied from a guest
 

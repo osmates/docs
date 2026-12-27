@@ -70,15 +70,21 @@ To undo it, turn the switch off or run `osmates ssh-config uninstall`.
 
 ## Forward a port to your Mac
 
-Say you're running a web server on port 80 in `dev`. To open it at `localhost:8080` on your Mac:
+Say you're running a web server on port 80 in `dev`, and you want to open it in your Mac's browser. Select the machine, choose **Machine > Machine Settings**, and click **Network**. While the machine runs, **Open Ports in the Machine** lists the ports its programs listen on.
+
+1. Find the server in the list and click **Forward** beside it.
+2. Check the port on your Mac. OSMates suggests the same number, or 8080 for port 80, because macOS keeps the ones below 1024 for root.
+3. Add the forward, then open `localhost:8080` in your browser.
+
+The forward stays until you remove it, through restarts too. It's in the same pane under **Port Forwards**, where you can also change it, or add one for a server that isn't running yet.
+
+In Terminal, the first number is your Mac's port and the second the machine's:
 
 ```sh
+osmates vm ports dev
 osmates vm set dev --forward 8080:80
+osmates vm set dev --unforward 8080
 ```
-
-The first number is your Mac's port, the second the machine's. The forward stays until you remove it, through restarts too, with `osmates vm set dev --unforward 8080`. You set forwards in Terminal, and see them in the machine's **Network** settings under **Port Forwards**.
-
-It also reaches servers that only listen on the machine's own `localhost`, as many development servers do. And because it goes through the guest agent, it works for a machine whose network is blocked.
 
 | To forward | Write |
 |---|---|
@@ -86,6 +92,8 @@ It also reaches servers that only listen on the machine's own `localhost`, as ma
 | UDP | `--forward 15353:53/udp` |
 | A server on the machine's IPv6 loopback | `--forward '9000:[::1]:9000'` |
 
-Your Mac's port has to be 1024 or higher, since macOS keeps the lower ones for root. If the forward stops answering, check whether another program on your Mac has taken the port.
+The list of open ports has TCP only. For UDP, you need to know the port.
+
+A forward also reaches servers that only listen on the machine's own `localhost`, as many development servers do. And because it goes through the guest agent, it works for a machine whose network is blocked. If it stops answering, check whether another program on your Mac has taken the port.
 
 Only programs on your Mac can use a forwarded port. Other computers can't, so it isn't a way to show your work to a colleague. Clones and [throwaway machines](/docs/run) start without forwards, and an AI agent has to ask you for each one it adds.

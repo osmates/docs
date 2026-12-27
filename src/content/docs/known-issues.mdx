@@ -71,7 +71,9 @@ The pack also adds a Vulkan driver, and Windows lists it before the GPU's own. A
 
 ### Text in a Windows app turns into other text
 
-With 3D acceleration on, a label in a Windows app can show a piece of another label or an icon, usually right after Windows switches between light and dark. It's only the picture that's wrong. Close the app and open it again.
+With 3D acceleration on, a Windows app that has been open for a while can draw letters late or not at all, or show a piece of another label or an icon. Switching Windows between light and dark a few times makes it more likely. It's only the picture that's wrong, so your text is safe. Save it, close the app, and open it again.
+
+The bug is in Windows' 3D driver. It holds on to graphics memory it no longer needs until there's none left for the next picture, and closing the app gives that memory back. We haven't found a way to prevent it from the Mac's side.
 
 You can follow this one on [GitHub](https://github.com/osmates/osmates/issues/666).
 

@@ -651,6 +651,16 @@
     "Milliseconds": {
       "type": "integer"
     },
+    "PrintJobEnding": {
+      "enum": [
+        "printed",
+        "saved",
+        "cancelled",
+        "withdrawn",
+        "failed"
+      ],
+      "type": "string"
+    },
     "ProblemKind": {
       "enum": [
         "failed",
@@ -744,6 +754,14 @@
       "type": "object"
     },
     "StatedReason": {
+      "type": "string"
+    },
+    "TimeLimitDeletion": {
+      "enum": [
+        "atStop",
+        "afterADayOff",
+        "never"
+      ],
       "type": "string"
     },
     "USBDetachReason": {
@@ -2768,6 +2786,67 @@
           },
           {
             "properties": {
+              "idleSuspended": {
+                "properties": {
+                  "minutes": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "minutes"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "idleSuspended"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "idleSuspendRefused": {
+                "properties": {
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "reason"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "idleSuspendRefused"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "timeLimitReached": {
+                "properties": {
+                  "deletion": {
+                    "$ref": "#/$defs/TimeLimitDeletion"
+                  },
+                  "hours": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "deletion",
+                  "hours"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "timeLimitReached"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
               "moveStarted": {
                 "properties": {
                   "job": {
@@ -3156,6 +3235,94 @@
             },
             "required": [
               "returnPathsUnwatched"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "printJobWaits": {
+                "properties": {
+                  "document": {
+                    "properties": {
+                      "guestData": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "guestData"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "document"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "printJobWaits"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "printJobEnded": {
+                "properties": {
+                  "document": {
+                    "properties": {
+                      "guestData": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "guestData"
+                    ],
+                    "type": "object"
+                  },
+                  "ending": {
+                    "$ref": "#/$defs/PrintJobEnding"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "document",
+                  "ending"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "printJobEnded"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "printerUnavailable": {
+                "properties": {
+                  "reason": {
+                    "properties": {
+                      "guestData": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "guestData"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "reason"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "printerUnavailable"
             ],
             "type": "object"
           }

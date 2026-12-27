@@ -34,9 +34,10 @@ Set **Engine** under **Customize** when you [create the machine](/docs/create-ma
 | 3D acceleration | Direct3D and Vulkan, on by default | Yes, with a display | Yes, with a display, macOS 27 | Metal | No |
 | [Displays](/docs/displays) | 1 | Up to 4 | Up to 4 with 3D acceleration, macOS 27; otherwise 1 | 1 | 1 |
 | Suspend, and memory in snapshots | Yes, [3D restarts the GPU](/docs/windows-graphics#suspend-with-3d-on) | With 3D off | With 3D off | Yes | Yes |
+| Gives memory back while it runs | No | Yes | No | No | No |
 | Nested virtualization, M3 or later | Yes | Yes | Yes | No | No |
 | Shared folders | Yes | Yes | Yes | Yes | No |
-| Clipboard with your Mac | Text, images, and files | Plain text | Plain text | Text, images, and files | No |
+| Clipboard with your Mac | Text, images, and files | Text, images, and files | Text, images, and files | Text, images, and files | No |
 | Files dragged to or from the window | Yes | No | No | Yes | No |
 | Sound | Yes | Yes | Desktops | Yes | Yes |
 | Microphone switch takes effect | At once | At once | At the next start | At the next start | At once |
@@ -44,6 +45,7 @@ Set **Engine** under **Customize** when you [create the machine](/docs/create-ma
 | [Security key](/docs/camera#sign-in-with-passkeys) | Yes | Yes | No | No | No |
 | [USB devices](/docs/usb), macOS 27 | 8 USB 3 and 8 others at once | 8 USB 3 and 8 others at once | With a display, or after a restart | Yes | 8 USB 3 and 8 others at once |
 | USB cameras, microphones, and Bluetooth adapters | Yes | Yes | Can be refused | Can be refused | Not tested |
+| [Printing on your Mac's printers](/docs/print) | Yes | No | No | No | No |
 | Your Mac's battery | Yes | Yes | No | No | Yes |
 | Back and forward mouse buttons | Yes | Yes | No | No | Yes |
 | Processor Name setting | Yes | Yes | No | No | Yes |
@@ -63,7 +65,9 @@ A few smaller differences between the engines show up only in use:
 
 ## What each machine gets
 
-New Machine starts with the sizes in the second column, and they suit most uses. Memory is the one to think about, because a running machine can take all of what it's given: add up the machines you want to run at the same time, and leave a few GiB for your Mac. The disk matters less. It takes space on your Mac only as the machine fills it, and you can [grow it later](/docs/storage#grow-a-disk).
+New Machine starts with the sizes in the second column, and they suit most uses. Memory is the one to think about, because a running machine can take all of what it's given: add up the machines you want to run at the same time, and leave a few GiB for your Mac. Most machines keep what they've used until they stop or suspend. A Linux machine on the OSMates engine returns memory a few seconds after its programs free it, except what Linux uses to cache files.
+
+The disk matters less. It takes space on your Mac only as the machine fills it, and you can [grow it later](/docs/storage#grow-a-disk).
 
 You can go down to the last column, but not below it.
 

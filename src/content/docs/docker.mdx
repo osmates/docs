@@ -1,0 +1,134 @@
+---
+title: Run Docker and Dev Containers
+description: Put Docker Engine in a Linux machine, and use it from Terminal and VS Code on your Mac.
+---
+
+Docker's containers need Linux, so on a Mac they always run in a virtual machine. Here that machine is one of your own. You can take a snapshot before an upgrade, limit its network, or delete it when the project ends. Your Mac needs only the `docker` command, which reaches the machine over ssh.
+
+## Make the machine
+
+Debian is a small system that Docker supports on Arm64. Give it room for images:
+
+```sh
+osmates vm create docker --cpus 4 --memory 8G --disk 64G --start
+```
+
+If you already know which ports your project uses, add them here, such as `--forward 8080`.
+
+## Install Docker Engine
+
+Open a shell in the machine:
+
+```sh
+osmates ssh docker
+```
+
+There, add Docker's repository and install from it. These are the steps from [Docker's page for Debian](https://docs.docker.com/engine/install/debian/):
+
+```sh
+sudo apt update
+sudo apt install -y ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOT
+Types: deb
+URIs: https://download.docker.com/linux/debian
+Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOT
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
+
+Let your account use Docker without `sudo`, and leave the shell, because the change counts from the next one:
+
+```sh
+sudo usermod -aG docker "$USER"
+exit
+```
+
+Anyone in the `docker` group can become root in the machine. Your account can already do that with `sudo`, but think of it before you add someone else's.
+
+Now try it from your Mac, and take a snapshot when it works:
+
+```sh
+osmates ssh docker -- docker run --rm hello-world
+osmates snapshot create docker --name docker-installed
+```
+
+## Use it from your Mac's Terminal
+
+Install the `docker` command. Homebrew's comes without an engine, which is what you want here:
+
+```sh
+brew install docker docker-buildx docker-compose
+```
+
+Homebrew then prints the lines to add to `~/.docker/config.json`, so `docker compose` and `docker buildx` find their plugins.
+
+The command reaches the machine through plain `ssh`, so turn on [ssh by name](/docs/ssh#reach-machines-by-name) first. Then make a context for the machine and switch to it:
+
+```sh
+docker context create osmates --docker host=ssh://docker.osmates
+docker context use osmates
+docker ps
+```
+
+From now on, every `docker` command runs in the machine. `docker context use default` goes back to what you had.
+
+### Mount your files
+
+`docker build .` sends your folder to the machine, so builds work as they are. A bind mount doesn't, because its path is one in the machine, not on your Mac. Share the folder with the machine, and use the path it has there:
+
+```sh
+osmates vm set docker --share code=$HOME/Projects
+docker run --rm -v /mnt/osmates/code/app:/app -w /app node:24 npm test
+```
+
+Keep folders with thousands of small files, such as `node_modules`, in a Docker volume. A shared folder is slower at those than the machine's own disk.
+
+### Open a container's port
+
+A port that a container publishes opens in the machine. Forward it to have it on your Mac, too:
+
+```sh
+docker run -d -p 8080:80 nginx
+osmates vm set docker --forward 8080
+```
+
+`http://localhost:8080` then answers in your Mac's browser. The forward stays through restarts, so you set it once for each port.
+
+## Use Dev Containers in VS Code
+
+Open the machine in VS Code first, and the container from there. For this way, you don't need the `docker` command on your Mac.
+
+1. Turn on [ssh by name](/docs/ssh#reach-machines-by-name), and install the extensions **Remote - SSH** and **Dev Containers** in VS Code.
+2. Press Shift-Command-P, run **Remote-SSH: Connect to Host**, and enter `docker.osmates`.
+3. Open your project's folder in the machine. It can be a clone there, or a shared folder under `/mnt/osmates`.
+4. Press Shift-Command-P and run **Dev Containers: Reopen in Container**.
+
+VS Code forwards the ports of a container it opened, so you don't need `--forward` for those.
+
+For a private repository, give the machine a key of its own. OSMates doesn't pass your ssh agent on, so nothing in the machine can use your Mac's keys.
+
+## Run images made for Intel
+
+An image for `linux/amd64` needs [Rosetta](/docs/linux-use#run-x86_64-programs-with-rosetta). Shut the machine down, turn Rosetta on, and start it again:
+
+```sh
+osmates vm set docker --rosetta
+osmates vm start docker
+docker run --rm --platform linux/amd64 alpine uname -m
+```
+
+It prints `x86_64`.
+
+## If something doesn't work
+
+- **`docker ps` can't connect.** Run `ssh docker.osmates true`. If that fails too, the machine isn't running, or ssh by name is off.
+- **Permission is denied for `/var/run/docker.sock`.** Your account isn't in the `docker` group, or the connection is older than the change. Close the shells you have open in the machine and try again.
+- **A bind mount is empty.** Its path is one on your Mac. Use the one under `/mnt/osmates`.
+- **The disk is full.** `docker system df` shows what images and volumes take, and `docker system prune` removes what nothing uses.

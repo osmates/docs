@@ -25,6 +25,8 @@ osmates vm set dev --nested-virtualization
 osmates vm start dev
 ```
 
+`vm stop` returns before the machine is off. If the second command is refused, wait a few seconds and repeat it.
+
 ## Use KVM in Linux
 
 If it's on, Linux has a `/dev/kvm`:
@@ -37,7 +39,7 @@ QEMU uses it with `-accel kvm`. For a container, pass the device along with `doc
 
 ## WSL2 and Hyper-V in Windows
 
-Both need Windows' own hypervisor, and it doesn't start in an OSMates machine, even with nested virtualization on. We tried it with WSL 3.0.5 in Windows 11 26H2 on an M4 Pro. Windows reported no error, but no hypervisor was running after the restart.
+Both need Windows' own hypervisor, and it doesn't start in an OSMates machine, even with nested virtualization on. We tried it with WSL 3.0.5 in Windows 11 26H2 on an M4 Pro. Windows itself starts as usual, and only Event Viewer mentions it, with "Hypervisor launch failed."
 
 If you need Linux next to Windows, [make a Linux machine](/docs/linux) and put both on [the same network](/docs/network#put-machines-on-the-same-network).
 

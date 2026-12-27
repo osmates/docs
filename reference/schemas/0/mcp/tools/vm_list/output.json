@@ -1,5 +1,16 @@
 {
   "$defs": {
+    "AgentMachineTerms": {
+      "properties": {
+        "suspendsAfterIdle": {
+          "type": "integer"
+        },
+        "timeLimitHours": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "ClipboardSharing": {
       "enum": [
         "off",
@@ -457,6 +468,16 @@
         "hex"
       ],
       "type": "object"
+    },
+    "ForwardTarget": {
+      "type": "string"
+    },
+    "ForwardTransport": {
+      "enum": [
+        "tcp",
+        "udp"
+      ],
+      "type": "string"
     },
     "FrameworkSound": {
       "properties": {
@@ -1202,6 +1223,9 @@
       ],
       "type": "object"
     },
+    "MacOSVersion": {
+      "type": "string"
+    },
     "MachineCreation": {
       "properties": {
         "failure": {
@@ -1259,6 +1283,9 @@
         "acceleratedGraphics": {
           "type": "boolean"
         },
+        "agentTerms": {
+          "$ref": "#/$defs/AgentMachineTerms"
+        },
         "authorizedKeys": {
           "items": {
             "type": "string"
@@ -1297,6 +1324,12 @@
         "engine": {
           "$ref": "#/$defs/VirtualMachineEngineKind"
         },
+        "forwards": {
+          "items": {
+            "$ref": "#/$defs/PortForward"
+          },
+          "type": "array"
+        },
         "hostName": {
           "type": "string"
         },
@@ -1319,12 +1352,21 @@
         "locale": {
           "$ref": "#/$defs/LocaleChoices"
         },
+        "macOSVersion": {
+          "$ref": "#/$defs/MacOSVersion"
+        },
         "memorySize": {
           "minimum": 0,
           "type": "integer"
         },
         "name": {
           "type": "string"
+        },
+        "nestedVirtualization": {
+          "type": "boolean"
+        },
+        "network": {
+          "$ref": "#/$defs/NetworkChoice"
         },
         "password": {
           "type": "string"
@@ -1370,6 +1412,54 @@
         "name"
       ],
       "type": "object"
+    },
+    "NetworkChoice": {
+      "oneOf": [
+        {
+          "enum": [
+            "nat"
+          ],
+          "type": "string"
+        },
+        {
+          "properties": {
+            "shared": {
+              "properties": {
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "shared"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "hostOnly": {
+              "properties": {
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "hostOnly"
+          ],
+          "type": "object"
+        }
+      ]
     },
     "PauseReason": {
       "oneOf": [
@@ -1452,6 +1542,31 @@
           "type": "string"
         }
       ]
+    },
+    "PortForward": {
+      "properties": {
+        "guest": {
+          "$ref": "#/$defs/ForwardTarget"
+        },
+        "guestPort": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "hostPort": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "transport": {
+          "$ref": "#/$defs/ForwardTransport"
+        }
+      },
+      "required": [
+        "guest",
+        "guestPort",
+        "hostPort",
+        "transport"
+      ],
+      "type": "object"
     },
     "ProblemKind": {
       "enum": [
