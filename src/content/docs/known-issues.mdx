@@ -175,6 +175,14 @@ This is a Linux bug that some machines on the OSMates engine run into, when thei
 osmates vm set dev --memory 8G
 ```
 
+## Android machines
+
+### Android stays on its start screen with the camera on
+
+About 1 start in 25 takes three and a half minutes longer than usual, if **Camera** is on for the machine. We saw it in 2 of 52 starts. Two parts of Android's own camera software wait for each other, until Android notices and restarts by itself.
+
+Wait for it, and the home screen appears. OSMates doesn't restart the machine, because that could cut off a start that's only slow. If you don't need the camera, [turn it off](/docs/android-use#turn-on-the-camera), and this can't happen.
+
 ## USB devices and shared folders
 
 ### A camera or microphone doesn't attach

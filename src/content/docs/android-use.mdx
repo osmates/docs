@@ -1,0 +1,122 @@
+---
+title: Use an Android machine
+description: Touch, type, install apps, and give Android your Mac's camera, microphone, or a place on the map.
+---
+
+An Android machine works like a phone on your desk. Your pointer is the finger, your keyboard types, and an APK file you drop on the window becomes an app.
+
+If you don't have one yet, [create an Android machine](/docs/android).
+
+## Touch the screen
+
+| On your Mac | In Android |
+|---|---|
+| Click | Tap |
+| Drag | Move a finger |
+| Right-click | Touch and hold |
+| Turn the wheel, or scroll with two fingers | Swipe |
+| Pinch or rotate on a trackpad | The same, with two fingers |
+
+Because a scroll on the trackpad is two fingers in Android too, a map app may tilt the map instead of moving it. Drag to move it.
+
+The buttons that a phone has around its screen are in the window's toolbar: **Back**, **Home**, **Recents**, **Volume Up**, **Volume Down**, and **Power**. They're in **I/O > Send Keys** as well. **Power** turns Android's screen off and on. To turn the machine off, choose **Machine > Shut Down**.
+
+## Type
+
+Click in a text field and type. As in any machine's window, [Control-Option gives the keyboard back](/docs/keyboard) to your Mac.
+
+The clipboard isn't shared, because the build's own security rules refuse it. To get a long text or a link into Android, send it with `osmates vm type`, which types characters of the US keyboard:
+
+```sh
+osmates vm type phone "https://example.com/a/long/address"
+```
+
+## Choose a phone or a tablet
+
+The machine starts as a phone. To change that, choose **Machine > Machine Settings**, click **Display**, and pick a **Size**:
+
+| Size | Pixels |
+|---|---|
+| **Phone** | 1080 x 2400 |
+| **Tablet** | 2560 x 1600 |
+| **Custom** | Your own width and height, with **Pixels per Inch** from 120 to 640 |
+
+More pixels per inch draw everything larger. Android takes a new size at its next start.
+
+When you drag the edge of the window, the picture gets larger or smaller and keeps its shape. The window also keeps its shape when an app turns the screen, so the app then lies on its side. If you mostly use apps that want a wide screen, choose **Tablet**.
+
+## Install apps
+
+Drop an APK file on the machine's window. The result appears under the window's title, and if Android refuses the app, you see its reason. A version that's already installed is replaced and keeps its data.
+
+Some apps come in several APK files, a base and its splits. Drop them together, or name them all in one command:
+
+```sh
+osmates vm install-app phone base.apk split_config.arm64_v8a.apk
+```
+
+The machine has to be running. Apps need to be built for 64-bit Arm, or have no native code at all. Since there's no Google Play, updates are yours to install the same way.
+
+## Copy files
+
+Any other file you drop on the window goes to **Downloads** in Android, and a folder goes there whole. If the name is taken, the new one gets a number. You can't drag anything out of the window, so copy it in Terminal:
+
+```sh
+osmates vm copy notes.txt phone:/sdcard/Download/
+osmates vm copy phone:/sdcard/Pictures .
+```
+
+Android can't use shared folders.
+
+## Turn on the camera
+
+The camera is off in a new machine and in a clone.
+
+1. Choose **Machine > Machine Settings**, and click **Devices**.
+2. Turn on **Camera**, and allow OSMates to use the camera if macOS asks.
+3. Shut the machine down and start it again. Android gets its camera only when the machine starts.
+
+Turning it off works at once: apps see black, and your Mac's camera stops. [While an AI agent uses the machine](/docs/camera), they see black too.
+
+Android gets one camera, on the back of the phone. An app that insists on a front camera doesn't find one. Pictures are at most 640 x 480, because the camera service in the build limits larger ones to a few frames a second.
+
+On an upright phone, Android's own camera app stretches the picture, since the build doesn't say which way the camera is turned. Other camera apps can get it right. Open Camera does.
+
+We'd turn the camera off again when you're done with it. With it on, [Android sometimes hangs while it starts](/docs/known-issues#android-stays-on-its-start-screen-with-the-camera-on).
+
+## Turn on the microphone
+
+In the same settings, click **Sound** and turn on **Microphone**. It works right away. When it's off, Android records silence.
+
+## Set a location
+
+Android never learns where your Mac is. If an app needs a location, give the machine a place:
+
+1. In the machine's settings, click **Devices**.
+2. Next to **Location**, choose **Choose a Place**.
+3. Enter **Latitude** and **Longitude** in degrees, such as 21.0285 and 105.8542, then click **Set**.
+
+Apps see the new place at once. It stays there until you change it, so you can't play back a route.
+
+When you choose **Off**, no new positions arrive, but Android keeps the last one until it restarts. After a restart without a place, it makes one up in Mountain View, California. An app that shows you there hasn't found you.
+
+## Run commands and open ports
+
+Android has no guest agent and no SSH server. It doesn't need them, because OSMates talks to `adbd`, the debugging service that's part of every Android build. Commands run as its `shell` user:
+
+```sh
+osmates vm exec phone -- pm list packages
+osmates vm exec phone -- logcat -d
+```
+
+[Port forwards](/docs/ssh#forward-a-port-to-your-mac) work too, for TCP. OSMates reaches `adbd` directly and blocks it on the network, so no other machine can connect to it.
+
+## Let an AI agent use it
+
+An AI agent [works in Android](/docs/agent-tools) as it does in other machines: it reads the controls on the screen, taps, types, and runs commands. With `vm_install_app` it can install an app from a file on your Mac, once you allow it that machine and the folder with the file.
+
+Tell the agent to use the keys `android-back`, `android-home`, and `android-recents`. The key called `back` is Backspace. It can type only the characters of the US keyboard. Turning on the camera, the microphone, or a location stays with you.
+
+## Keep real accounts out of it
+
+This is a development build. Its keys aren't protected by hardware, and any command run in it can become root. It's fine for testing, but we wouldn't sign in to a bank or keep anything secret in it.

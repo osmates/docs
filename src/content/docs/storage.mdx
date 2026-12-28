@@ -9,7 +9,7 @@ A machine's disk is a file that grows as the machine fills it, up to the size yo
 
 ## Grow a disk
 
-You can make a disk bigger but not smaller again, so grow it in steps if you're not sure how much you need.
+You can make a disk bigger but not smaller again, so grow it in steps if you're not sure how much you need. An Android machine keeps the disk it was created with, because Android doesn't take the new space.
 
 1. Shut down the machine.
 2. Choose **Machine > Machine Settings**, then click **Storage**.
@@ -47,7 +47,7 @@ Machines need free space on the drive that holds them, and not only for new ones
 | Under 14 GiB | A notification warns you. It watches your startup disk only. |
 | Under 6 GiB | Starts, clones, snapshots, and `osmates run` are refused. The message says how much to free. |
 | About 4 GiB | Machines on Apple Virtualization pause. Those are macOS and most Linux servers. |
-| None left | Machines on the OSMates engine pause. Those are Windows, FreeBSD, and Linux desktops. |
+| None left | Machines on the OSMates engine pause. Those are Windows, FreeBSD, Android, and Linux desktops. |
 
 macOS doesn't tell Apple Virtualization's machines when a write fails, which is why they stop early. The OSMates engine notices the failed write itself, so its machines can wait until the end.
 

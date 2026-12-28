@@ -1,0 +1,67 @@
+---
+title: Create an Android machine
+description: Download a public Android 17 build from Google, make a machine from it, and update it to a newer build later.
+---
+
+import { TabItem, Tabs } from "@astrojs/starlight/components";
+
+An Android machine is a phone or a tablet in a window, for trying apps you built, or apps you have as APK files. It runs one of the test builds that the Android Open Source Project makes for virtual devices. You download the build yourself, and OSMates runs it as it is.
+
+There's no Google Play in these builds, and no Google services. An app that needs either, or that checks the device with Play Integrity, doesn't work. Look at [what else Android can't do here](/docs/not-yet#android) before you download 1.3 GB.
+
+## Download the build
+
+1. Choose **File > New Machine**, select **Android**, and click **Public Android Builds**. Your browser opens Google's [build page for the latest Android release](https://ci.android.com/builds/branches/aosp-android-latest-release/grid).
+2. Find the column for `aosp_cf_arm64_only_phone`, `userdebug`. The page cuts the names short, so look for **arm64_only_phone**, which is usually the second column.
+3. In the first row with a finished build, click the download arrow in that column.
+4. In the list of files, click `aosp_cf_arm64_only_phone-img-<number>.zip`. The number is the build's.
+
+Several names in that list look alike. You need the one with `img` in it, and none of the others: not `ota`, not `target_files`, and not the host package that Google's own [guide to these builds](https://source.android.com/docs/devices/cuttlefish/get-started) also asks for. Leave the zip as it is. Safari unpacks downloads by itself, so first turn off **Open “safe” files after downloading** in its **General** settings.
+
+## Create the machine
+
+You need about 7 GiB of free space besides the zip.
+
+<Tabs>
+<TabItem label="In the app">
+
+1. In New Machine, with **Android** selected, drag the zip to **Installation File**, or click **Choose**.
+2. Wait for the line under the file that says which Android and which build it is.
+3. Enter a **Name**, then click **Create**.
+
+</TabItem>
+<TabItem label="In Terminal">
+
+```sh
+osmates vm create phone --image android \
+    --android-image ~/Downloads/aosp_cf_arm64_only_phone-img-17174557.zip --start
+```
+
+</TabItem>
+</Tabs>
+
+There's no account or password to choose. The machine opens at Android's home screen, and its first start takes longer than the ones after it.
+
+It gets 4 CPUs, 4 GiB of memory, and a 32 GiB disk. The disk is the one to think about now, because Android can't [take more space later](/docs/storage#grow-a-disk). If you'll install large apps, open **Customize** and make it bigger.
+
+After that you don't need the zip anymore. Another machine from the same zip shares the system files of the first one, so it takes little extra space on your Mac.
+
+## If the file is refused
+
+OSMates reads the whole zip before it makes anything, and says under **Installation File** what's wrong with it. In most cases it's another file from the same list, or a download that stopped early. Compare the name with the one above, and download it again if it matches.
+
+Other builds are refused too: the car, 64-bit PC, and `user` versions, and any Android other than 17.
+
+The check compares the parts of the build with the boot data that Android itself verifies at every start. It tells you that the file is complete and that its parts belong together. It can't tell you who made it, because these builds are signed with a test key that anyone can use. So take the zip from the page above and not from another site.
+
+## Update Android
+
+Android doesn't update itself in the machine. When you want a newer build, download its zip the same way, shut the machine down, and give it the zip in Terminal:
+
+```sh
+osmates vm update-android phone ~/Downloads/aosp_cf_arm64_only_phone-img-17174557.zip
+```
+
+Your apps, files, and settings stay. Before it changes anything, OSMates takes a snapshot named `Before Android <version>, build <number>`. If something doesn't work afterwards, [revert to it](/docs/snapshots#take-and-revert-snapshots). That also takes your apps and files back to how they were before the update.
+
+The new build can't be older than the one the machine has, and can't have an older security patch, because an older Android can't read the data of a newer one. A suspended machine has to be started and shut down first.
