@@ -52,6 +52,8 @@ OSMates reads the whole zip before it makes anything, and says under **Installat
 
 Other builds are refused too: the car, 64-bit PC, and `user` versions, and any Android other than 17.
 
+A build whose security patch is older than December 5, 2026 is also refused. In the June build we tried, one part of Android's graphics has another name than OSMates asks for, so Android never got past its start screen. Take the newest build on the page.
+
 The check compares the parts of the build with the boot data that Android itself verifies at every start. It tells you that the file is complete and that its parts belong together. It can't tell you who made it, because these builds are signed with a test key that anyone can use. So take the zip from the page above and not from another site.
 
 ## Update Android
@@ -63,5 +65,7 @@ osmates vm update-android phone ~/Downloads/aosp_cf_arm64_only_phone-img-1717455
 ```
 
 Your apps, files, and settings stay. Before it changes anything, OSMates takes a snapshot named `Before Android <version>, build <number>`. If something doesn't work afterwards, [revert to it](/docs/snapshots#take-and-revert-snapshots). That also takes your apps and files back to how they were before the update.
+
+We tested this with two of Google's builds of the same release, 17087704 and 17174557. Two apps, a setting in one of them, a contact, a file, and Android's own settings were all still there. We haven't tried a jump of several months, because the older builds don't start here. Keep the snapshot until you've opened the apps you need.
 
 The new build can't be older than the one the machine has, and can't have an older security patch, because an older Android can't read the data of a newer one. A suspended machine has to be started and shut down first.
