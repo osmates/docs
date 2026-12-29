@@ -28,7 +28,8 @@ A **shared network** is the normal choice. Machines on it reach each other, your
 | Connection | In Terminal | The machine reaches |
 |---|---|---|
 | Shared with the Mac | `nat` | Your Mac, your local network, the internet |
-| Shared Network | `shared:lab` | The same, and machines on `lab` |
+| VPN Compatible | `vpn-compatible` | The same, through your Mac's own connections: see [If a VPN cuts the machine off](#if-a-vpn-cuts-the-machine-off) |
+| Shared Network | `shared:lab` | Your Mac, your local network, the internet, and machines on `lab` |
 | Host-Only Network | `host-only:lab` | Your Mac and machines on `lab` |
 
 Don't rely on a host-only network to hold a machine in. It isn't a firewall, and a guest that sets its routes on purpose can still send packets out through your Mac. For that, [limit its network access](/docs/egress).
@@ -64,6 +65,26 @@ osmates vm set dev --network shared:lab --interface en0
 ```
 
 `--interface auto` makes it follow your Mac again.
+
+### If a VPN cuts the machine off
+
+Some VPN apps, mostly the ones companies use, let your Mac's own programs through and drop everything else. Your browser works, and every machine loses its network the moment the VPN connects. **VPN Compatible** gets around the difference: OSMates opens the machine's connections itself, so to the VPN they look like any other Mac program's.
+
+Shut down the machine, open **Machine Settings > Network**, and set **Connection** to **VPN Compatible**. In Terminal:
+
+```sh
+osmates vm set dev --network vpn-compatible
+```
+
+Keep the normal setting if your VPN already works in machines, since this one gives a few things up:
+
+- Big transfers between the machine and your Mac are slower.
+- Your Mac can't open the machine's address. [Forwarded ports](/docs/ssh#forward-a-port-to-your-mac) and `osmates ssh` still work.
+- Other machines can't reach it.
+- Only TCP, UDP, and ping get out.
+- The first time the machine reaches a printer, a NAS, or anything else on your own network, macOS asks whether OSMates may use the local network. Until you allow it there or in **System Settings > Privacy & Security > Local Network**, those devices refuse the connection. The internet and your VPN don't need it.
+
+If your VPN only lets through programs an administrator has listed, the one to list is **NetworkHelper**.
 
 ## If a machine isn't online
 
