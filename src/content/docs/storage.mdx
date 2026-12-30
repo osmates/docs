@@ -79,9 +79,9 @@ If a busy Windows machine stalls even with a compact disk, see [Windows stalls a
 
 ## Create a machine on another drive
 
-The drive has to be attached and formatted as APFS. If it isn't APFS, you can reformat it in Disk Utility, which erases it.
+In **File > New Machine**, select a system and click **Customize**. Under **Storage**, choose the drive in **Volume** and compare **Needed** with **Available**. Click **Done**, then **Create**. The list follows the drives you attach and eject, so you can plug one in while the form is open.
 
-In **File > New Machine**, select a system and click **Customize**. Under **Storage**, choose the drive in **Volume** and compare **Needed** with **Available**. Click **Done**, then **Create**.
+Machines need a drive that is formatted as APFS, that you can write to, and that isn't a network volume. Other drives are in the list too, but you can't choose them, and the name says why, as in "Backup (ExFAT, not APFS)". You can reformat such a drive as APFS in Disk Utility, which erases it. If a drive isn't in the list at all, check that Finder shows it.
 
 In Terminal, name the drive:
 
