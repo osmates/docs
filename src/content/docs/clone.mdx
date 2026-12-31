@@ -1,6 +1,6 @@
 ---
 title: Duplicate or clone a machine
-description: Make a copy with its own name and identity, or start a copy that forgets everything when it stops.
+description: Make a copy with its own name and identity, or start a disposable copy that forgets everything when it stops.
 ---
 
 Duplicate a machine when you want a second one that starts out the same, or a copy you can break. The two go separate ways from there: nothing you do in the copy reaches the machine it came from.
@@ -25,13 +25,13 @@ If you want to make the same machine again and again, [make a template](/docs/te
 
 ## Try something without saving it
 
-For an installer you don't trust, or a setting you only want to look at, start a copy that forgets everything. Shut the machine down, then choose **Machine > Start Without Saving Changes**, or run:
+For an installer you don't trust, or a setting you only want to look at, start a disposable copy. Shut the machine down, then choose **Machine > Start Without Saving Changes**, or run:
 
 ```sh
 osmates vm start dev --discard-changes
 ```
 
-OSMates makes a temporary copy and starts that. When it stops, for whatever reason, the copy is deleted with everything done in it. Your machine's own files are only read, so not even a crash can leave it half changed. A Windows copy has the same TPM contents, so BitLocker doesn't ask for its recovery key.
+OSMates copies the machine and starts the copy. When it stops, for whatever reason, the copy is deleted with everything done in it. Your machine's own files are only read, so not even a crash can leave it half changed. A Windows copy has the same TPM contents, so BitLocker doesn't ask for its recovery key.
 
 What leaves the copy does stay: files you change in a shared folder, files from your Mac that you open and save in it, and anything it sends over the network. If you try out something you don't trust, turn off the shared folders and [limit the network](/docs/egress) on the original first.
 
