@@ -2775,6 +2775,25 @@
               },
               {
                 "properties": {
+                  "vpnCompatible": {
+                    "properties": {
+                      "macAddress": {
+                        "$ref": "#/$defs/MACAddress"
+                      }
+                    },
+                    "required": [
+                      "macAddress"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "vpnCompatible"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
                   "vmnet": {
                     "properties": {
                       "macAddress": {
@@ -8755,6 +8774,25 @@
               },
               {
                 "properties": {
+                  "vpnCompatible": {
+                    "properties": {
+                      "macAddress": {
+                        "$ref": "#/$defs/MACAddress"
+                      }
+                    },
+                    "required": [
+                      "macAddress"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "vpnCompatible"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
                   "vmnet": {
                     "properties": {
                       "macAddress": {
@@ -10787,6 +10825,25 @@
               },
               {
                 "properties": {
+                  "vpnCompatible": {
+                    "properties": {
+                      "macAddress": {
+                        "$ref": "#/$defs/MACAddress"
+                      }
+                    },
+                    "required": [
+                      "macAddress"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "vpnCompatible"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
                   "vmnet": {
                     "properties": {
                       "macAddress": {
@@ -12169,7 +12226,8 @@
               "denied",
               "live",
               "heldForAgent",
-              "unavailable"
+              "unavailable",
+              "nextStart"
             ],
             "type": "string"
           },
@@ -17190,6 +17248,25 @@
               },
               {
                 "properties": {
+                  "vpnCompatible": {
+                    "properties": {
+                      "macAddress": {
+                        "$ref": "#/$defs/MACAddress"
+                      }
+                    },
+                    "required": [
+                      "macAddress"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "vpnCompatible"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
                   "vmnet": {
                     "properties": {
                       "macAddress": {
@@ -18407,7 +18484,8 @@
               "denied",
               "live",
               "heldForAgent",
-              "unavailable"
+              "unavailable",
+              "nextStart"
             ],
             "type": "string"
           },
@@ -20525,6 +20603,25 @@
                 },
                 "required": [
                   "nat"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "vpnCompatible": {
+                    "properties": {
+                      "macAddress": {
+                        "$ref": "#/$defs/MACAddress"
+                      }
+                    },
+                    "required": [
+                      "macAddress"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "vpnCompatible"
                 ],
                 "type": "object"
               },
@@ -24803,6 +24900,12 @@
                 "type": "string"
               },
               {
+                "enum": [
+                  "vpnCompatible"
+                ],
+                "type": "string"
+              },
+              {
                 "properties": {
                   "shared": {
                     "properties": {
@@ -27010,6 +27113,25 @@
                 },
                 "required": [
                   "nat"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "vpnCompatible": {
+                    "properties": {
+                      "macAddress": {
+                        "$ref": "#/$defs/MACAddress"
+                      }
+                    },
+                    "required": [
+                      "macAddress"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "vpnCompatible"
                 ],
                 "type": "object"
               },

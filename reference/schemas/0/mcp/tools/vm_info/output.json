@@ -86,7 +86,8 @@
         "denied",
         "live",
         "heldForAgent",
-        "unavailable"
+        "unavailable",
+        "nextStart"
       ],
       "type": "string"
     },
@@ -2204,6 +2205,25 @@
           },
           "required": [
             "nat"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "vpnCompatible": {
+              "properties": {
+                "macAddress": {
+                  "$ref": "#/$defs/MACAddress"
+                }
+              },
+              "required": [
+                "macAddress"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "vpnCompatible"
           ],
           "type": "object"
         },
