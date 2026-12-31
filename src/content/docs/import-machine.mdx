@@ -1,6 +1,6 @@
 ---
 title: Import a machine from another app
-description: Bring a Windows, Linux, or macOS machine to OSMates, and prepare it so that it starts the first time.
+description: Bring a machine over from Parallels Desktop, VMware Fusion, or UTM, and prepare it so that it starts the first time.
 ---
 
 import { Steps } from "@astrojs/starlight/components";
@@ -12,19 +12,27 @@ The original has to be shut down, not suspended. For Windows and Linux, there's 
 
 ## Check that it can come across
 
-Windows and Linux machines have to be Arm64. OSMates refuses an x86_64 disk, since your Mac's processor can't run it.
+Windows and Linux machines have to be Arm64. OSMates refuses an x86_64 disk, since your Mac's processor can't run it. That includes every machine from an Intel Mac.
 
-| System | What OSMates reads |
-|---|---|
-| Windows | A folder with a VMX file and VMDK disks, a `.hdd` folder, or a bundle with a `config.plist` and qcow2 or RAW disks |
-| Linux | The same, bundles with ASIF disks, and a single RAW, qcow2, or VMDK disk |
-| macOS | A machine from another app that uses Apple Virtualization: a folder with `HardwareModel`, `MachineIdentifier`, `AuxiliaryStorage`, and `Disk.img`, or a bundle with a `config.plist` |
+| Made in | What to select | Systems |
+|---|---|---|
+| Parallels Desktop | The `.pvm` machine | Windows and Linux |
+| VMware Fusion | The `.vmwarevm` machine | Windows and Linux |
+| UTM | The `.utm` machine | Windows, Linux, and macOS |
+| Another app that uses Apple Virtualization | A folder with `HardwareModel`, `MachineIdentifier`, `AuxiliaryStorage`, and `Disk.img` | macOS |
+| Any app | A RAW, qcow2, or VMDK disk on its own | Linux |
 
-If the other app keeps snapshots as layers over the disk, merge them there. If it encrypts the disk, decrypt it there. To ask OSMates about a particular machine without changing anything, run:
+A macOS machine from Parallels Desktop can't come across, because OSMates can't read the files that say which Mac it is.
+
+To ask OSMates about a particular machine without changing anything, run:
 
 ```sh
-osmates vm import --check ~/Machines/Windows-11
+osmates vm import --check ~/Parallels/Windows\ 11.pvm
 ```
+
+OSMates reads these formats from their public descriptions, and we haven't tried every version of these apps. If yours is refused, [open an issue](https://github.com/osmates/osmates/issues) with the message.
+
+If the other app encrypts the disk, decrypt it there first. Snapshots can stay, unless OSMates says the disk has layers. Then delete them in that app and import again.
 
 Make sure yourself that the machine is off. OSMates can't tell [in every case](/docs/known-issues#import-doesnt-detect-a-running-machine), and a disk that's copied while in use can be damaged.
 
@@ -45,7 +53,7 @@ Do this in the original app. It installs the guest agent and gets Windows ready 
 
 <Screenshot name="import-machine" alt="New Machine with From Another App selected. It has a Choose button for the machine and a Save Preparation Disc button." />
 
-The tool also turns off hibernation and suspends BitLocker for one start, which is why the next start should be the one in OSMates. Before it shuts down, it shows the machine's system UUID and copies it. If the machine is a `.hdd` folder, keep that UUID, because the folder doesn't contain it.
+The tool also turns off hibernation and suspends BitLocker for one start, which is why the next start should be the one in OSMates. Before it shuts down, it shows the machine's system UUID and copies it. If the machine is from Parallels Desktop, keep that UUID, because OSMates can't read it from the machine's files.
 
 In Terminal, `osmates vm import --preparation-disc ~/Desktop/OSMates.iso` saves the same disc.
 
@@ -55,7 +63,7 @@ If the account signs in only with Windows Hello, give it a password before you l
 
 1. Choose **File > Open** and select the machine, or drag it to the library.
 2. Read what comes across and what stays behind.
-3. If you want OSMates to sign in for you, click **Customize** and enter the account's password under **Account**. For a `.hdd` folder, also paste the system UUID under **Identity**.
+3. If you want OSMates to sign in for you, click **Customize** and enter the account's password under **Account**. For a machine from Parallels Desktop, also paste the system UUID under **Identity**, and check **CPUs** and **Memory**.
 4. Click **Import**, then start the machine.
 
 Or in Terminal, with the password in `$PASSWORD`:
@@ -116,7 +124,7 @@ The machine keeps its accounts, SSH host keys, and network settings. If those se
 
 It also keeps its MAC address, unless another machine in your library has the same one or you choose **New Identity**.
 
-A disk on its own doesn't say how many CPUs or how much memory its machine had, so set them under **Customize** or with `--cpus` and `--memory`. If you'd rather have a new machine with that disk, set up with your account by cloud-init, click **Use as Disk Image** in the import form.
+A disk on its own doesn't say how many CPUs or how much memory its machine had, and neither does a machine from Parallels Desktop. Set them under **Customize** or with `--cpus` and `--memory`. If you'd rather have a new machine with that disk, set up with your account by cloud-init, click **Use as Disk Image** in the import form.
 
 ### Convert a single ASIF disk
 
@@ -155,7 +163,7 @@ The original can be on the same drive, as long as there's room for both. [Create
 
 ## What the import changes
 
-The disk keeps its size. CPUs and memory stay as they were, up to what your Mac has. There's one exception: a macOS machine with fewer than 4 CPUs gets 4, because [web pages stay blank](/docs/known-issues#web-pages-stay-blank-in-macos-27) in macOS 27 with less. To keep fewer anyway, set them under **Customize** or with `--cpus`.
+The disk keeps its size. CPUs and memory stay as they were, up to what your Mac has, if OSMates can read the machine's settings. There's one exception: a macOS machine with fewer than 4 CPUs gets 4, because [web pages stay blank](/docs/known-issues#web-pages-stay-blank-in-macos-27) in macOS 27 with less. To keep fewer anyway, set them under **Customize** or with `--cpus`.
 
 Additional disks come along, up to 15. Turn off **Bring Its Other Disks** under **Customize**, or add `--without-other-disks`, to leave them. In Linux, SATA, SCSI, and IDE disks become virtio disks, so a device such as `/dev/sda` turns into `/dev/vda`. NVMe disks stay NVMe.
 
