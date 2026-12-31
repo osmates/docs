@@ -50,4 +50,4 @@ Check labels, defaults, limits, and commands against the app's source, not again
 | background service | osmatesd, the daemon |
 | revert to a snapshot | restore, roll back |
 
-Commands use `dev` as the example machine. Don't name competing products.
+Commands use `dev` as the example machine. Don't name competing products, except where a page says which apps' machines OSMates imports. Never compare.
