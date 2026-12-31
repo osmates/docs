@@ -59,7 +59,7 @@ Finder may show more free space than OSMates does. Finder counts purgeable space
 
 Delete what you don't need, starting with old snapshots and clones, because they hold on to blocks that the machine itself no longer uses. Or [move a machine](#move-a-machine) to another drive.
 
-When you delete files inside a Windows machine, the space returns to your Mac by itself, once no snapshot or clone shares those blocks. On a drive formatted as exFAT or FAT, it doesn't.
+When you delete files inside a Windows machine, Windows tells the disk which blocks are free (TRIM), and the space returns to your Mac by itself, once no snapshot or clone shares those blocks. On a drive formatted as exFAT or FAT, it doesn't.
 
 ## Compact a fragmented disk
 
