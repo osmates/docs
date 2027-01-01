@@ -385,6 +385,7 @@
         "detached",
         "loopback",
         "host",
+        "remote",
         "credential",
         "grant_ended",
         "refused_request",
@@ -912,6 +913,15 @@
                     "type": "string"
                   },
                   "type": "array"
+                },
+                "notInFolder": {
+                  "type": "integer"
+                },
+                "problems": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object"
                 }
               },
               "required": [
