@@ -45,7 +45,7 @@ macOS takes some shortcuts before OSMates sees them: Command-Space, the Mission 
 
 Think about whether you want this. Any app with that permission can press buttons and type in your other apps, and OSMates is no exception. If you only need one of these keys now and then, use **I/O > Send Keys**, which needs no permission.
 
-**Send Keys** also has the ones your keyboard doesn't, such as Ctrl+Alt+Delete and Print Screen. The same list is under **Keys** in the toolbar.
+**Send Keys** also has the ones your keyboard doesn't, such as Ctrl+Alt+Delete and Print Screen, or Back and Home in Android. The same list is under **Keys** in the toolbar, where Android has a button for each.
 
 ## Type with another keyboard layout
 
@@ -56,8 +56,9 @@ It gets more complicated when OSMates does the typing, for `osmates vm type`, fo
 - **Windows** tells it, through the guest agent. Accents and AltGr work.
 - **macOS** tells it too, but OSMates can't type while an input method, such as one for Japanese, is on.
 - **Linux** works with the US layout only.
+- **Android** takes only the characters of the US keyboard.
 
-Text that the layout doesn't have is pasted through the guest's clipboard instead. To insist on one way, add `--method keys` or `--method paste` to `osmates vm type`.
+Text that the layout doesn't have is pasted through the guest's clipboard instead, except in Android, where it's refused. To insist on one way, add `--method keys` or `--method paste` to `osmates vm type`.
 
 A Linux server's console has no clipboard to paste from. If its layout isn't US, change it before you send text:
 

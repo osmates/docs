@@ -52,6 +52,19 @@ These come from Apple, so we can't change them:
 - **No guest agent.** You can't share folders or a clipboard, forward ports, or run commands from your Mac except over SSH. [FreeBSD](/docs/freebsd#what-works-without-a-guest-agent) says what does work.
 - **One display,** without 3D acceleration.
 
+## Android
+
+- **No Google Play and no Google services.** Apps that need them don't work, and neither do those that check the device with Play Integrity.
+- **Android 17 only,** from the [public test build](/docs/android#download-the-build) for virtual devices. It's a development build, so [don't keep real accounts in it](/docs/android-use#keep-real-accounts-out-of-it).
+- **No 3D acceleration.** Your Mac's processor draws everything, so games are slow.
+- **Apps for 64-bit Arm only,** or without native code.
+- **No shared clipboard, shared folders, or USB devices.** You can [drop files on the window](/docs/android-use#copy-files), but not drag them out.
+- **One camera, on the back, with pictures of at most 640 x 480.** Android's own camera app [stretches them](/docs/android-use#turn-on-the-camera) on an upright phone.
+- **A location is one fixed place.** When you turn it off, Android [keeps the last one](/docs/android-use#set-a-location) until it restarts.
+- **No Bluetooth, NFC, calls, or text messages,** and no Wi-Fi networks to choose from. Android is online through your Mac.
+- **One display,** which keeps its shape when an app turns the screen.
+- **A disk that can't grow.** Choose its size when you create the machine.
+
 ## Tested software
 
 This is what we ran ourselves and kept a record of, not a list of everything that works. If a program isn't here, we have no test of it to show. If one fails here, a newer version of the program or of OSMates may behave differently.

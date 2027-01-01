@@ -9,7 +9,7 @@ An agent has three ways to work in a machine. It can run commands, which needs n
 
 ## Window controls
 
-On Windows, macOS, and Linux desktops, `screen_elements` gives the agent a window's buttons, fields, and menus as text. `element_action` then presses or fills in one of them. That's better than clicking a spot in a picture, because it still works when the window moves.
+On Windows, macOS, Linux desktops, and Android, `screen_elements` gives the agent a window's buttons, fields, and menus as text. `element_action` then presses or fills in one of them. That's better than clicking a spot in a picture, because it still works when the window moves.
 
 A large window has a lot of controls, so an agent can ask for less:
 
@@ -21,7 +21,7 @@ A large window has a lot of controls, so an agent can ask for less:
 
 A full read stops at 32 KiB, and has no `readId` then.
 
-On macOS, you have to [allow this once](/docs/macos#let-agents-read-the-controls) in the machine. On Linux, some controls come [without a position](/docs/known-issues#linux-controls-have-no-position). The agent can still press them, but doesn't learn where they are on the screen.
+On macOS, you have to [allow this once](/docs/macos#let-agents-read-the-controls) in the machine. On Linux, some controls come [without a position](/docs/known-issues#linux-controls-have-no-position). The agent can still press them, but doesn't learn where they are on the screen. In Android, `element_action` can press, toggle, and focus. The agent types with `type_text` and scrolls with `input_actions`.
 
 You can try both in Terminal, with `osmates vm elements dev` and `osmates vm act`.
 
@@ -43,11 +43,11 @@ If your agent also has a tool that controls your Mac's own screen, tell it not t
 
 ## Text and passwords
 
-Text is typed on the machine's keyboard layout, up to 30 seconds of it in a call. `type_text` pastes what's longer, and characters the layout doesn't have. It pastes on Linux with any layout other than US.
+Text is typed on the machine's keyboard layout, up to 30 seconds of it in a call. `type_text` pastes what's longer, and characters the layout doesn't have. It pastes on Linux with any layout other than US. In Android it can't paste, so text with other characters than a US keyboard's is refused.
 
 When a macOS or Windows machine sits at its login screen, `vm_sign_in` types the password that OSMates keeps in your Keychain. The agent never sees it. For an API token it should use but not read, [grant a credential](/docs/credentials).
 
-The clipboard tools work on the machine's clipboard. They don't touch your Mac's.
+The clipboard tools work on the machine's clipboard, which Android machines don't offer. They don't touch your Mac's.
 
 ## Long calls and errors
 
@@ -62,6 +62,8 @@ When a call fails, the error says why and lists the calls that would help. One m
 With the Full [profile](/docs/agents#pick-a-profile), an agent can create a machine from OSMates' images, or from an arm64 Linux disk image at an HTTPS address with its checksum. It can import a machine from another app too, but you approve the path each time.
 
 For a Linux desktop, tell it to use `ubuntu-26.04-desktop`, `debian-13-desktop`, or `omarchy`. These sign in by themselves at each start and lock only when you lock them, so the agent doesn't get stuck at a login screen.
+
+For Android, [download the build](/docs/android#download-the-build) yourself and tell the agent where the zip is. It passes the path as `installation_media`, with `android` as the image. `vm_install_app` then installs an app from its APK files on your Mac. Updating Android stays with you.
 
 Some things it can only do in one direction, or not without you:
 

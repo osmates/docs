@@ -7,7 +7,7 @@ The part of this worth thinking about is which system you want. After that you f
 
 ## Pick a system
 
-OSMates downloads everything it lists itself. The exception is Windows, which needs an ISO you [get from Microsoft](/docs/requirements#get-an-installation-file) first.
+OSMates downloads almost everything it lists. For two systems you get the file first: Windows needs [an ISO from Microsoft](/docs/requirements#get-an-installation-file), and Android needs [a build from Google's build page](/docs/android#download-the-build).
 
 | You want | Choose in New Machine | More about it |
 |---|---|---|
@@ -17,6 +17,7 @@ OSMates downloads everything it lists itself. The exception is Windows, which ne
 | Windows programs and games | **Windows 11** | [Install Windows](/docs/windows) |
 | A second Mac to test on | **macOS**, and the version you need | [Install and use macOS](/docs/macos) |
 | FreeBSD | **FreeBSD** | [Create a FreeBSD machine](/docs/freebsd) |
+| A phone or tablet to try Android apps on | **Android** | [Create an Android machine](/docs/android) |
 | A distribution that isn't listed | **Disk Image or ISO** | [Install another Linux](/docs/linux-iso) |
 | A machine you already have in another app | **From Another App** | [Import a machine](/docs/import-machine) |
 
@@ -35,9 +36,9 @@ If you've made [templates](/docs/templates), they come first in the list. A mach
 
 The machine appears in the library while it downloads and installs. When it's ready, it starts and opens its window, even if you've quit OSMates in the meantime. If you'd rather start it yourself, turn off **Start when ready** before you click **Create**.
 
-**Uses** shows how many CPUs and how much memory and disk the machine gets. The defaults fit most machines, and you can [change the CPUs and memory](/docs/settings#change-cpus-and-memory) or [grow the disk](/docs/storage#grow-a-disk) later. Click **Customize** to set them now, along with the host name, network access, and shared folders.
+**Uses** shows how many CPUs and how much memory and disk the machine gets. The defaults fit most machines, and you can [change the CPUs and memory](/docs/settings#change-cpus-and-memory) or [grow the disk](/docs/storage#grow-a-disk) later, except in Android. Click **Customize** to set them now, along with the host name, network access, and shared folders.
 
-Only one choice there is final. Most Linux machines can run on either of OSMates' [two engines](/docs/concepts#two-engines), and a machine never changes engines. The default is right unless you need [Rosetta on a desktop](/docs/linux-desktop#choose-the-engine) or [3D on a server](/docs/linux#choose-the-engine).
+One choice there is final for Linux. Most Linux machines can run on either of OSMates' [two engines](/docs/concepts#two-engines), and a machine never changes engines. The default is right unless you need [Rosetta on a desktop](/docs/linux-desktop#choose-the-engine) or [3D on a server](/docs/linux#choose-the-engine).
 
 ## From a description
 
@@ -65,7 +66,7 @@ For another system, name its image. `osmates vm images` lists them, with the CPU
 osmates vm create web --image fedora-44 --start
 ```
 
-A file goes in with `--iso` for Windows or another Linux, `--ipsw` for macOS, and `--image` for a Linux disk image. Without `--start`, the machine stays off when it's done. With `--no-window` as well, it starts without a window.
+A file goes in with `--iso` for Windows or another Linux, `--ipsw` for macOS, `--android-image` for Android, and `--image` for a Linux disk image. Without `--start`, the machine stays off when it's done. With `--no-window` as well, it starts without a window.
 
 If you know how you'll use the machine, set it up in the same command. This one shares a folder, opens the machine's port 3000 on your Mac, and puts it on a network with your other machines:
 
@@ -85,7 +86,7 @@ A creation that fails leaves an unfinished machine in the library, and it's stil
 
 For a dropped connection or a full disk, fix that and click **Resume**. It continues with what's already downloaded. If the problem is the file you gave it, you see **Choose the File and Resume** instead, and for Windows also **Open Download Page**.
 
-In Terminal, resume by name. Add `--iso`, `--ipsw`, or `--image` if it asks for the file again:
+In Terminal, resume by name. Add `--iso`, `--ipsw`, `--android-image`, or `--image` if it asks for the file again:
 
 ```sh
 osmates vm create dev --resume

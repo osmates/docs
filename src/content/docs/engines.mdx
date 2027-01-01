@@ -1,6 +1,6 @@
 ---
 title: Features and sizes by system
-description: Compare what Windows, Linux, macOS, and FreeBSD machines can do, and the CPUs, memory, and disk each one gets.
+description: Compare what Windows, Linux, macOS, FreeBSD, and Android machines can do, and the CPUs, memory, and disk each one gets.
 ---
 
 What a machine can do depends on its system, and on the engine that runs it. Use this page to look something up before you create a machine.
@@ -9,7 +9,7 @@ What a machine can do depends on its system, and on the engine that runs it. Use
 
 | System | Engine | Can you change it? |
 |---|---|---|
-| Windows, FreeBSD | OSMates | No |
+| Windows, FreeBSD, Android | OSMates | No |
 | macOS | Apple Virtualization | No |
 | Linux desktops, and Linux from an ISO | OSMates | Yes |
 | Debian, Ubuntu, and Fedora servers from the library | Apple Virtualization | Yes |
@@ -26,33 +26,33 @@ Set **Engine** under **Customize** when you [create the machine](/docs/create-ma
 
 "macOS 27" in this table means the version on your Mac. If you're choosing an engine for Linux, compare the two Linux columns. The rows from Rosetta to 3D acceleration are where they differ most.
 
-| Feature | Windows | Linux, OSMates engine | Linux, Apple Virtualization | macOS | FreeBSD |
-|---|---|---|---|---|---|
-| Rosetta for x86_64 programs | Not applicable | No | Yes, a setting | Not applicable | No |
-| Secure Boot | Always on | No | Yes, a setting, macOS 27 | Not applicable | No |
-| TPM 2.0 | Yes | No | No | No | No |
-| 3D acceleration | Direct3D and Vulkan, on by default | Yes, with a display | Yes, with a display, macOS 27 | Metal | No |
-| [Displays](/docs/displays) | 1 | Up to 4 | Up to 4 with 3D acceleration, macOS 27; otherwise 1 | 1 | 1 |
-| Suspend, and memory in snapshots | Yes, [3D restarts the GPU](/docs/windows-graphics#suspend-with-3d-on) | With 3D off | With 3D off | Yes | Yes |
-| Gives memory back while it runs | No | Yes | No | No | No |
-| Nested virtualization, M3 or later | Yes | Yes | Yes | No | No |
-| Shared folders | Yes | Yes | Yes | Yes | No |
-| Clipboard with your Mac | Text, images, and files | Text, images, and files | Text, images, and files | Text, images, and files | No |
-| Files dragged to or from the window | Yes | No | No | Yes | No |
-| Sound | Yes | Yes | Desktops | Yes | Yes |
-| Microphone switch takes effect | At once | At once | At the next start | At the next start | At once |
-| [Your Mac's camera](/docs/camera) | Yes | Yes | No | No | No |
-| [Security key](/docs/camera#sign-in-with-passkeys) | Yes | Yes | No | No | No |
-| [USB devices](/docs/usb), macOS 27 | 8 USB 3 and 8 others at once | 8 USB 3 and 8 others at once | With a display, or after a restart | Yes | 8 USB 3 and 8 others at once |
-| USB cameras, microphones, and Bluetooth adapters | Yes | Yes | Can be refused | Can be refused | Not tested |
-| [Printing on your Mac's printers](/docs/print) | Yes | No | No | No | No |
-| Your Mac's battery | Yes | Yes | No | No | Yes |
-| Back and forward mouse buttons | Yes | Yes | No | No | Yes |
-| Processor Name setting | Yes | Yes | No | No | Yes |
-| Keys at the boot menu with 3D on | Yes | Yes | No | Not applicable | Not applicable |
-| Network activity with Open access | Shown | Shown | Not shown | Not shown | Shown |
-| [Credentials](/docs/credentials) with Open access | Yes | Yes | No | No | No credentials |
-| Viewed from another Mac or a browser | Yes | Yes, Wayland too | Yes, Wayland once you [allow it](/docs/remote#let-a-wayland-desktop-send-its-screen) | Yes | Yes |
+| Feature | Windows | Linux, OSMates engine | Linux, Apple Virtualization | macOS | FreeBSD | Android |
+|---|---|---|---|---|---|---|
+| Rosetta for x86_64 programs | N/A | No | Yes, a setting | N/A | No | N/A |
+| Secure Boot | Always on | No | Yes, a setting, macOS 27 | N/A | No | N/A |
+| TPM 2.0 | Yes | No | No | No | No | No |
+| 3D acceleration | Direct3D and Vulkan, on by default | Yes, with a display | Yes, with a display, macOS 27 | Metal | No | No |
+| [Displays](/docs/displays) | 1 | Up to 4 | Up to 4 with 3D acceleration, macOS 27; otherwise 1 | 1 | 1 | 1 |
+| Suspend, and memory in snapshots | Yes, [3D restarts the GPU](/docs/windows-graphics#suspend-with-3d-on) | With 3D off | With 3D off | Yes | Yes | Yes |
+| Gives memory back while it runs | No | Yes | No | No | No | No |
+| Nested virtualization, M3 or later | Yes | Yes | Yes | No | No | No |
+| Shared folders | Yes | Yes | Yes | Yes | No | No |
+| Clipboard with your Mac | Text, images, and files | Text, images, and files | Text, images, and files | Text, images, and files | No | No |
+| Files dragged to or from the window | Yes | No | No | Yes | No | To the window only |
+| Sound | Yes | Yes | Desktops | Yes | Yes | Yes |
+| Microphone switch takes effect | At once | At once | At the next start | At the next start | At once | At once |
+| [Your Mac's camera](/docs/camera) | Yes | Yes | No | No | No | [From the next start](/docs/android-use#turn-on-the-camera) |
+| [Security key](/docs/camera#sign-in-with-passkeys) | Yes | Yes | No | No | No | No |
+| [USB devices](/docs/usb), macOS 27 | 8 USB 3 and 8 others at once | 8 USB 3 and 8 others at once | With a display, or after a restart | Yes | 8 USB 3 and 8 others at once | No |
+| USB cameras, microphones, and Bluetooth adapters | Yes | Yes | Can be refused | Can be refused | Not tested | No |
+| [Printing on your Mac's printers](/docs/print) | Yes | No | No | No | No | No |
+| Your Mac's battery | Yes | Yes | No | No | Yes | No |
+| Back and forward mouse buttons | Yes | Yes | No | No | Yes | No |
+| Processor Name setting | Yes | Yes | No | No | Yes | No |
+| Keys at the boot menu with 3D on | Yes | Yes | No | N/A | N/A | N/A |
+| Network activity with Open access | Shown | Shown | Not shown | Not shown | Shown | Shown |
+| [Credentials](/docs/credentials) with Open access | Yes | Yes | No | No | Not at all | Not at all |
+| Viewed from another Mac or a browser | Yes | Yes, Wayland too | Yes, Wayland once you [allow it](/docs/remote#let-a-wayland-desktop-send-its-screen) | Yes | Yes | Not tested |
 
 Whatever the system, a machine can't suspend or keep memory in a snapshot while a USB device from your Mac is attached. A Windows machine also can't while it's on its basic display.
 
@@ -67,7 +67,7 @@ A few smaller differences between the engines show up only in use:
 
 New Machine starts with the sizes in the second column, and they suit most uses. Memory is the one to think about, because a running machine can take all of what it's given: add up the machines you want to run at the same time, and leave a few GiB for your Mac. Most machines keep what they've used until they stop or suspend. A Linux machine on the OSMates engine returns memory a few seconds after its programs free it, except what Linux uses to cache files.
 
-The disk matters less. It takes space on your Mac only as the machine fills it, and you can [grow it later](/docs/storage#grow-a-disk).
+The disk matters less. It takes space on your Mac only as the machine fills it, and you can [grow it later](/docs/storage#grow-a-disk), except in Android.
 
 You can go down to the last column, but not below it.
 
@@ -86,6 +86,7 @@ You can go down to the last column, but not below it.
 | CentOS Stream 10 (ISO) | 4 CPUs, 4 GiB memory, 32 GiB disk | 1 CPU, 2 GiB memory, 10 GiB disk |
 | openSUSE Leap 16.0 (ISO) | 4 CPUs, 4 GiB memory, 32 GiB disk | 1 CPU, 2 GiB memory, 16 GiB disk |
 | FreeBSD 15.1 | 4 CPUs, 4 GiB memory, 32 GiB disk | 1 CPU, 512 MiB memory, 7 GiB disk |
+| Android 17 | 4 CPUs, 4 GiB memory, 32 GiB disk | 2 CPUs, 4 GiB memory, 8 GiB disk |
 | Linux from a Disk Image | 4 CPUs, 4 GiB memory, 32 GiB disk | 1 CPU, 512 MiB memory, 4 GiB disk |
 | Linux from an ISO | 4 CPUs, 8 GiB memory, 64 GiB disk | 1 CPU, 512 MiB memory, 4 GiB disk |
 | macOS | 4 CPUs, 8 GiB memory, 64 GiB disk | 2 CPUs, 4 GiB memory, 32 GiB disk |

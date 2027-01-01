@@ -51,7 +51,7 @@ A machine can have up to 512 rules. To take one out, use `--remove`. In Terminal
 
 A machine that's off uses the new setting at its next start. For a running one, it depends on how it started:
 
-- **Windows, FreeBSD, and Linux desktops** change at once. So does any machine that started with limited access.
+- **Windows, FreeBSD, Android, and Linux desktops** change at once. So does any machine that started with limited access.
 - **macOS and most Linux servers**, if they started Open, can be **Blocked** at once. For **Allowed Destinations Only**, OSMates has to restart them.
 
 In that second case, the machine's network goes off right away, and OSMates offers **Restart**. If you'd rather finish something first, click **Restart Later**, and choose **Machine > Restart** when you're ready. Until then the library shows **Network Off Until Restart**. Restarting from inside the guest doesn't count: the change is made when OSMates starts the machine again.

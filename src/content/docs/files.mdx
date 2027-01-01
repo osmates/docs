@@ -9,7 +9,7 @@ A machine never sees more of your Mac than you give it this way.
 
 ## Drag or copy files
 
-Drag files between Finder and the window of a Windows or macOS machine, in either direction. Someone has to be signed in there, with the screen unlocked. Linux windows don't take dragged files, so copy and paste them, or share a folder.
+Drag files between Finder and the window of a Windows or macOS machine, in either direction. Someone has to be signed in there, with the screen unlocked. Linux windows don't take dragged files, so copy and paste them, or share a folder. Android takes files but doesn't give any back, and [installs the APK files among them](/docs/android-use#install-apps).
 
 In Terminal, `osmates vm copy` works like `scp`: put the machine's name and a colon before the path in the guest, and use the full path.
 
@@ -19,7 +19,7 @@ osmates vm copy dev:/var/log .
 osmates vm copy notes.txt 'win:C:\Users\Public\'
 ```
 
-It goes through the [guest agent](/docs/guest-agent) and not the network, and checks that each file arrived whole. What you copy into Linux or macOS belongs to root. If it should belong to an account, add `--owner` and the account's name.
+It goes through the [guest agent](/docs/guest-agent) and not the network, and checks that each file arrived whole. What you copy into Linux or macOS belongs to root. If it should belong to an account, add `--owner` and the account's name. Android has its [own folders for this](/docs/android-use#copy-files).
 
 To open a single file in a program on the other side and have your changes saved back, you don't have to copy it at all. For Windows, see [Open a Mac file in a Windows app](/docs/apps-only#open-a-mac-file-in-a-windows-app).
 
@@ -37,7 +37,7 @@ It appears in the guest:
 | Linux | `/mnt/osmates/<name>` |
 | macOS | `/Volumes/osmates/<name>` |
 
-FreeBSD can't use shared folders.
+FreeBSD and Android can't use shared folders.
 
 In Terminal, you choose the name, here `code`. Leave out `--read-only` if the machine should be able to write:
 
@@ -73,7 +73,7 @@ You copy on one side and paste on the other. In a machine you create, this works
 
 To change it, open **I/O > Clipboard** in the machine's window and choose **Off**, **Mac to Machine**, **Machine to Mac**, or **Both Ways**. The menu also shows the last thing that was copied, and why something was left out.
 
-Text, images, and files cross, up to 1,000 files and 1 GiB at a time. A machine without a desktop, such as a Linux server, has no clipboard to share.
+Text, images, and files cross, up to 1,000 files and 1 GiB at a time. A machine without a desktop, such as a Linux server, has no clipboard to share, and Android refuses to share its own.
 
 When you copy something in the machine, keep its window in front until it's done. A copy made while you're in another app stays in the guest. That keeps a machine in the background from replacing what's on your clipboard.
 
