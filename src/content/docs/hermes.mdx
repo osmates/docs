@@ -9,16 +9,13 @@ This is different from [connecting Hermes as an AI agent](/docs/agents), which g
 
 ## Install the plugin
 
-You need Hermes Agent 0.23.1 or later, the [`osmates` command](/docs/install#add-the-command-line), and a copy of the [OSMates repository](https://github.com/osmates/osmates).
-
-The plugin uses OSMates' Python SDK, which isn't on PyPI, so you build it from the same copy. In the repository's folder, run:
+You need Hermes Agent 0.23.1 or later and the [`osmates` command](/docs/install#add-the-command-line).
 
 ```sh
-python3 -m pip wheel --no-deps -w ~/.cache/osmates-wheels ./sdk/python
-UV_FIND_LINKS=~/.cache/osmates-wheels hermes plugins install "file://$PWD#integrations/hermes" --enable --yes-deps
+hermes plugins install osmates/osmates/integrations/hermes --enable --yes-deps
 ```
 
-Keep the folder, because Hermes updates the plugin from it. Put the same `UV_FIND_LINKS` in front of `hermes update` and `hermes plugins update`.
+`--yes-deps` lets Hermes install OSMates' [Python SDK](/docs/sdk), which the plugin uses, from PyPI.
 
 ## Choose the machine each task clones
 
