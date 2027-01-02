@@ -11,7 +11,7 @@ Underneath, each call runs the `osmates` command, so your program has to run on 
 
 ## Install an SDK
 
-You need [the command line](/docs/install#add-the-command-line) and a copy of the [OSMates repository](https://github.com/osmates/osmates). Open the repository's folder in Terminal.
+You need [the command line](/docs/install#add-the-command-line).
 
 <Tabs syncKey="sdk">
 <TabItem label="Python">
@@ -19,34 +19,26 @@ You need [the command line](/docs/install#add-the-command-line) and a copy of th
 Python 3.9 or later:
 
 ```sh
-pip install ./sdk/python
+pip install osmates
 ```
 
 To give a model a desktop, install the extra for its vendor instead. It brings the version of the vendor's SDK that ours is built against:
 
 ```sh
-pip install './sdk/python[anthropic]'
-pip install './sdk/python[openai]'
+pip install 'osmates[anthropic]'
+pip install 'osmates[openai]'
 ```
 
 </TabItem>
 <TabItem label="TypeScript">
 
-Node 22.18 or later. Pack the SDK first:
+Node 22.18 or later:
 
 ```sh
-cd sdk/typescript
-npm ci
-npm pack
+npm install @osmates/sdk
 ```
 
-Then install it in your own project, with the path to the repository for `<repository>`:
-
-```sh
-npm install <repository>/sdk/typescript/osmates-sdk-0.1.0.tgz
-```
-
-To give a model a desktop, also install the vendor's SDK, in the version ours is built against: `@anthropic-ai/sdk@1.22.0` or `openai@7.76.0`.
+To give a model a desktop, also install the vendor's SDK, in the version ours is built against: `@anthropic-ai/sdk@1.25.0` or `openai@7.82.1`.
 
 </TabItem>
 </Tabs>
